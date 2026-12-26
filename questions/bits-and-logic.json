@@ -98,5 +98,259 @@
         ],
         "correct_option": 0,
         "explanation": "En NAND-gate giver !(A · B). Når dette kombineres med B i en OR-gate (+), fås F = !(A · B) + B."
+    },
+    {
+        "id": "bits-8",
+        "title": "Hexadecimal til Decimal",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn følgende hexadecimale tal til decimal.",
+        "code": "0x2A = ?",
+        "boxes": ["Decimal"],
+        "correct_values": ["42"],
+        "explanation": "2 * 16 + 10 (A) = 32 + 10 = 42."
+    },
+    {
+        "id": "bits-9",
+        "title": "2's Complement Range",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er det mindste og største heltal, der kan repræsenteres i 8-bit 2's complement?",
+        "options": [
+            "-127 til 127",
+            "-128 til 127",
+            "-128 til 128",
+            "0 til 255"
+        ],
+        "correct_option": 1,
+        "explanation": "I n-bit 2's complement går intervallet fra -2^(n-1) til 2^(n-1) - 1. For n=8 giver det -128 til 127."
+    },
+    {
+        "id": "bits-10",
+        "title": "2's Complement Addition & Overflow",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du lægger to 4-bit 2's complement tal sammen: 0101 + 0100. Hvad sker der?",
+        "options": [
+            "Resultatet er 1001, hvilket er korrekt (+9)",
+            "Resultatet er 1001 (-7), fordi der opstår overflow",
+            "Resultatet er 0001 (+1), fordi carry-bitten kasseres",
+            "Resultatet er 1010 (-6)"
+        ],
+        "correct_option": 1,
+        "explanation": "0101 (+5) + 0100 (+4) = 1001. Da to positive tal giver et negativt tal (MSB er 1, så 1001 = -7 i 4-bit 2's complement), er der opstået overflow."
+    },
+    {
+        "id": "bits-11",
+        "title": "Bitwise OR Operation",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Evaluér det bitvise udtryk i 4-bit binær og decimal.",
+        "code": "1010 | 0110 = ?",
+        "boxes": ["Binær", "Decimal"],
+        "correct_values": ["1110", "14"],
+        "explanation": "Bitwise OR giver 1, hvis mindst én af de to bits er 1: 1110₂ = 8 + 4 + 2 = 14₁₀."
+    },
+    {
+        "id": "bits-12",
+        "title": "Bitwise XOR Operation",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er resultatet af 1101 ^ 0111 (bitwise XOR)?",
+        "options": ["0101", "1010", "1111", "0110"],
+        "correct_option": 1,
+        "explanation": "XOR giver 1, hvis de to bits er forskellige, og 0 hvis de er ens: (1^0)=1, (1^1)=0, (0^1)=1, (1^1)=0 -> 1010."
+    },
+    {
+        "id": "bits-13",
+        "title": "Bitmasking (Clear bits)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du vil nulstille (clear) de 4 mest betydende bits i en byte X, men beholde de 4 mindst betydende bits uændrede. Hvilken operation skal du bruge?",
+        "options": ["X & 0x0F", "X | 0x0F", "X ^ 0xF0", "X & 0xF0"],
+        "correct_option": 0,
+        "explanation": "0x0F er 00001111. En bitwise AND (&) med 0 sætter de første 4 bits til 0, mens AND med 1 bevarer de sidste 4 bits uændrede."
+    },
+    {
+        "id": "bits-14",
+        "title": "Left Shift Operation",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvad bliver resultatet af følgende left-shift operation (antag ingen overflow)?",
+        "code": "00000101 << 2 = ?",
+        "boxes": ["8-bit Binær", "Decimal"],
+        "correct_values": ["00010100", "20"],
+        "explanation": "At shifte 2 pladser til venstre svarer til at gange med 2² = 4. 5 * 4 = 20, som er 00010100 i binær."
+    },
+    {
+        "id": "bits-15",
+        "title": "Excess-8 Notation",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket decimaltal repræsenterer bitmønsteret 0101 i 4-bit Excess-8 notation?",
+        "options": ["5", "-3", "3", "-5"],
+        "correct_option": 1,
+        "explanation": "0101₂ er 5 i almindelig binær. I Excess-8 trækker man 8 fra: 5 - 8 = -3."
+    },
+    {
+        "id": "bits-16",
+        "title": "Floating-point til Decimal",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvilket decimaltal repræsenterer 8-bit floating-point mønsteret 11001100 (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse)?",
+        "options": ["-0.75", "0.75", "-1.5", "-0.375"],
+        "correct_option": 0,
+        "explanation": "Sign bit = 1 (negativ). Eksponent = 100₂ (4), i Excess-4 er det 4 - 4 = 0. Mantisse = .1100₂ = 1/2 + 1/4 = 0.75. Resultat: -0.75."
+    },
+    {
+        "id": "bits-17",
+        "title": "Truncation Error i Floating-point",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvorfor opstår der ofte 'round-off error' (afrundingsfejl) ved floating-point beregninger som f.eks. 0.1 + 0.2?",
+        "options": [
+            "Fordi CPU'en kun kan lægge hele tal sammen",
+            "Fordi nogle decimaltal (som 0.1) ikke kan skrives eksakt med et endeligt antal binære bits",
+            "Fordi sign-bitten bliver overskrevet ved addition",
+            "Fordi floating-point altid bruger 2's complement"
+        ],
+        "correct_option": 1,
+        "explanation": "Ligesom 1/3 er uendelig i titalssystemet (0.333...), er 0.1 uendelig i det binære system (0.000110011...) og må derfor afrundes/trunkeres."
+    },
+    {
+        "id": "bits-18",
+        "title": "Binære brøker (Fractions)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn det binære kommatal til decimal.",
+        "code": "10.101₂ = ?",
+        "boxes": ["Decimal (brug punktum)"],
+        "correct_values": ["2.625"],
+        "explanation": "2¹ + 0 + 2⁻¹ (0.5) + 0 + 2⁻³ (0.125) = 2 + 0.5 + 0.125 = 2.625."
+    },
+    {
+        "id": "bits-19",
+        "title": "De Morgans Lov",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket boolsk udtryk er ækvivalent med !(A + B) ifølge De Morgans lov?",
+        "options": ["!A + !B", "!A · !B", "A · !B", "!(A · B)"],
+        "correct_option": 1,
+        "explanation": "De Morgans lov siger, at negeringen af en OR er det samme som AND af de negerede variabler: !(A + B) = !A · !B."
+    },
+    {
+        "id": "bits-20",
+        "title": "Universal Gates",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(n) af følgende gates kaldes 'universal gates' (fordi alle andre logiske gates kan bygges udelukkende ved hjælp af dem)?",
+        "options": ["AND", "NAND", "OR", "NOR"],
+        "correct_options": [1, 3],
+        "explanation": "Både NAND og NOR er funktionelt komplette (universal gates) — man kan bygge NOT, AND, OR osv. kun med NAND-gates eller kun med NOR-gates."
+    },
+    {
+        "id": "bits-21",
+        "title": "XOR som lighedstester",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvis du tager XOR af et tal X med sig selv (X ^ X), hvad bliver resultatet så altid?",
+        "options": ["1", "X", "0", "!X"],
+        "correct_option": 2,
+        "explanation": "Da alle bits i X er ens med sig selv, vil XOR give 0 på hver eneste bit-position."
+    },
+    {
+        "id": "bits-22",
+        "title": "ASCII vs. Unicode (UTF-8)",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke udsagn er SANDE om ASCII og Unicode (UTF-8)?",
+        "options": [
+            "Standard ASCII bruger 7 bits (ofte gemt i 8 bits/1 byte) og kan repræsentere 128 tegn",
+            "UTF-8 er bagudkompatibel med standard ASCII",
+            "UTF-8 bruger altid præcis 4 bytes til alle tegn",
+            "Unicode blev opfundet for at kunne repræsentere tegn fra alle verdens skriftsprog samt emojis"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "Standard ASCII er 7-bit (128 tegn). UTF-8 bruger variabel længde (1 til 4 bytes), hvor de første 128 tegn er identiske med ASCII."
+    },
+    {
+        "id": "bits-23",
+        "title": "Flip-flop / Hukommelse",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med et 'flip-flop' kredsløb (f.eks. SR-latch) bygget af logiske gates?",
+        "options": [
+            "At konvertere analoge lydbølger til digitale",
+            "At gemme (huske) 1 bit af information, så længe der er strøm på",
+            "At lægge to 8-bit tal sammen",
+            "At generere tilfældige tal"
+        ],
+        "correct_option": 1,
+        "explanation": "En flip-flop bruger feedback (output føres tilbage til input) til at fastholde en tilstand (0 eller 1), hvilket udgør den mest basale enhed i computerhukommelse."
+    },
+    {
+        "id": "bits-24",
+        "title": "Boolsk algebra - Simplificering",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvad kan det boolske udtryk A + (A · B) simplificeres til?",
+        "options": ["A", "B", "A · B", "1"],
+        "correct_option": 0,
+        "explanation": "Ved absorptionsloven gælder A + (A · B) = A · (1 + B) = A · 1 = A."
+    },
+    {
+        "id": "bits-25",
+        "title": "Datarepræsentation Match",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver datatype med den typiske repræsentationsmetode.",
+        "prompts": ["Negative heltal", "Kommatal (reelle tal)", "Teksttegn"],
+        "matches": [
+            "2's complement",
+            "Floating-point (sign, exponent, mantisse)",
+            "ASCII / Unicode (UTF-8)"
+        ],
+        "correct_mapping": {
+            "Negative heltal": "2's complement",
+            "Kommatal (reelle tal)": "Floating-point (sign, exponent, mantisse)",
+            "Teksttegn": "ASCII / Unicode (UTF-8)"
+        },
+        "explanation": "Heltal med fortegn gemmes typisk som 2's complement, kommatal som floating-point, og tekst via tegntabeller som ASCII eller UTF-8."
     }
 ]

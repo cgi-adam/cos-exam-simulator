@@ -63,5 +63,350 @@
         "options": ["ALU", "Registre", "Control Unit (CU)", "Main Memory"],
         "correct_options": [0, 1, 2],
         "explanation": "CPU'en består af ALU, Registre og Control Unit. Main memory er en separat enhed forbundet via bussen."
+    },
+    {
+        "id": "vole-5",
+        "title": "VOLE Opcodes (Aritmetik & Logik)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver af disse VOLE opcodes til den korrekte operation.",
+        "prompts": ["5RST", "7RST", "8RST", "9RST"],
+        "matches": [
+            "ADD værdierne i register S og T (2's complement) og gem i register R",
+            "OR værdierne i register S og T (bitwise) og gem i register R",
+            "AND værdierne i register S og T (bitwise) og gem i register R",
+            "XOR værdierne i register S og T (bitwise) og gem i register R"
+        ],
+        "correct_mapping": {
+            "5RST": "ADD værdierne i register S og T (2's complement) og gem i register R",
+            "7RST": "OR værdierne i register S og T (bitwise) og gem i register R",
+            "8RST": "AND værdierne i register S og T (bitwise) og gem i register R",
+            "9RST": "XOR værdierne i register S og T (bitwise) og gem i register R"
+        },
+        "explanation": "I VOLE er 5 = 2's complement ADD, 6 = floating-point ADD, 7 = OR, 8 = AND og 9 = XOR."
+    },
+    {
+        "id": "vole-6",
+        "title": "VOLE Håndtering af MOVE (40RS)",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad gør VOLE-instruktionen 0x40A3?",
+        "options": [
+            "Kopierer bitmønsteret fra register A til register 3",
+            "Kopierer bitmønsteret fra register 3 til register A",
+            "Loader værdien 0xA3 ind i register 0",
+            "Gemmer indholdet af register 0 på memory-adresse A3"
+        ],
+        "correct_option": 0,
+        "explanation": "Opcode 40RS (MOVE) kopierer bitmønsteret fra register S (her A) over i register R (her 3)."
+    },
+    {
+        "id": "vole-7",
+        "title": "VOLE JUMP-instruktion (B)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvornår udfører VOLE-instruktionen 0xB350 et hop (jump) til memory-adresse 0x50?",
+        "options": [
+            "Altid (ubetinget hop)",
+            "Hvis bitmønsteret i register 3 er lig med bitmønsteret i register 0",
+            "Hvis værdien i register 3 er større end 0",
+            "Hvis memory-celle 0x50 indeholder værdien 0x03"
+        ],
+        "correct_option": 1,
+        "explanation": "Opcode BRXY sammenligner register R med register 0. Hvis de er ens, sættes Program Counter (PC) til XY, så næste instruktion hentes fra adresse XY."
+    },
+    {
+        "id": "vole-8",
+        "title": "VOLE Rotate (A)",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Register 2 indeholder bitmønsteret 10110001 (0xB1). Hvad indeholder register 2 (i binær og hex) efter instruktionen 0xA201?",
+        "boxes": ["Binær (8 bits)", "Hex (2 cifre)"],
+        "correct_values": ["11011000", "D8"],
+        "explanation": "0xAR0X roterer bitmønsteret i register R til højre X gange (cyklisk). Her roteres 10110001 én gang til højre: den sidste 1-bit flyttes forrest -> 11011000₂ = 0xD8."
+    },
+    {
+        "id": "vole-9",
+        "title": "Program Counter (PC) vs. Instruction Register (IR)",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match de to specielle CPU-registre med deres funktion.",
+        "prompts": ["Program Counter (PC)", "Instruction Register (IR)"],
+        "matches": [
+            "Indeholder adressen i main memory på den NÆSTE instruktion, der skal hentes",
+            "Indeholder selve den instruktion, der lige nu er ved at blive afkodet og udført"
+        ],
+        "correct_mapping": {
+            "Program Counter (PC)": "Indeholder adressen i main memory på den NÆSTE instruktion, der skal hentes",
+            "Instruction Register (IR)": "Indeholder selve den instruktion, der lige nu er ved at blive afkodet og udført"
+        },
+        "explanation": "PC holder styr på hvor i programmet CPU'en er nået (adressen), mens IR holder selve maskinkode-instruktionen (data)."
+    },
+    {
+        "id": "vole-10",
+        "title": "The Machine Cycle (Instruktionscyklussen)",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den korrekte rækkefølge af de tre faser i CPU'ens maskincyklus?",
+        "options": [
+            "Fetch -> Decode -> Execute",
+            "Decode -> Fetch -> Execute",
+            "Execute -> Decode -> Fetch",
+            "Fetch -> Execute -> Compile"
+        ],
+        "correct_option": 0,
+        "explanation": "Først hentes (Fetch) instruktionen fra memory til IR (og PC opdateres), så afkodes (Decode) den af CU, og til sidst udføres (Execute) den."
+    },
+    {
+        "id": "vole-11",
+        "title": "Program Counter i VOLE",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Et VOLE-program starter på memory-adresse 0xA0. Hvad er værdien af Program Counter (PC) i hex, lige efter den første instruktion er blevet hentet (under fetch-fasen)?",
+        "boxes": ["Ny PC-værdi (hex, fx 0x...)"],
+        "correct_values": ["0xA2"],
+        "explanation": "Hver VOLE-instruktion fylder 2 bytes (2 memory-celler). Derfor tæller PC altid 2 op efter fetch: 0xA0 + 2 = 0xA2."
+    },
+    {
+        "id": "vole-12",
+        "title": "Sporing af simpelt VOLE-program",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Hvad er indholdet af register 3 (i hex, 2 cifre), når nedenstående VOLE-program stopper (rammer C000)?",
+        "code": "0x2105\n0x220A\n0x5312\n0xC000",
+        "boxes": ["Register 3 (hex, fx 0F)"],
+        "correct_values": ["0F"],
+        "explanation": "2105 sætter R1 = 0x05. 220A sætter R2 = 0x0A (10). 5312 lægger R1 og R2 sammen (5 + 10 = 15 = 0x0F) og gemmer resultatet i R3."
+    },
+    {
+        "id": "vole-13",
+        "title": "Antal registre og adresser i VOLE",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om VOLE-arkitekturen (som beskrevet i bogen) er SANDE?",
+        "options": [
+            "CPU'en har 16 general-purpose registre (0 til F)",
+            "Main memory har 256 celler (adresse 00 til FF)",
+            "Hver memory-celle kan gemme 16 bits",
+            "Hver VOLE-instruktion fylder 16 bits (2 bytes)"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "VOLE har 16 registre (4 bits) og 256 memory-celler (8 bits adresse), men hver memory-celle er kun 1 byte (8 bits). Derfor optager en 16-bit instruktion 2 celler."
+    },
+    {
+        "id": "vole-14",
+        "title": "VOLE Floating-point vs. 2's Complement ADD",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du vil lægge to 8-bit floating-point tal i register 1 og register 2 sammen og gemme resultatet i register 3. Hvilken VOLE-instruktion skal du bruge?",
+        "options": ["0x5312", "0x6312", "0x7312", "0x8312"],
+        "correct_option": 1,
+        "explanation": "Opcode 5RST er 2's complement (heltals) addition, mens Opcode 6RST er floating-point addition."
+    },
+    {
+        "id": "vole-15",
+        "title": "Pipelining i CPU'en",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er hovedideen bag 'pipelining' i moderne CPU'er?",
+        "options": [
+            "At gøre hver enkelt instruktion hurtigere at hente fra harddisken",
+            "At overlappe Fetch-, Decode- og Execute-faserne for flere instruktioner på samme tid (ligesom et samlebånd)",
+            "At fordoble størrelsen på RAM automatisk",
+            "At gemme alle programmer i ROM i stedet for RAM"
+        ],
+        "correct_option": 1,
+        "explanation": "Pipelining øger gennemstrømningen (throughput): mens én instruktion eksekveres, bliver den næste afkodet, og en tredje hentet fra memory."
+    },
+    {
+        "id": "vole-16",
+        "title": "Cache-hukommelse",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvorfor har moderne CPU'er indbygget L1/L2/L3 cache-hukommelse tæt på kernerne?",
+        "options": [
+            "Fordi RAM er for langsom sammenlignet med CPU'ens hastighed, og cache gemmer hyppigt/nyligt brugte data hurtigere",
+            "Fordi cache kan gemme data permanent uden strøm",
+            "Fordi cache erstatter behovet for en harddisk",
+            "Fordi cache bruges til at forbinde CPU'en til internettet"
+        ],
+        "correct_option": 0,
+        "explanation": "Cache er en lille, men ekstremt hurtig hukommelse inde i CPU'en, som mindsker ventetiden på at hente data/instruktioner fra hovedhukommelsen (RAM)."
+    },
+    {
+        "id": "vole-17",
+        "title": "Stored-Program Concept",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad betyder 'the stored-program concept' i en Von Neumann-arkitektur?",
+        "options": [
+            "At både programmets instruktioner og de data, det arbejder på, lagres sammen i den samme main memory",
+            "At programmer skal printes ud på papir, før de køres",
+            "At CPU'en har sit eget separate lager til hvert program",
+            "At programmer kun kan gemmes på en SSD"
+        ],
+        "correct_option": 0,
+        "explanation": "I en Von Neumann-maskine skelnes der ikke fysisk mellem data og instruktioner i RAM – begge dele er blot bitmønstre."
+    },
+    {
+        "id": "vole-18",
+        "title": "DMA (Direct Memory Access)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er fordelen ved DMA (Direct Memory Access)?",
+        "options": [
+            "Det lader en I/O-controller overføre data direkte til/fra main memory uden at CPU'en skal kopiere hver enkelt byte",
+            "Det giver brugerprogrammer direkte adgang til CPU'ens registre",
+            "Det krypterer automatisk al data på bussen",
+            "Det fjerner behovet for en Program Counter"
+        ],
+        "correct_option": 0,
+        "explanation": "Med DMA kan diske eller netværkskort selv skrive/læse blokke i RAM over bussen, mens CPU'en laver andet arbejde (frigør CPU-tid)."
+    },
+    {
+        "id": "vole-19",
+        "title": "Memory-mapped I/O",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvordan kommunikerer CPU'en med ydre enheder (controllere) ved 'memory-mapped I/O'?",
+        "options": [
+            "Enhederne tildeles bestemte adresser i hukommelsesrummet, så CPU'en kan bruge almindelige LOAD/STORE-instruktioner til at læse/skrive til dem",
+            "CPU'en skal bruge et helt separat programmeringssprog til hver enhed",
+            "Al kommunikation går igennem internettet",
+            "Controllerne bliver loddet fast ovenpå ALU'en"
+        ],
+        "correct_option": 0,
+        "explanation": "Ved memory-mapped I/O lader arkitekturen som om I/O-enhedernes registre er almindelige memory-celler, så der ikke behøves specielle I/O-opcodes."
+    },
+    {
+        "id": "vole-20",
+        "title": "De 3 typer af Busser",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver af de tre dele i systembussen med det, den transporterer.",
+        "prompts": ["Address bus", "Data bus", "Control bus"],
+        "matches": [
+            "Angiver hvilken memory-celle eller I/O-adresse der skal læses fra eller skrives til",
+            "Transporterer selve bitmønstrene (instruktioner eller data) mellem CPU og memory",
+            "Sender styresignaler som fx READ, WRITE og interrupts"
+        ],
+        "correct_mapping": {
+            "Address bus": "Angiver hvilken memory-celle eller I/O-adresse der skal læses fra eller skrives til",
+            "Data bus": "Transporterer selve bitmønstrene (instruktioner eller data) mellem CPU og memory",
+            "Control bus": "Sender styresignaler som fx READ, WRITE og interrupts"
+        },
+        "explanation": "Systembussen består typisk af adresse-, data- og kontrolbussen."
+    },
+    {
+        "id": "vole-21",
+        "title": "CISC vs. RISC",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om RISC (Reduced Instruction Set Computer) vs. CISC (Complex Instruction Set Computer) er SANDE?",
+        "options": [
+            "RISC-processorer bruger få, simple instruktioner, der typisk udføres hurtigt og ensartet",
+            "CISC-processorer har mange og mere komplekse instruktioner, som kan udføre flere trin i én instruktion",
+            "VOLE minder med sine få, simple og faste 16-bit instruktioner mest om en RISC-arkitektur",
+            "CISC-processorer kan ikke køre maskinkode"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "RISC (fx ARM) satser på simple, ensartede instruktioner; CISC (fx x86) har et stort, komplekst instruktionssæt. Begge kører maskinkode."
+    },
+    {
+        "id": "vole-22",
+        "title": "VOLE: Hvad er opcode 2 vs. opcode 1?",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvis memory-celle 0x40 indeholder værdien 0x99, hvad er så forskellen på register 5 efter henholdsvis 0x1540 og 0x2540?",
+        "options": [
+            "Efter 0x1540 indeholder R5 værdien 0x99; efter 0x2540 indeholder R5 værdien 0x40",
+            "Efter 0x1540 indeholder R5 værdien 0x40; efter 0x2540 indeholder R5 værdien 0x99",
+            "Begge instruktioner sætter R5 til 0x99",
+            "Begge instruktioner sætter R5 til 0x40"
+        ],
+        "correct_option": 0,
+        "explanation": "Opcode 1 (direct addressing) henter indholdet PÅ adressen 0x40 (0x99). Opcode 2 (immediate) lægger selve bitmønsteret 0x40 ind i registeret."
+    },
+    {
+        "id": "vole-23",
+        "title": "Uendelig løkke i VOLE",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Antag et VOLE-program starter på adresse 0x00. Hvilken instruktion på adresse 0x00 vil få maskinen til at sidde fast i en uendelig løkke?",
+        "options": ["0xC000", "0xB000", "0x1000", "0x2000"],
+        "correct_option": 1,
+        "explanation": "0xB000 sammenligner register 0 med register 0. De er altid ens, så den hopper altid tilbage til adresse 0x00 og kører igen."
+    },
+    {
+        "id": "vole-24",
+        "title": "ALU (Arithmetic/Logic Unit)",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af følgende VOLE-instruktioner udføres af CPU'ens ALU?",
+        "options": [
+            "0x5123 (ADD)",
+            "0x7123 (OR)",
+            "0x8123 (AND)",
+            "0x31F0 (STORE)"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "ALU'en står for aritmetiske (ADD) og logiske (OR, AND, XOR) beregninger. STORE (0x31F0) er en dataoverførsel til memory styret af Control Unit."
+    },
+    {
+        "id": "vole-25",
+        "title": "Endianness (Big vs. Little Endian)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Når et multi-byte tal (fx 0x1234) gemmes i byte-adresserbar memory, hvad kendetegner så 'Big Endian'?",
+        "options": [
+            "Den mest betydende byte (0x12) gemmes på den laveste memory-adresse",
+            "Den mindst betydende byte (0x34) gemmes på den laveste memory-adresse",
+            "Alle bits vendes om til 2's complement",
+            "Tallet gemmes altid i CPU'ens cache i stedet for RAM"
+        ],
+        "correct_option": 0,
+        "explanation": "I Big Endian ligger 'den store ende' (MSB, 0x12) først på den laveste adresse. I Little Endian ligger LSB (0x34) først."
     }
 ]

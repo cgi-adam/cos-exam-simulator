@@ -57,5 +57,358 @@
         "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
         "correct_option": 0,
         "explanation": "Program 1 låser sem_0 og venter på sem_1, mens Program 2 låser sem_1 og venter på sem_0. De blokerer hinanden i et deadlock."
+    },
+    {
+        "id": "os-5",
+        "title": "Scheduler vs. Dispatcher",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver af de to nøglekomponenter i OS'ets processtyring med den korrekte opgave.",
+        "prompts": ["Scheduler", "Dispatcher"],
+        "matches": [
+            "Vedligeholder proces-tabellen, tilføjer nye processer og fjerner afsluttede processer",
+            "Overvåger CPU'en og tildeler (switcher) CPU-tid mellem de processer, der er klar til at køre"
+        ],
+        "correct_mapping": {
+            "Scheduler": "Vedligeholder proces-tabellen, tilføjer nye processer og fjerner afsluttede processer",
+            "Dispatcher": "Overvåger CPU'en og tildeler (switcher) CPU-tid mellem de processer, der er klar til at køre"
+        },
+        "explanation": "Scheduleren styrer hvilke processer der findes i systemet (proces-tabellen), mens Dispatcheren sørger for selve tidsdelingen (time-sharing) på CPU'en."
+    },
+    {
+        "id": "os-6",
+        "title": "Context Switch",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad sker der under et 'context switch', når CPU'en skifter fra Proces A til Proces B?",
+        "options": [
+            "Proces A slettes fra RAM, og Proces B genstartes forfra",
+            "Proces A's tilstand (registre, program counter) gemmes i dens proces-tabel/PCB, og Proces B's tilstand indlæses i CPU'en",
+            "Harddisken defragmenteres for at give plads til Proces B",
+            "Brugeren skal manuelt give tilladelse via et GUI"
+        ],
+        "correct_option": 1,
+        "explanation": "Et context switch gemmer den afbrudte proces' øjebliksbillede (process state) i hukommelsen, så den kan fortsætte nøjagtigt hvor den slap senere."
+    },
+    {
+        "id": "os-7",
+        "title": "De 3 betingelser for Deadlock",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "For at en deadlock kan opstå mellem to eller flere processer, skal der være tre nødvendige betingelser til stede samtidigt. Hvilke af disse hører til de tre?",
+        "options": [
+            "Competition for non-shareable resources (ressourcer kan kun bruges af én proces ad gangen)",
+            "Resources are requested on a partial basis (processer beder om ressourcer løbende, mens de allerede holder nogle)",
+            "Once a resource is allocated, it cannot be forcibly retrieved (ingen preemption)",
+            "Alle processer skal køre på den samme CPU-kerne"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "Deadlock kræver: 1) Ikke-delbare ressourcer, 2) Delvis tildeling (hold and wait), og 3) Ingen tvangsfratagelse (no preemption). Hvis blot én brydes, kan deadlock ikke opstå."
+    },
+    {
+        "id": "os-8",
+        "title": "Multiprogrammering & Time-sharing",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med et 'time slice' (tidsinterval) i et time-sharing operativsystem på en single-core CPU?",
+        "options": [
+            "At sikre at CPU'en aldrig bliver varm",
+            "At begrænse hvor længe én proces må have CPU'en ad gangen, så andre processer også får tur (illusionen af samtidighed)",
+            "At bestemme hvor meget plads en fil må fylde på harddisken",
+            "At kryptere kommunikationen mellem CPU og RAM"
+        ],
+        "correct_option": 1,
+        "explanation": "Når en proces' time slice udløber, sender en hardware-timer et interrupt, og dispatcheren skifter til næste proces i køen (typisk Round Robin)."
+    },
+    {
+        "id": "os-9",
+        "title": "Virtual Memory & Paging",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er hovedformålet med 'virtual memory' (virtuel hukommelse) og 'paging'?",
+        "options": [
+            "At skabe illusionen af, at maskinen har mere hovedhukommelse (RAM) end den fysisk har, ved at bruge harddisken som midlertidigt lager",
+            "At gøre CPU'ens clock-frekvens hurtigere",
+            "At forhindre vira i at komme ind via netværket",
+            "At komprimere billeder i browseren"
+        ],
+        "correct_option": 0,
+        "explanation": "Ved paging deles programmer op i faste blokke (pages). De sider, der ikke bruges lige nu, flyttes midlertidigt ud på masselageret (swap/page file)."
+    },
+    {
+        "id": "os-10",
+        "title": "Thrashing",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad kaldes det fænomen, hvor et operativsystem bruger næsten al sin tid på at flytte pages frem og tilbage mellem RAM og harddisk, så selve programmerne næsten går i stå?",
+        "options": ["Spooling", "Thrashing", "Bootstrapping", "Buffering"],
+        "correct_option": 1,
+        "explanation": "Thrashing opstår, når der er for lidt fysisk RAM til de aktive processer, så systemet konstant rammer page faults og swapper data."
+    },
+    {
+        "id": "os-11",
+        "title": "Critical Section & Mutual Exclusion",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Udfyld det manglende fagbegreb fra OS-teori.",
+        "code": "En gruppe instruktioner, som kun må udføres af én proces ad gangen (for at undgå race conditions), kaldes en [________________].",
+        "boxes": ["Engelsk fagbegreb (2 ord)"],
+        "correct_values": ["critical section"],
+        "explanation": "En critical section beskyttes typisk med mutual exclusion (mutex) eller semaforer, så to processer ikke ændrer den samme delte variabel samtidig."
+    },
+    {
+        "id": "os-12",
+        "title": "Privilege Levels (User vs. Kernel Mode)",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om CPU'ens privilege levels (non-privileged / user mode vs. privileged / kernel mode) er SANDE?",
+        "options": [
+            "Almindelige brugerprogrammer kører normalt i non-privileged mode (user mode)",
+            "Operativsystemets kerne (kernel) kører i privileged mode og må udføre alle maskininstruktioner",
+            "En proces i user mode må frit skrive direkte til en anden proces' hukommelse uden om OS'et",
+            "Et system call skifter midlertidigt fra user mode til privileged mode for at bede OS'et udføre en sikker operation"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "Formålet med privilege levels er sikkerhed og stabilitet: brugerprogrammer må ikke tilgå hinandens hukommelse eller hardware direkte uden om kernen."
+    },
+    {
+        "id": "os-13",
+        "title": "Proces-tilstande (State Transitions)",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "En proces er i tilstanden 'Running', men beder nu om at læse en stor fil fra harddisken (I/O-operation). Hvilken tilstand skifter processen typisk til, mens den venter på harddisken?",
+        "options": ["Ready", "Waiting / Blocked", "Terminated", "New"],
+        "correct_option": 1,
+        "explanation": "Da processen ikke kan komme videre før harddisken svarer, sættes den i Waiting/Blocked, så en anden 'Ready' proces kan bruge CPU'en imens."
+    },
+    {
+        "id": "os-14",
+        "title": "Hukommelsesbeskyttelse (Memory Protection)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilke to specielle CPU-registre bruges klassisk til at forhindre en proces i at tilgå hukommelse uden for sit eget tildelte område?",
+        "options": [
+            "Program Counter og Instruction Register",
+            "Base Register og Bound/Limit Register",
+            "Accumulator og Stack Pointer",
+            "Cache Register og Swap Register"
+        ],
+        "correct_option": 1,
+        "explanation": "Base-registret angiver startadressen på processens hukommelsesblok, og Limit/Bound-registret angiver blokkens længde/slutadresse. Alle adresser tjekkes mod disse."
+    },
+    {
+        "id": "os-15",
+        "title": "FIFO vs. Round Robin Scheduling",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver CPU-scheduling algoritme med dens beskrivelse.",
+        "prompts": [
+            "FIFO (First-In, First-Out)",
+            "Round Robin",
+            "Priority Scheduling"
+        ],
+        "matches": [
+            "Den proces der kom først i køen, kører helt færdig før den næste får lov",
+            "Hver proces får et fast time slice på skift i en cirkulær kø",
+            "Den klar-proces med højest tildelt vigtighed vælges først af dispatcheren"
+        ],
+        "correct_mapping": {
+            "FIFO (First-In, First-Out)": "Den proces der kom først i køen, kører helt færdig før den næste får lov",
+            "Round Robin": "Hver proces får et fast time slice på skift i en cirkulær kø",
+            "Priority Scheduling": "Den klar-proces med højest tildelt vigtighed vælges først af dispatcheren"
+        },
+        "explanation": "FIFO er non-preemptive (ingen afbrydelse), Round Robin giver fair tidsdeling, og Priority vælger efter vigtighed."
+    },
+    {
+        "id": "os-16",
+        "title": "Race Condition",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "To tråde kører samtidig og prøver begge at lægge 1 til den delte variabel `counter` (som starter på 10). Begge læser 10, begge beregner 11, og begge gemmer 11. Hvad kaldes denne type fejl?",
+        "options": [
+            "Deadlock",
+            "Race condition",
+            "Memory leak",
+            "Buffer overflow"
+        ],
+        "correct_option": 1,
+        "explanation": "En race condition opstår, når resultatet afhænger af den uforudsigelige timing (rækkefølge) mellem samtidige tråde/processer, der deler data."
+    },
+    {
+        "id": "os-17",
+        "title": "Spooling",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med 'spooling' (f.eks. i forbindelse med en printer)?",
+        "options": [
+            "At lade programmer tro, de har hurtig adgang til en delt enhed ved at lægge output i en kø på disken/i hukommelsen",
+            "At slette midlertidige internetfiler automatisk",
+            "At komprimere RAM-indholdet før dvale",
+            "At dele CPU-kerner op i virtuelle tråde"
+        ],
+        "correct_option": 0,
+        "explanation": "Ved spooling (Simultaneous Peripheral Operations On-Line) skrives printjobs til en kø, så programmerne kan arbejde videre uden at vente på den langsomme printer."
+    },
+    {
+        "id": "os-18",
+        "title": "OS Kerne-komponenter (Reverse)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken af følgende er IKKE en del af operativsystemets kerne (kernel)?",
+        "options": [
+            "Memory Manager",
+            "File Manager",
+            "Scheduler & Dispatcher",
+            "Graphical User Interface (vinduer, ikoner og skrivebord)"
+        ],
+        "correct_option": 3,
+        "explanation": "Shell'en (GUI eller CLI) ligger UDEN FOR kernen og er det lag, brugeren og programmerne interagerer med for at sende forespørgsler ind til kernen."
+    },
+    {
+        "id": "os-19",
+        "title": "Interrupt Handling",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den korrekte rækkefølge af begivenheder, når CPU'en modtager et hardware-interrupt under udførelse af et program?",
+        "options": [
+            "CPU'en ignorerer signalet -> programmet lukkes -> OS genstartes",
+            "CPU'en færdiggør nuværende instruktion -> gemmer tilstand -> hopper til interrupt handler -> gendanner tilstand og fortsætter",
+            "CPU'en gemmer tilstand -> slukker RAM -> starter interrupt handler -> sletter registeret",
+            "Interrupt handleren køres altid direkte inde i brugerens program uden om kernen"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved et interrupt gør CPU'en den igangværende instruktion færdig, gemmer sin nuværende kontekst, udfører OS'ets interrupt handler og vender derefter tilbage."
+    },
+    {
+        "id": "os-20",
+        "title": "Filsystemer og Hierarki",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om operativsystemets File Manager er SANDE?",
+        "options": [
+            "Den vedligeholder et hierarkisk katalog/mappestruktur (directory tree)",
+            "Den styrer adgangsrettigheder (permissions) til filer og mapper",
+            "Den holder styr på, hvilke fysiske blokke på disken der udgør en given fil",
+            "Den bestemmer hvor mange CPU-kerner der skal tændes"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "File Manageren organiserer filer i mapper, administrerer rettigheder og mapper logiske filnavne til fysiske placeringer på masselageret."
+    },
+    {
+        "id": "os-21",
+        "title": "Booting-processen (Rækkefølge)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvor ligger 'boot loaderen' (eller BIOS/UEFI) typisk gemt, så computeren kan finde den lige når der tændes for strømmen (før RAM har noget indhold)?",
+        "options": [
+            "I RAM (Main Memory)",
+            "I ROM / Flash-hukommelse (non-volatile memory) på bundkortet",
+            "I CPU'ens L1-cache",
+            "I papirkurven på harddisken"
+        ],
+        "correct_option": 1,
+        "explanation": "Da RAM er flygtig (volatile) og tom ved opstart, skal boot loaderen ligge i en ikke-flygtig hukommelse (ROM/Flash), som CPU'en automatisk peger på ved opstart."
+    },
+    {
+        "id": "os-22",
+        "title": "Process vs. Program",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den klassiske forskel mellem et 'program' og en 'proces'?",
+        "options": [
+            "Et program er statisk (passiv kode på disken), mens en proces er dynamisk (en aktiv udførelse af programmet i hukommelsen)",
+            "Et program er skrevet i Python, mens en proces er skrevet i C#",
+            "En proces ligger kun på harddisken, mens et program ligger i CPU'en",
+            "Der er ingen forskel på de to begreber"
+        ],
+        "correct_option": 0,
+        "explanation": "Du kan have ét program (f.eks. en browser-fil på disken), men åbne flere uafhængige processer af det samtidig."
+    },
+    {
+        "id": "os-23",
+        "title": "Undgåelse af Deadlock",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "I deadlock-eksemplet fra os-4 (Program 1 tager sem_0 så sem_1; Program 2 tager sem_1 så sem_0). Hvad er den enkleste måde at fjerne risikoen for deadlock mellem de to programmer?",
+        "options": [
+            "Give computeren dobbelt så meget RAM",
+            "Sørge for at begge programmer anmoder om semaforerne i samme faste rækkefølge (f.eks. altid sem_0 før sem_1)",
+            "Fjerne alle wait()-kald fra koden",
+            "Køre programmerne på to forskellige harddiske"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved at håndhæve en global rækkefølge for ressource-anmodninger (f.eks. altid sem_0 før sem_1) brydes muligheden for cirkulær venten (deadlock)."
+    },
+    {
+        "id": "os-24",
+        "title": "Batch vs. Interactive OS",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad kendetegnede de tidlige 'batch processing' operativsystemer sammenlignet med moderne interaktive OS'er?",
+        "options": [
+            "Brugeren havde ingen direkte interaktion med programmet under kørslen; jobs blev samlet i kø og kørt i rækkefølge",
+            "De brugte altid grafiske brugerflader med mus",
+            "De tillod kun én bruger at logge ind via Wi-Fi",
+            "De havde indbygget virtuel hukommelse i skyen"
+        ],
+        "correct_option": 0,
+        "explanation": "I batch-systemer indleverede man sine jobs (f.eks. hulkort) til en operatør, hvorefter de blev eksekveret ét efter ét i en kø uden brugerinteraktion."
+    },
+    {
+        "id": "os-25",
+        "title": "Device Drivers",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med 'device drivers' i et operativsystem?",
+        "options": [
+            "At oversætte OS'ets generelle kommandoer til specifikke instruktioner, som et bestemt stykke hardware (f.eks. grafikkort eller printer) forstår",
+            "At skrive brugerens kode om fra Python til maskinkode",
+            "At scanne netværket for åbne TCP-porte",
+            "At øge skærmens fysiske opløsning"
+        ],
+        "correct_option": 0,
+        "explanation": "Device drivers skjuler hardwarens særlige detaljer for resten af OS'et, så applikationer kan skrive til en disk eller printer på en ensartet måde."
     }
 ]

@@ -83,5 +83,353 @@
         ],
         "correct_option": 0,
         "explanation": "IPv4 har 32-bit adresser (~4 mia.), hvilket ikke er nok. NAT lader os bruge private adresser internt bag én offentlig IP."
+    },
+    {
+        "id": "net-6",
+        "title": "TCP/IP Protokol Stack (Lag-rækkefølge)",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den korrekte rækkefølge af lagene i TCP/IP-modellen fra TOP (tættest på brugeren) til BUND (tættest på kabler/radio)?",
+        "options": [
+            "Applikation -> Transport -> Netværk -> Link",
+            "Applikation -> Netværk -> Transport -> Link",
+            "Transport -> Applikation -> Netværk -> Link",
+            "Link -> Netværk -> Transport -> Applikation"
+        ],
+        "correct_option": 0,
+        "explanation": "I 4-lags TCP/IP-modellen er rækkefølgen oppefra og ned: Applikationslag, Transportlag, Netværkslag, Linklag (fysisk lag)."
+    },
+    {
+        "id": "net-7",
+        "title": "Sockets i Python (UDP)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Udfyld den manglende konstant i Python-koden for at oprette en UDP-socket over IPv4.",
+        "code": "from socket import *\nserverSocket = socket(AF_INET, [__________])\nserverSocket.bind(('', 12000))",
+        "boxes": ["Socket type"],
+        "correct_values": ["SOCK_DGRAM"],
+        "explanation": "SOCK_DGRAM (datagram) bruges til forbindelsesløse UDP-sockets, mens SOCK_STREAM bruges til TCP."
+    },
+    {
+        "id": "net-8",
+        "title": "TCP 3-way Handshake",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "I hvilken rækkefølge sendes pakkerne i TCP's klassiske 3-way handshake, når en klient åbner en forbindelse til en server?",
+        "options": [
+            "SYN -> SYN-ACK -> ACK",
+            "ACK -> SYN -> SYN-ACK",
+            "SYN -> ACK -> FIN",
+            "HELLO -> OK -> CONNECT"
+        ],
+        "correct_option": 0,
+        "explanation": "Klienten sender SYN for at starte forbindelsen, serveren svarer SYN-ACK for at bekræfte, og klienten afslutter med ACK."
+    },
+    {
+        "id": "net-9",
+        "title": "Subnetting (CIDR /26)",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Betragt et IPv4-subnet med CIDR-notation /26 (f.eks. 192.168.10.0/26). Angiv det maksimale antal brugbare host-adresser og den sidste oktet i subnet masken.",
+        "boxes": [
+            "Antal brugbare hosts",
+            "Sidste oktet i subnet mask (255.255.255.X)"
+        ],
+        "correct_values": ["62", "192"],
+        "explanation": "/26 efterlader 32 - 26 = 6 host-bits. 2^6 = 64 adresser i alt, minus netværks-ID og broadcast = 62 brugbare hosts. Subnet masken er 11000000₂ = 192."
+    },
+    {
+        "id": "net-10",
+        "title": "Protokol-matching (Applikationslaget)",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver applikationslags-protokol til dens primære formål.",
+        "prompts": ["DNS", "HTTP", "DHCP", "SMTP"],
+        "matches": [
+            "Oversætter domænenavne (f.eks. google.com) til IP-adresser",
+            "Henter websider fra en webserver",
+            "Tildeler automatisk IP-adresser til nye enheder i et netværk",
+            "Bruges til at sende e-mails mellem mailservere"
+        ],
+        "correct_mapping": {
+            "DNS": "Oversætter domænenavne (f.eks. google.com) til IP-adresser",
+            "HTTP": "Henter websider fra en webserver",
+            "DHCP": "Tildeler automatisk IP-adresser til nye enheder i et netværk",
+            "SMTP": "Bruges til at sende e-mails mellem mailservere"
+        },
+        "explanation": "DNS = navneopslag, HTTP = web, DHCP = dynamisk IP-tildeling, SMTP = afsendelse af e-mail."
+    },
+    {
+        "id": "net-11",
+        "title": "MAC-adresse vs. IP-adresse",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om MAC-adresser og IP-adresser er SANDE?",
+        "options": [
+            "En IP-adresse er logisk/hierarkisk og ændrer sig typisk, når du skifter netværk",
+            "En MAC-adresse er en 48-bit fysisk adresse, der er knyttet til netværkskortet",
+            "MAC-adresser bruges til at route pakker globalt på tværs af internettet",
+            "ARP-protokollen bruges til at finde en enheds MAC-adresse ud fra dens lokale IP-adresse"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "MAC-adresser bruges kun lokalt på linklaget (LAN) og routes ikke over internettet. IP-adresser bruges til global routing."
+    },
+    {
+        "id": "net-12",
+        "title": "Standard Porte",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match protokollen til dens velkendte standardport (well-known port).",
+        "prompts": ["HTTP", "HTTPS", "DNS", "SSH"],
+        "matches": ["80", "443", "53", "22"],
+        "correct_mapping": {
+            "HTTP": "80",
+            "HTTPS": "443",
+            "DNS": "53",
+            "SSH": "22"
+        },
+        "explanation": "Standardporte: HTTP=80, HTTPS=443, DNS=53, SSH=22."
+    },
+    {
+        "id": "net-13",
+        "title": "IPv4 vs. IPv6",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvor mange bits består henholdsvis en IPv4-adresse og en IPv6-adresse af?",
+        "options": [
+            "IPv4: 16 bits, IPv6: 64 bits",
+            "IPv4: 32 bits, IPv6: 128 bits",
+            "IPv4: 32 bits, IPv6: 64 bits",
+            "IPv4: 64 bits, IPv6: 256 bits"
+        ],
+        "correct_option": 1,
+        "explanation": "IPv4 bruger 32-bit adresser (~4,3 mia.), mens IPv6 bruger 128-bit adresser."
+    },
+    {
+        "id": "net-14",
+        "title": "Encapsulation (Dataenheder / PDU)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hvert lag i TCP/IP-modellen med det navn, dataenheden typisk kaldes på det pågældende lag.",
+        "prompts": [
+            "Applikationslaget",
+            "Transportlaget (TCP)",
+            "Netværkslaget (IP)",
+            "Linklaget"
+        ],
+        "matches": ["Message", "Segment", "Datagram / Packet", "Frame"],
+        "correct_mapping": {
+            "Applikationslaget": "Message",
+            "Transportlaget (TCP)": "Segment",
+            "Netværkslaget (IP)": "Datagram / Packet",
+            "Linklaget": "Frame"
+        },
+        "explanation": "Ved encapsulation pakkes en Message ind i et Segment, som pakkes i et Datagram/Packet, som pakkes i en Frame."
+    },
+    {
+        "id": "net-15",
+        "title": "Private IP-adresser (Reverse)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken af følgende IPv4-adresser er IKKE en reserveret privat IP-adresse (RFC 1918)?",
+        "options": ["10.0.15.4", "172.16.40.2", "192.168.1.100", "172.32.0.1"],
+        "correct_option": 3,
+        "explanation": "De private IPv4-områder er: 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x til 172.31.x.x) og 192.168.0.0/16. 172.32.0.1 er derfor en offentlig IP."
+    },
+    {
+        "id": "net-16",
+        "title": "Switch vs. Router",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den primære forskel på en netværks-switch og en router?",
+        "options": [
+            "En switch arbejder på linklaget med MAC-adresser i samme LAN, mens en router arbejder på netværkslaget med IP-adresser mellem netværk",
+            "En switch bruges kun til trådløse netværk, mens en router kun bruger kabler",
+            "En router er altid hurtigere end en switch",
+            "En switch oversætter domænenavne til IP-adresser"
+        ],
+        "correct_option": 0,
+        "explanation": "En switch forbinder enheder i samme lokale netværk (Lag 2 / MAC), mens en router forbinder forskellige netværk sammen (Lag 3 / IP)."
+    },
+    {
+        "id": "net-17",
+        "title": "Valg af transportprotokol (TCP vs. UDP)",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Til hvilke af følgende applikationer er UDP typisk et BEDRE valg end TCP?",
+        "options": [
+            "Live videostreaming / IP-telefoni (VoIP)",
+            "Overførsel af en vigtig bankfil eller PDF",
+            "Hurtige DNS-opslag",
+            "Online fast-paced multiplayer spil"
+        ],
+        "correct_options": [0, 2, 3],
+        "explanation": "Live lyd/video og spil prioriterer lav forsinkelse over 100% pakkegaranti, og DNS bruger UDP pga. det lave overhead. Filoverførsler kræver TCP, så ingen bytes går tabt."
+    },
+    {
+        "id": "net-18",
+        "title": "HTTP Statuskoder",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver HTTP-statuskode til dens betydning.",
+        "prompts": [
+            "200 OK",
+            "301 Moved Permanently",
+            "404 Not Found",
+            "500 Internal Server Error"
+        ],
+        "matches": [
+            "Forespørgslen lykkedes, og svaret sendes med",
+            "Ressourcen er flyttet permanent til en ny URL",
+            "Serveren kunne ikke finde den ønskede ressource",
+            "Der opstod en uventet fejl på serveren"
+        ],
+        "correct_mapping": {
+            "200 OK": "Forespørgslen lykkedes, og svaret sendes med",
+            "301 Moved Permanently": "Ressourcen er flyttet permanent til en ny URL",
+            "404 Not Found": "Serveren kunne ikke finde den ønskede ressource",
+            "500 Internal Server Error": "Der opstod en uventet fejl på serveren"
+        },
+        "explanation": "2xx = succes, 3xx = redirect, 4xx = klientfejl (f.eks. forkert URL), 5xx = serverfejl."
+    },
+    {
+        "id": "net-19",
+        "title": "Hvad er en Port?",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad bruges portnumre (f.eks. 80, 443, 14201) til på transportlaget?",
+        "options": [
+            "At identificere hvilken router pakken skal sendes igennem",
+            "At identificere hvilken specifik applikation/proces på en host, der skal modtage dataene",
+            "At kryptere selve dataen i pakken",
+            "At angive længden på Ethernet-kablet"
+        ],
+        "correct_option": 1,
+        "explanation": "IP-adressen finder frem til selve maskinen (host), mens portnummeret sørger for multiplexing/demultiplexing til det rigtige program på maskinen."
+    },
+    {
+        "id": "net-20",
+        "title": "Subnetting (Til samme subnet?)",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Maskine A har IP 192.168.1.50/24 og Maskine B har IP 192.168.1.120/24. Ligger de på samme lokale subnet?",
+        "options": [
+            "Ja, fordi de første 24 bits (192.168.1) er ens",
+            "Nej, fordi 50 og 120 er forskellige",
+            "Nej, fordi de har forskellige subnet masker",
+            "Kun hvis de er forbundet via TCP"
+        ],
+        "correct_option": 0,
+        "explanation": "/24 betyder, at netværks-ID'et er de første 3 oktetter (255.255.255.0). Da begge starter med 192.168.1, er de på samme subnet."
+    },
+    {
+        "id": "net-21",
+        "title": "Client-Server vs. P2P",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad kendetegner en Peer-to-Peer (P2P) netværksarkitektur frem for Client-Server?",
+        "options": [
+            "Alle klienter skal altid kommunikere gennem én central server",
+            "Deltagende enheder (peers) kommunikerer direkte med hinanden og fungerer både som klient og server",
+            "P2P kan kun fungere med UDP",
+            "P2P kræver, at alle enheder har en offentlig IPv4-adresse"
+        ],
+        "correct_option": 1,
+        "explanation": "I P2P (f.eks. BitTorrent) deler og henter brugerne ressourcer direkte hos hinanden uden at være afhængige af én altid-tændt central server."
+    },
+    {
+        "id": "net-22",
+        "title": "TTL (Time To Live) i IP",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med TTL-feltet (Time To Live) i en IPv4-header?",
+        "options": [
+            "At fortælle modtageren hvor mange sekunder den må gemme pakken i RAM",
+            "At forhindre pakker i at cirkulere uendeligt i netværket (routing loops)",
+            "At måle båndbredden på forbindelsen",
+            "At angive hvornår TCP-forbindelsen skal lukkes"
+        ],
+        "correct_option": 1,
+        "explanation": "Hver gang en router videresender en pakke, trækker den 1 fra TTL. Når TTL rammer 0, droppes pakken, så den ikke kører i ring for evigt."
+    },
+    {
+        "id": "net-23",
+        "title": "CSMA/CD vs. CSMA/CA",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvorfor bruger Wi-Fi (trådløst netværk) CSMA/CA (Collision Avoidance) i stedet for CSMA/CD (Collision Detection) som kablet Ethernet?",
+        "options": [
+            "Fordi Wi-Fi ikke kan opleve kollisioner",
+            "Fordi trådløse enheder typisk ikke kan lytte og sende på samme tid og har problemer med 'hidden nodes'",
+            "Fordi Wi-Fi ikke bruger MAC-adresser",
+            "Fordi kabler kun virker med halv dupleks"
+        ],
+        "correct_option": 1,
+        "explanation": "På et trådløst medie drukner et indgående signal i ens eget stærke udgående signal, så man kan ikke nemt opdage en kollision mens man sender — man forsøger i stedet at undgå den."
+    },
+    {
+        "id": "net-24",
+        "title": "Socket Programming (Server vs. Client)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken af følgende metodekald bruges KUN på en TCP-server (og ikke på klienten) for at vente på indkommende forbindelser?",
+        "options": ["connect()", "send()", "listen() og accept()", "recv()"],
+        "correct_option": 2,
+        "explanation": "En TCP-server binder sig til en port, kalder listen() for at lytte, og accept() for at tage imod en klients connect()."
+    },
+    {
+        "id": "net-25",
+        "title": "DNS Hierarki",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den korrekte rækkefølge, som DNS-forespørgsler typisk arbejder sig igennem (fra øverste niveau til bunden), hvis svaret ikke er cachet?",
+        "options": [
+            "Root server -> TLD server (.dk/.com) -> Authoritative DNS server",
+            "TLD server -> Root server -> Authoritative DNS server",
+            "Authoritative DNS server -> Root server -> TLD server",
+            "DHCP server -> Root server -> Browser cache"
+        ],
+        "correct_option": 0,
+        "explanation": "DNS-hierarkiet går fra toppen: først Root-serveren, som peger på Top-Level Domain (TLD, f.eks. .dk), som peger på domænets Authoritative DNS-server."
     }
 ]
