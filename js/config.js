@@ -8,9 +8,32 @@
         DEFAULT_COUNT_MIN: 24,
         DEFAULT_COUNT_MAX: 30,
 
+        CATEGORY_ORDER: [
+            "Bits & logik",
+            "VOLE/Computerarkitektur",
+            "Operativsystemer",
+            "Netværk",
+            "Algoritmer",
+            "Python",
+        ],
+
+        CATEGORY_LABELS: {
+            "Bits & Logic": "Bits & logik",
+            "Bits & logik": "Bits & logik",
+            "VOLE/Architecture": "VOLE/Computerarkitektur",
+            "VOLE/Computerarkitektur": "VOLE/Computerarkitektur",
+            OS: "Operativsystemer",
+            Operativsystemer: "Operativsystemer",
+            Networks: "Netværk",
+            Netværk: "Netværk",
+            Algorithms: "Algoritmer",
+            Algoritmer: "Algoritmer",
+            Python: "Python",
+        },
+
         QUESTION_TYPES: [
             { value: "mcq", label: "Multiple choice" },
-            { value: "multi_select", label: "Flervalg" },
+            { value: "multi_select", label: "Multiple select" },
             { value: "drag_match", label: "Træk og match" },
             { value: "fill_blank", label: "Udfyld felter" },
         ],

@@ -3,7 +3,7 @@
 
     const TYPE_LABELS = {
         mcq: "Multiple choice",
-        multi_select: "Flervalg",
+        multi_select: "Multiple select",
         drag_match: "Træk og match",
         fill_blank: "Udfyld felter",
     };
@@ -21,10 +21,33 @@
         return node;
     }
 
+    function getCategoryLabel(category) {
+        const labels = (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_LABELS) || {};
+        return labels[category] || category;
+    }
+
+    function sortCategories(categories) {
+        const order = (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_ORDER) || [];
+        const rank = new Map(order.map((cat, idx) => [cat, idx]));
+
+        return categories.slice().sort((a, b) => {
+            const labelA = getCategoryLabel(a);
+            const labelB = getCategoryLabel(b);
+            const rankA = rank.has(labelA)
+                ? rank.get(labelA)
+                : Number.MAX_SAFE_INTEGER;
+            const rankB = rank.has(labelB)
+                ? rank.get(labelB)
+                : Number.MAX_SAFE_INTEGER;
+            if (rankA !== rankB) return rankA - rankB;
+            return labelA.localeCompare(labelB, "da");
+        });
+    }
+
     function renderSetupFilters(questions) {
-        const categories = Array.from(
-            new Set(questions.map((q) => q.category)),
-        ).sort();
+        const categories = sortCategories(
+            Array.from(new Set(questions.map((q) => q.category))),
+        );
         const catContainer = document.getElementById("cfg-categories");
         catContainer.innerHTML = "";
         categories.forEach((cat) => {
@@ -35,7 +58,7 @@
             input.value = cat;
             input.checked = true;
             label.appendChild(input);
-            label.appendChild(document.createTextNode(cat));
+            label.appendChild(document.createTextNode(getCategoryLabel(cat)));
             catContainer.appendChild(label);
         });
 
@@ -115,7 +138,9 @@
 
         document.getElementById("q-progress").textContent =
             `Spørgsmål ${state.currentIndex + 1} / ${total}`;
-        document.getElementById("q-category").textContent = q.category;
+        document.getElementById("q-category").textContent = getCategoryLabel(
+            q.category,
+        );
         document.getElementById("q-difficulty").textContent =
             DIFFICULTY_LABELS[q.difficulty] || q.difficulty;
         document.getElementById("q-type").textContent =
@@ -364,14 +389,30 @@
         const table = el("table", "review-table");
         const thead = el("thead");
         thead.innerHTML =
-            "<tr><th>Kategori</th><th>Spørgsmål</th><th>Vægtet score</th><th>Præcision</th></tr>";
+            "<tr><th>Emne</th><th>Spørgsmål</th><th>Vægtet score</th><th>Præcision</th></tr>";
         table.appendChild(thead);
         const tbody = el("tbody");
-        results.categories.forEach((c) => {
+        const sortedCategories = results.categories.slice().sort((a, b) => {
+            const order =
+                (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_ORDER) || [];
+            const rank = new Map(order.map((cat, idx) => [cat, idx]));
+            const labelA = getCategoryLabel(a.category);
+            const labelB = getCategoryLabel(b.category);
+            const rankA = rank.has(labelA)
+                ? rank.get(labelA)
+                : Number.MAX_SAFE_INTEGER;
+            const rankB = rank.has(labelB)
+                ? rank.get(labelB)
+                : Number.MAX_SAFE_INTEGER;
+            if (rankA !== rankB) return rankA - rankB;
+            return labelA.localeCompare(labelB, "da");
+        });
+
+        sortedCategories.forEach((c) => {
             const tr = el("tr");
             const pct =
                 c.total > 0 ? Math.round((c.earned / c.total) * 100) : 0;
-            tr.appendChild(el("td", "", c.category));
+            tr.appendChild(el("td", "", getCategoryLabel(c.category)));
             tr.appendChild(el("td", "", String(c.count)));
             tr.appendChild(
                 el(
@@ -424,15 +465,15 @@
 
     function renderHandbookCategories(questions) {
         const select = document.getElementById("handbook-category");
-        const categories = Array.from(
-            new Set(questions.map((q) => q.category)),
-        ).sort();
+        const categories = sortCategories(
+            Array.from(new Set(questions.map((q) => q.category))),
+        );
         select.innerHTML = "";
         const allOpt = el("option", "", "Alle emner");
         allOpt.value = "all";
         select.appendChild(allOpt);
         categories.forEach((cat) => {
-            const opt = el("option", "", cat);
+            const opt = el("option", "", getCategoryLabel(cat));
             opt.value = cat;
             select.appendChild(opt);
         });
@@ -453,6 +494,7 @@
                 q.id,
                 q.title,
                 q.category,
+                getCategoryLabel(q.category),
                 q.difficulty,
                 q.type,
                 q.text,
@@ -489,7 +531,9 @@
 
             const meta = el("div", "question-meta");
             meta.appendChild(el("span", "badge", `#${idx + 1}`));
-            meta.appendChild(el("span", "badge badge-muted", q.category));
+            meta.appendChild(
+                el("span", "badge badge-muted", getCategoryLabel(q.category)),
+            );
             meta.appendChild(
                 el(
                     "span",

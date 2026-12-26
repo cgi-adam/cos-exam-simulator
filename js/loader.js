@@ -2,6 +2,11 @@
     const COSExam = (global.COSExam = global.COSExam || {});
     const VALID_TYPES = ["mcq", "multi_select", "drag_match", "fill_blank"];
 
+    function normalizeCategory(category) {
+        const labels = (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_LABELS) || {};
+        return labels[category] || category;
+    }
+
     function validateQuestion(q, index) {
         if (!q || typeof q !== "object") {
             return `Spørgsmål #${index + 1} er ikke et objekt.`;
@@ -24,7 +29,7 @@
                 !Array.isArray(q.options) ||
                 !Array.isArray(q.correct_options)
             ) {
-                return `Flervalg "${q.id}" kræver options[] og correct_options[].`;
+                return `Multiple select "${q.id}" kræver options[] og correct_options[].`;
             }
         } else if (q.type === "drag_match") {
             if (
@@ -59,6 +64,7 @@
         }
         return data.map((q) => ({
             ...q,
+            category: normalizeCategory(q.category),
             weight: typeof q.weight === "number" && q.weight > 0 ? q.weight : 1,
             difficulty: q.difficulty || "medium",
         }));
