@@ -4,27 +4,27 @@
 
     function validateQuestion(q, index) {
         if (!q || typeof q !== "object") {
-            return `Question #${index + 1} is not an object.`;
+            return `Spørgsmål #${index + 1} er ikke et objekt.`;
         }
         if (!q.id || !q.title || !q.category || !q.type) {
-            return `Question #${index + 1} is missing required fields (id, title, category, type).`;
+            return `Spørgsmål #${index + 1} mangler påkrævede felter (id, title, category, type).`;
         }
         if (!VALID_TYPES.includes(q.type)) {
-            return `Question "${q.id}" has invalid type "${q.type}".`;
+            return `Spørgsmål "${q.id}" har ugyldig type "${q.type}".`;
         }
         if (q.type === "mcq") {
             if (
                 !Array.isArray(q.options) ||
                 typeof q.correct_option !== "number"
             ) {
-                return `MCQ "${q.id}" requires options[] and numeric correct_option.`;
+                return `MCQ "${q.id}" kræver options[] og numerisk correct_option.`;
             }
         } else if (q.type === "multi_select") {
             if (
                 !Array.isArray(q.options) ||
                 !Array.isArray(q.correct_options)
             ) {
-                return `Multi-select "${q.id}" requires options[] and correct_options[].`;
+                return `Flervalg "${q.id}" kræver options[] og correct_options[].`;
             }
         } else if (q.type === "drag_match") {
             if (
@@ -32,11 +32,11 @@
                 !Array.isArray(q.matches) ||
                 !q.correct_mapping
             ) {
-                return `Drag-match "${q.id}" requires prompts[], matches[], and correct_mapping.`;
+                return `Træk-og-match "${q.id}" kræver prompts[], matches[] og correct_mapping.`;
             }
         } else if (q.type === "fill_blank") {
             if (!Array.isArray(q.boxes) || !Array.isArray(q.correct_values)) {
-                return `Fill-blank "${q.id}" requires boxes[] and correct_values[].`;
+                return `Udfyld-felter "${q.id}" kræver boxes[] og correct_values[].`;
             }
         }
         return null;
@@ -44,14 +44,16 @@
 
     function validateBank(data) {
         if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("Question bank must be a non-empty JSON array.");
+            throw new Error(
+                "Spørgsmålsbanken skal være et ikke-tomt JSON-array.",
+            );
         }
         const seenIds = new Set();
         for (let i = 0; i < data.length; i++) {
             const err = validateQuestion(data[i], i);
             if (err) throw new Error(err);
             if (seenIds.has(data[i].id)) {
-                throw new Error(`Duplicate question id "${data[i].id}".`);
+                throw new Error(`Dobbelt spørgsmåls-id "${data[i].id}".`);
             }
             seenIds.add(data[i].id);
         }
@@ -65,7 +67,9 @@
     async function tryFetchDefault() {
         const res = await fetch("./questions.json", { cache: "no-store" });
         if (!res.ok) {
-            throw new Error(`HTTP ${res.status} loading questions.json`);
+            throw new Error(
+                `HTTP ${res.status} ved indlæsning af questions.json`,
+            );
         }
         const data = await res.json();
         return validateBank(data);
@@ -82,7 +86,7 @@
                     reject(err);
                 }
             };
-            reader.onerror = () => reject(new Error("Failed to read file."));
+            reader.onerror = () => reject(new Error("Kunne ikke læse filen."));
             reader.readAsText(file);
         });
     }

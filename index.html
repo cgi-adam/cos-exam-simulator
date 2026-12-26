@@ -1,32 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="da">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>SDU COS (Computersystemer) Exam Simulator</title>
+        <title>SDU COS (Computersystemer) Eksamenssimulator</title>
         <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
         <header class="app-header">
-            <h1>SDU COS Exam Simulator</h1>
+            <div class="header-left">
+                <h1>SDU COS Eksamenssimulator</h1>
+                <nav id="top-nav" class="top-nav" aria-label="Hovednavigation">
+                    <button
+                        id="btn-nav-home"
+                        class="nav-btn active"
+                        type="button"
+                    >
+                        Hovedmenu
+                    </button>
+                    <button id="btn-nav-handbook" class="nav-btn" type="button">
+                        Håndbog
+                    </button>
+                </nav>
+            </div>
+
             <div id="exam-header-controls" class="header-controls hidden">
                 <div id="timer-display" class="timer-display">90:00</div>
                 <button id="btn-freeze" class="btn btn-secondary" type="button">
-                    Freeze
+                    Frys
                 </button>
                 <button id="btn-end-exam" class="btn btn-danger" type="button">
-                    End Exam
+                    Afslut eksamen
                 </button>
             </div>
         </header>
 
         <main class="container">
-            <!-- ==================== VIEW 1: SETUP SCREEN ==================== -->
+            <!-- ==================== VISNING 1: OPSÆTNING ==================== -->
             <section id="view-setup" class="view">
                 <div id="resume-banner" class="banner hidden">
                     <p>
-                        <strong>Saved exam detected.</strong> You have an
-                        unfinished exam in progress.
+                        <strong>Gemt eksamen fundet.</strong> Du har en
+                        uafsluttet eksamen i gang.
                     </p>
                     <div class="banner-actions">
                         <button
@@ -34,26 +49,26 @@
                             class="btn btn-primary"
                             type="button"
                         >
-                            Resume Exam
+                            Genoptag eksamen
                         </button>
                         <button
                             id="btn-discard-save"
                             class="btn btn-secondary"
                             type="button"
                         >
-                            Discard &amp; Start Fresh
+                            Slet og start forfra
                         </button>
                     </div>
                 </div>
 
-                <div class="card">
-                    <h2>Question Bank</h2>
+                <div id="question-bank-card" class="card">
+                    <h2>Spørgsmålsbank</h2>
                     <div id="bank-status" class="status-box">
-                        Loading <code>questions.json</code>…
+                        Indlæser <code>questions.json</code>…
                     </div>
                     <div class="loader-controls">
                         <label class="file-label">
-                            <span>Upload JSON File:</span>
+                            <span>Upload JSON-fil:</span>
                             <input
                                 id="file-input"
                                 type="file"
@@ -65,24 +80,26 @@
                             class="btn btn-secondary"
                             type="button"
                         >
-                            Use Built-in Sample Data
+                            Brug indbygget eksempeldata
                         </button>
                     </div>
                 </div>
 
                 <form id="setup-form" class="card">
-                    <h2>Exam Configuration</h2>
+                    <h2>Eksamenskonfiguration</h2>
 
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="cfg-time-preset">Time Length</label>
+                            <label for="cfg-time-preset">Tidsramme</label>
                             <select id="cfg-time-preset">
-                                <option value="90">Default (90 min)</option>
+                                <option value="90">Standard (90 min)</option>
                                 <option value="120">
-                                    Extra Time (120 min)
+                                    Ekstra tid (120 min)
                                 </option>
-                                <option value="0">Unlimited</option>
-                                <option value="custom">Custom (minutes)</option>
+                                <option value="0">Ubegrænset</option>
+                                <option value="custom">
+                                    Brugerdefineret (minutter)
+                                </option>
                             </select>
                             <input
                                 id="cfg-time-custom"
@@ -91,19 +108,17 @@
                                 min="1"
                                 max="600"
                                 value="60"
-                                placeholder="Minutes"
+                                placeholder="Minutter"
                             />
                         </div>
 
                         <div class="form-group">
-                            <label for="cfg-count-mode"
-                                >Number of Questions</label
-                            >
+                            <label for="cfg-count-mode">Antal spørgsmål</label>
                             <select id="cfg-count-mode">
                                 <option value="default">
-                                    Default (Random 24–30)
+                                    Standard (Tilfældigt 24–30)
                                 </option>
-                                <option value="custom">Custom</option>
+                                <option value="custom">Brugerdefineret</option>
                             </select>
                             <input
                                 id="cfg-count-custom"
@@ -111,31 +126,31 @@
                                 type="number"
                                 min="1"
                                 value="10"
-                                placeholder="Count"
+                                placeholder="Antal"
                             />
                             <small id="available-count-hint" class="hint"
-                                >Available after filters: 0</small
+                                >Tilgængelige efter filtre: 0</small
                             >
                         </div>
 
                         <div class="form-group">
-                            <label for="cfg-difficulty">Difficulty</label>
+                            <label for="cfg-difficulty">Sværhedsgrad</label>
                             <select id="cfg-difficulty">
-                                <option value="mixed">Mixed (All)</option>
-                                <option value="easy">Easy</option>
-                                <option value="medium">Medium</option>
-                                <option value="hard">Hard</option>
+                                <option value="mixed">Blandet (Alle)</option>
+                                <option value="easy">Let</option>
+                                <option value="medium">Middel</option>
+                                <option value="hard">Svær</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Categories</label>
+                        <label>Kategorier</label>
                         <div id="cfg-categories" class="checkbox-group"></div>
                     </div>
 
                     <div class="form-group">
-                        <label>Question Types</label>
+                        <label>Spørgsmålstyper</label>
                         <div id="cfg-types" class="checkbox-group"></div>
                     </div>
 
@@ -143,7 +158,7 @@
                         <div class="form-group toggle-group">
                             <label>
                                 <input id="cfg-bonus-enabled" type="checkbox" />
-                                Include PA1/PA2 Bonus Points (0–10)
+                                Medregn PA1/PA2 bonuspoint (0–10)
                             </label>
                             <input
                                 id="cfg-bonus-points"
@@ -159,7 +174,7 @@
                         <div class="form-group toggle-group">
                             <label>
                                 <input id="cfg-practice-mode" type="checkbox" />
-                                Practice Mode (reveal feedback immediately)
+                                Øvetilstand (vis feedback med det samme)
                             </label>
                         </div>
 
@@ -170,7 +185,7 @@
                                     type="checkbox"
                                     checked
                                 />
-                                Shuffle answer order (MCQ &amp; Multi-select)
+                                Bland svarrækkefølge (MCQ og Flervalg)
                             </label>
                         </div>
                     </div>
@@ -182,42 +197,42 @@
                             type="submit"
                             disabled
                         >
-                            Start Exam
+                            Start eksamen
                         </button>
                     </div>
                 </form>
             </section>
 
-            <!-- ==================== VIEW 2: EXAM VIEW ==================== -->
+            <!-- ==================== VISNING 2: EKSAMEN ==================== -->
             <section id="view-exam" class="view hidden">
                 <div class="exam-layout">
                     <div class="card exam-main">
                         <div class="question-meta">
                             <span id="q-progress" class="badge"
-                                >Question 1 / 1</span
+                                >Spørgsmål 1 / 1</span
                             >
                             <span id="q-category" class="badge badge-muted"
-                                >Category</span
+                                >Kategori</span
                             >
                             <span id="q-difficulty" class="badge badge-muted"
-                                >Difficulty</span
+                                >Sværhedsgrad</span
                             >
                             <span id="q-type" class="badge badge-muted"
                                 >Type</span
                             >
                             <span id="q-weight" class="badge badge-muted"
-                                >1 pt</span
+                                >1 point</span
                             >
                             <button
                                 id="btn-flag"
                                 class="btn btn-flag"
                                 type="button"
                             >
-                                Flag for Review
+                                Markér til gennemsyn
                             </button>
                         </div>
 
-                        <h2 id="q-title">Question Title</h2>
+                        <h2 id="q-title">Spørgsmålstitel</h2>
                         <div id="q-body" class="question-body"></div>
                         <div id="q-feedback" class="feedback-box hidden"></div>
 
@@ -227,83 +242,118 @@
                                 class="btn btn-secondary"
                                 type="button"
                             >
-                                Previous
+                                Forrige
                             </button>
                             <button
                                 id="btn-next"
                                 class="btn btn-primary"
                                 type="button"
                             >
-                                Next
+                                Næste
                             </button>
                         </div>
                     </div>
 
                     <aside class="card exam-sidebar">
-                        <h3>Overview</h3>
+                        <h3>Oversigt</h3>
                         <div class="legend">
                             <span
-                                ><i class="dot dot-answered"></i> Answered</span
+                                ><i class="dot dot-answered"></i> Besvaret</span
                             >
                             <span
                                 ><i class="dot dot-unanswered"></i>
-                                Unanswered</span
+                                Ubesvaret</span
                             >
-                            <span><i class="dot dot-flagged"></i> Flagged</span>
+                            <span
+                                ><i class="dot dot-flagged"></i> Markeret</span
+                            >
                         </div>
                         <div id="overview-grid" class="overview-grid"></div>
                     </aside>
                 </div>
             </section>
 
-            <!-- ==================== VIEW 3: REVIEW SCREEN ==================== -->
+            <!-- ==================== VISNING 3: GENNEMGANG ==================== -->
             <section id="view-review" class="view hidden">
                 <div class="card">
                     <div class="review-header">
-                        <h2>Exam Results &amp; Review</h2>
+                        <h2>Eksamensresultat og gennemgang</h2>
                         <button
                             id="btn-new-exam"
                             class="btn btn-primary"
                             type="button"
                         >
-                            Back to Setup
+                            Tilbage til opsætning
                         </button>
                     </div>
                     <div id="review-summary" class="summary-grid"></div>
                 </div>
 
                 <div class="card">
-                    <h3>Category Breakdown</h3>
+                    <h3>Fordeling pr. kategori</h3>
                     <div id="review-categories"></div>
                 </div>
 
                 <div class="card">
-                    <h3>Question-by-Question Review</h3>
+                    <h3>Gennemgang af hvert spørgsmål</h3>
                     <div id="review-questions" class="review-list"></div>
                 </div>
             </section>
+
+            <!-- ==================== VISNING 4: HÅNDBOG ==================== -->
+            <section id="view-handbook" class="view hidden">
+                <div class="card">
+                    <h2>Spørgsmålshåndbog (Svar vist)</h2>
+                    <p class="hint">
+                        Alle svar og forklaringer er udfoldet herunder til
+                        hurtig offline-opslag og søgning med
+                        <code>Ctrl+F</code>.
+                    </p>
+                    <div class="handbook-controls">
+                        <div class="form-group">
+                            <label for="handbook-category"
+                                >Filtrér efter kategori</label
+                            >
+                            <select id="handbook-category">
+                                <option value="all">Alle kategorier</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="handbook-search">Hurtig søgning</label>
+                            <input
+                                id="handbook-search"
+                                type="text"
+                                placeholder="Filtrér efter nøgleord, titel, kode..."
+                            />
+                        </div>
+                    </div>
+                    <div id="handbook-count" class="hint"></div>
+                </div>
+
+                <div id="handbook-list" class="handbook-list"></div>
+            </section>
         </main>
 
-        <!-- ==================== FREEZE OVERLAY ==================== -->
+        <!-- ==================== FRYS-OVERLAY ==================== -->
         <div
             id="freeze-overlay"
             class="freeze-overlay hidden"
             aria-hidden="true"
         >
             <div class="freeze-modal card">
-                <h2>Exam Frozen</h2>
-                <p>The timer is paused and the exam interface is locked.</p>
+                <h2>Eksamen frosset</h2>
+                <p>Timeren er sat på pause, og eksamensfladen er låst.</p>
                 <button
                     id="btn-unfreeze"
                     class="btn btn-primary btn-lg"
                     type="button"
                 >
-                    Unfreeze &amp; Resume
+                    Genoptag eksamen
                 </button>
             </div>
         </div>
 
-        <!-- Scripts loaded in dependency order (works on GitHub Pages AND file://) -->
+        <!-- Scripts indlæst i afhængighedsrækkefølge (virker både på GitHub Pages og file://) -->
         <script src="js/config.js" defer></script>
         <script src="js/sample-data.js" defer></script>
         <script src="js/loader.js" defer></script>

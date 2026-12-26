@@ -1,6 +1,19 @@
 (function (global) {
     const COSExam = (global.COSExam = global.COSExam || {});
 
+    const TYPE_LABELS = {
+        mcq: "Multiple choice",
+        multi_select: "Flervalg",
+        drag_match: "Træk og match",
+        fill_blank: "Udfyld felter",
+    };
+
+    const DIFFICULTY_LABELS = {
+        easy: "Let",
+        medium: "Middel",
+        hard: "Svær",
+    };
+
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -42,22 +55,20 @@
     }
 
     function formatUserAnswer(q, ans) {
-        if (ans === undefined || ans === null) return "Unanswered";
-        if (q.type === "mcq") return q.options[ans] ?? "Unanswered";
+        if (ans === undefined || ans === null) return "Ubesvaret";
+        if (q.type === "mcq") return q.options[ans] ?? "Ubesvaret";
         if (q.type === "multi_select") {
             return ans.length
                 ? ans.map((i) => q.options[i]).join(", ")
-                : "Unanswered";
+                : "Ubesvaret";
         }
         if (q.type === "drag_match") {
-            const entries = q.prompts.map(
-                (p) => `${p} → ${ans[p] || "(empty)"}`,
-            );
+            const entries = q.prompts.map((p) => `${p} → ${ans[p] || "(tom)"}`);
             return entries.join(" | ");
         }
         if (q.type === "fill_blank") {
             return q.boxes
-                .map((b, i) => `${b}: ${ans[i] || "(empty)"}`)
+                .map((b, i) => `${b}: ${ans[i] || "(tom)"}`)
                 .join(" | ");
         }
         return String(ans);
@@ -89,11 +100,9 @@
 
         container.innerHTML = "";
         const pct = Math.round(ratio * 100);
+        container.appendChild(el("strong", "", `Øvefeedback: ${pct}% point. `));
         container.appendChild(
-            el("strong", "", `Practice Feedback: ${pct}% credit. `),
-        );
-        container.appendChild(
-            el("span", "", `Correct answer: ${formatCorrectAnswer(q)}`),
+            el("span", "", `Korrekt svar: ${formatCorrectAnswer(q)}`),
         );
         if (q.explanation) {
             container.appendChild(el("div", "explanation", q.explanation));
@@ -105,21 +114,20 @@
         const isLast = state.currentIndex === total - 1;
 
         document.getElementById("q-progress").textContent =
-            `Question ${state.currentIndex + 1} / ${total}`;
+            `Spørgsmål ${state.currentIndex + 1} / ${total}`;
         document.getElementById("q-category").textContent = q.category;
-        document.getElementById("q-difficulty").textContent = q.difficulty;
-        document.getElementById("q-type").textContent = q.type.replace(
-            "_",
-            " ",
-        );
+        document.getElementById("q-difficulty").textContent =
+            DIFFICULTY_LABELS[q.difficulty] || q.difficulty;
+        document.getElementById("q-type").textContent =
+            TYPE_LABELS[q.type] || q.type.replace("_", " ");
         document.getElementById("q-weight").textContent =
-            `${q.weight} pt${q.weight === 1 ? "" : "s"}`;
+            `${q.weight} ${q.weight === 1 ? "point" : "point"}`;
         document.getElementById("q-title").textContent = q.title;
 
         const flagBtn = document.getElementById("btn-flag");
         const flagged = state.flagged.includes(q.id);
         flagBtn.classList.toggle("active", flagged);
-        flagBtn.textContent = flagged ? "Flagged" : "Flag for Review";
+        flagBtn.textContent = flagged ? "Markeret" : "Markér til gennemsyn";
 
         const body = document.getElementById("q-body");
         body.innerHTML = "";
@@ -182,7 +190,7 @@
                 el(
                     "p",
                     "hint",
-                    "Drag an option from the pool into each matching box below. Each option can only be used once.",
+                    "Træk en svarmulighed fra puljen ind i hvert felt herunder. Hver mulighed kan kun bruges én gang.",
                 ),
             );
 
@@ -195,7 +203,7 @@
                     el(
                         "span",
                         "hint",
-                        "All options placed. Remove one with × to reassign.",
+                        "Alle muligheder er placeret. Fjern en med × for at flytte den.",
                     ),
                 );
             } else {
@@ -240,7 +248,7 @@
                     });
                     zone.appendChild(clearBtn);
                 } else {
-                    zone.appendChild(el("span", "hint", "Drop here"));
+                    zone.appendChild(el("span", "hint", "Slip her"));
                 }
 
                 zone.addEventListener("dragover", (e) => {
@@ -255,7 +263,6 @@
                     zone.classList.remove("drag-over");
                     const dropped = e.dataTransfer.getData("text/plain");
                     if (dropped) {
-                        // Ensure each match can only belong to one prompt
                         Object.keys(currentMap).forEach((key) => {
                             if (currentMap[key] === dropped)
                                 delete currentMap[key];
@@ -283,7 +290,6 @@
                 input.value = currentVals[idx] || "";
                 input.addEventListener("input", () => {
                     currentVals[idx] = input.value;
-                    // skipRerender keeps keyboard focus intact while typing
                     onAnswerChange([...currentVals], { skipRerender: true });
                 });
                 wrap.appendChild(input);
@@ -304,11 +310,11 @@
         const nextBtn = document.getElementById("btn-next");
         nextBtn.disabled = false;
         if (isLast) {
-            nextBtn.textContent = "End Exam";
+            nextBtn.textContent = "Afslut eksamen";
             nextBtn.classList.remove("btn-primary");
             nextBtn.classList.add("btn-danger");
         } else {
-            nextBtn.textContent = "Next";
+            nextBtn.textContent = "Næste";
             nextBtn.classList.remove("btn-danger");
             nextBtn.classList.add("btn-primary");
         }
@@ -339,14 +345,14 @@
             summary.appendChild(card);
         };
 
-        addStat("Exam Score (0–100)", String(results.examScore));
+        addStat("Eksamensscore (0–100)", String(results.examScore));
         if (config.bonusEnabled) {
-            addStat("PA Bonus (0–10)", `+${results.bonusPoints}`);
+            addStat("PA-bonus (0–10)", `+${results.bonusPoints}`);
         }
-        addStat("Final Total", String(results.finalTotal));
-        addStat("Danish 7-Point Grade", results.grade);
+        addStat("Samlet total", String(results.finalTotal));
+        addStat("7-trinskarakter", results.grade);
         addStat(
-            "Weighted Points",
+            "Vægtede point",
             `${results.earnedWeight} / ${results.totalWeight}`,
         );
 
@@ -355,7 +361,7 @@
         const table = el("table", "review-table");
         const thead = el("thead");
         thead.innerHTML =
-            "<tr><th>Category</th><th>Questions</th><th>Weighted Score</th><th>Accuracy</th></tr>";
+            "<tr><th>Kategori</th><th>Spørgsmål</th><th>Vægtet score</th><th>Præcision</th></tr>";
         table.appendChild(thead);
         const tbody = el("tbody");
         results.categories.forEach((c) => {
@@ -392,7 +398,7 @@
                 el(
                     "strong",
                     "",
-                    `Q${idx + 1}: ${q.title} (${Math.round(item.earned * 100) / 100} / ${item.weight} pts)`,
+                    `Q${idx + 1}: ${q.title} (${Math.round(item.earned * 100) / 100} / ${item.weight} point)`,
                 ),
             );
             box.appendChild(el("p", "", q.text));
@@ -400,16 +406,163 @@
                 el(
                     "div",
                     "",
-                    `Your answer: ${formatUserAnswer(q, item.userAnswer)}`,
+                    `Dit svar: ${formatUserAnswer(q, item.userAnswer)}`,
                 ),
             );
             box.appendChild(
-                el("div", "", `Correct answer: ${formatCorrectAnswer(q)}`),
+                el("div", "", `Korrekt svar: ${formatCorrectAnswer(q)}`),
             );
             if (q.explanation) {
                 box.appendChild(el("div", "explanation", q.explanation));
             }
             list.appendChild(box);
+        });
+    }
+
+    function renderHandbookCategories(questions) {
+        const select = document.getElementById("handbook-category");
+        const categories = Array.from(
+            new Set(questions.map((q) => q.category)),
+        ).sort();
+        select.innerHTML = "";
+        const allOpt = el("option", "", "Alle kategorier");
+        allOpt.value = "all";
+        select.appendChild(allOpt);
+        categories.forEach((cat) => {
+            const opt = el("option", "", cat);
+            opt.value = cat;
+            select.appendChild(opt);
+        });
+    }
+
+    function renderHandbookList(questions, categoryFilter, searchQuery) {
+        const query = (searchQuery || "").trim().toLowerCase();
+        const filtered = questions.filter((q) => {
+            if (
+                categoryFilter &&
+                categoryFilter !== "all" &&
+                q.category !== categoryFilter
+            ) {
+                return false;
+            }
+            if (!query) return true;
+            const haystack = [
+                q.id,
+                q.title,
+                q.category,
+                q.difficulty,
+                q.type,
+                q.text,
+                q.code || "",
+                q.explanation || "",
+                formatCorrectAnswer(q),
+            ]
+                .join(" ")
+                .toLowerCase();
+            return haystack.includes(query);
+        });
+
+        document.getElementById("handbook-count").textContent =
+            `Viser ${filtered.length} ud af ${questions.length} spørgsmål.`;
+
+        const list = document.getElementById("handbook-list");
+        list.innerHTML = "";
+
+        if (filtered.length === 0) {
+            const empty = el("div", "card");
+            empty.appendChild(
+                el(
+                    "p",
+                    "hint",
+                    "Ingen spørgsmål matcher dit nuværende filter.",
+                ),
+            );
+            list.appendChild(empty);
+            return;
+        }
+
+        filtered.forEach((q, idx) => {
+            const card = el("article", "card handbook-item");
+
+            const meta = el("div", "question-meta");
+            meta.appendChild(el("span", "badge", `#${idx + 1}`));
+            meta.appendChild(el("span", "badge badge-muted", q.category));
+            meta.appendChild(
+                el(
+                    "span",
+                    "badge badge-muted",
+                    DIFFICULTY_LABELS[q.difficulty] || q.difficulty,
+                ),
+            );
+            meta.appendChild(
+                el(
+                    "span",
+                    "badge badge-muted",
+                    TYPE_LABELS[q.type] || q.type.replace("_", " "),
+                ),
+            );
+            meta.appendChild(
+                el(
+                    "span",
+                    "badge badge-muted",
+                    `${q.weight} ${q.weight === 1 ? "point" : "point"}`,
+                ),
+            );
+            card.appendChild(meta);
+
+            card.appendChild(el("h3", "", q.title));
+            card.appendChild(el("p", "", q.text));
+
+            if (q.code) {
+                const pre = el("pre", "code-block");
+                pre.appendChild(el("code", "", q.code));
+                card.appendChild(pre);
+            }
+
+            if (q.image) {
+                const img = el("img", "q-image");
+                img.src = q.image;
+                img.alt = q.title;
+                card.appendChild(img);
+            }
+
+            if (
+                (q.type === "mcq" || q.type === "multi_select") &&
+                Array.isArray(q.options)
+            ) {
+                const ul = el("ul", "handbook-options");
+                q.options.forEach((optText, i) => {
+                    const isCorrect =
+                        q.type === "mcq"
+                            ? i === q.correct_option
+                            : Array.isArray(q.correct_options) &&
+                              q.correct_options.includes(i);
+                    const li = el(
+                        "li",
+                        "",
+                        isCorrect ? `${optText} ✓` : optText,
+                    );
+                    if (isCorrect) li.style.fontWeight = "700";
+                    ul.appendChild(li);
+                });
+                card.appendChild(ul);
+            }
+
+            const answerBox = el("div", "handbook-answer");
+            answerBox.appendChild(el("strong", "", "Svar: "));
+            answerBox.appendChild(
+                document.createTextNode(formatCorrectAnswer(q)),
+            );
+            card.appendChild(answerBox);
+
+            if (q.explanation) {
+                const exp = el("div", "explanation");
+                exp.appendChild(el("strong", "", "Forklaring: "));
+                exp.appendChild(document.createTextNode(q.explanation));
+                card.appendChild(exp);
+            }
+
+            list.appendChild(card);
         });
     }
 
@@ -419,5 +572,7 @@
         renderOverviewGrid,
         renderReview,
         renderFeedback,
+        renderHandbookCategories,
+        renderHandbookList,
     };
 })(window);

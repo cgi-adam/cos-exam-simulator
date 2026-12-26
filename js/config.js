@@ -9,13 +9,13 @@
         DEFAULT_COUNT_MAX: 30,
 
         QUESTION_TYPES: [
-            { value: "mcq", label: "Multiple Choice" },
-            { value: "multi_select", label: "Multiple Select" },
-            { value: "drag_match", label: "Drag to Match" },
-            { value: "fill_blank", label: "Fill in the Blank" },
+            { value: "mcq", label: "Multiple choice" },
+            { value: "multi_select", label: "Flervalg" },
+            { value: "drag_match", label: "Træk og match" },
+            { value: "fill_blank", label: "Udfyld felter" },
         ],
 
-        // Danish 7-point grading scale (Total = normalized 0-100 exam score + 0-10 PA bonus)
+        // Dansk 7-trinsskala (Total = normaliseret 0-100 eksamensscore + 0-10 PA-bonus)
         GRADE_SCALE: [
             { min: 95, max: 110, grade: "12" },
             { min: 85, max: 94, grade: "10" },

@@ -8,7 +8,7 @@
     let onTimeUpCb = null;
 
     function formatTime(seconds) {
-        if (seconds === null || seconds === undefined) return "Unlimited";
+        if (seconds === null || seconds === undefined) return "Ubegrænset";
         const s = Math.max(0, Math.floor(seconds));
         const hrs = Math.floor(s / 3600);
         const mins = Math.floor((s % 3600) / 60);

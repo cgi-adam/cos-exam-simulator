@@ -13,26 +13,52 @@
     }
 
     function showView(viewId) {
-        ["view-setup", "view-exam", "view-review"].forEach((id) => {
-            document
-                .getElementById(id)
-                .classList.toggle("hidden", id !== viewId);
-        });
+        ["view-setup", "view-exam", "view-review", "view-handbook"].forEach(
+            (id) => {
+                document
+                    .getElementById(id)
+                    .classList.toggle("hidden", id !== viewId);
+            },
+        );
+
+        const inExam = viewId === "view-exam";
         document
             .getElementById("exam-header-controls")
-            .classList.toggle("hidden", viewId !== "view-exam");
+            .classList.toggle("hidden", !inExam);
+        document.getElementById("top-nav").classList.toggle("hidden", inExam);
+
+        document
+            .getElementById("btn-nav-home")
+            .classList.toggle("active", viewId === "view-setup");
+        document
+            .getElementById("btn-nav-handbook")
+            .classList.toggle("active", viewId === "view-handbook");
     }
 
-    function setBank(questions, message, isOk, isRealBank = false) {
+    function setBank(
+        questions,
+        message,
+        isOk,
+        isRealBank = false,
+        hideBankCard = false,
+    ) {
         questionBank = questions;
         const status = document.getElementById("bank-status");
         status.textContent = message;
         status.className = `status-box ${isOk ? "ok" : "warn"}`;
 
+        const bankCard = document.getElementById("question-bank-card");
+        if (bankCard) {
+            bankCard.classList.toggle("hidden", hideBankCard);
+        }
+
         const sampleBtn = document.getElementById("btn-load-sample");
-        sampleBtn.classList.toggle("hidden", isRealBank);
+        if (sampleBtn) {
+            sampleBtn.classList.toggle("hidden", isRealBank);
+        }
 
         COSExam.render.renderSetupFilters(questionBank);
+        COSExam.render.renderHandbookCategories(questionBank);
         updateAvailableHint();
     }
 
@@ -57,8 +83,14 @@
     function updateAvailableHint() {
         const count = getFilteredQuestions().length;
         document.getElementById("available-count-hint").textContent =
-            `Available after filters: ${count}`;
+            `Tilgængelige efter filtre: ${count}`;
         document.getElementById("btn-start-exam").disabled = count === 0;
+    }
+
+    function updateHandbookView() {
+        const category = document.getElementById("handbook-category").value;
+        const search = document.getElementById("handbook-search").value;
+        COSExam.render.renderHandbookList(questionBank, category, search);
     }
 
     function prepareQuestionsForExam(filtered, config) {
@@ -122,7 +154,7 @@
                 COSExam.state.update({ remainingSeconds: sec });
             },
             () => {
-                alert("Time is up! Your exam will now be submitted.");
+                alert("Tiden er udløbet! Din eksamen bliver nu afleveret.");
                 finishExam();
             },
         );
@@ -213,6 +245,27 @@
             .addEventListener("change", updateAvailableHint);
 
         document
+            .getElementById("btn-nav-home")
+            .addEventListener("click", () => {
+                showView("view-setup");
+                updateAvailableHint();
+            });
+
+        document
+            .getElementById("btn-nav-handbook")
+            .addEventListener("click", () => {
+                updateHandbookView();
+                showView("view-handbook");
+            });
+
+        document
+            .getElementById("handbook-category")
+            .addEventListener("change", updateHandbookView);
+        document
+            .getElementById("handbook-search")
+            .addEventListener("input", updateHandbookView);
+
+        document
             .getElementById("file-input")
             .addEventListener("change", async (e) => {
                 const file = e.target.files[0];
@@ -221,12 +274,13 @@
                     const data = await COSExam.loader.readFromFile(file);
                     setBank(
                         data,
-                        `Loaded ${data.length} questions from "${file.name}".`,
+                        `Indlæste ${data.length} spørgsmål fra "${file.name}".`,
                         true,
                         true,
+                        false,
                     );
                 } catch (err) {
-                    alert(`Invalid JSON file: ${err.message}`);
+                    alert(`Ugyldig JSON-fil: ${err.message}`);
                 }
             });
 
@@ -235,8 +289,9 @@
             .addEventListener("click", () => {
                 setBank(
                     COSExam.SAMPLE_QUESTIONS,
-                    `Loaded ${COSExam.SAMPLE_QUESTIONS.length} built-in sample questions.`,
+                    `Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål.`,
                     true,
+                    false,
                     false,
                 );
             });
@@ -335,7 +390,7 @@
             } else {
                 if (
                     confirm(
-                        "End exam now and grade your answers? Unanswered questions receive 0 points.",
+                        "Afslut eksamen nu og bedøm dine svar? Ubesvarede spørgsmål giver 0 point.",
                     )
                 ) {
                     finishExam();
@@ -373,7 +428,7 @@
             .addEventListener("click", () => {
                 if (
                     confirm(
-                        "End exam now and grade your answers? Unanswered questions receive 0 points.",
+                        "Afslut eksamen nu og bedøm dine svar? Ubesvarede spørgsmål giver 0 point.",
                     )
                 ) {
                     finishExam();
@@ -400,14 +455,16 @@
             const data = await COSExam.loader.tryFetchDefault();
             setBank(
                 data,
-                `Auto-loaded ${data.length} questions from questions.json.`,
+                `Indlæste automatisk ${data.length} spørgsmål fra questions.json.`,
+                true,
                 true,
                 true,
             );
         } catch {
             setBank(
                 COSExam.SAMPLE_QUESTIONS,
-                `Could not fetch questions.json (normal when opened via file://). Loaded ${COSExam.SAMPLE_QUESTIONS.length} built-in sample questions—or upload your own JSON file.`,
+                `Kunne ikke hente questions.json (normalt ved åbning via file://). Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål — eller upload din egen JSON-fil.`,
+                false,
                 false,
                 false,
             );

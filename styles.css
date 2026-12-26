@@ -37,14 +37,50 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     padding: 0.75rem 1.5rem;
     background: #0f172a;
     color: #fff;
 }
 
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
 .app-header h1 {
     margin: 0;
     font-size: 1.2rem;
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    color: #fff;
+    background: #1e293b;
+}
+
+.nav-btn.active {
+    color: #fff;
+    background: var(--primary);
 }
 
 .header-controls {
@@ -74,6 +110,20 @@ body {
     border-radius: var(--radius);
     padding: 1.25rem;
     margin-bottom: 1rem;
+}
+
+.setup-header,
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.setup-header h2,
+.review-header h2 {
+    margin: 0;
 }
 
 .banner {
@@ -352,6 +402,10 @@ input[type="text"] {
     user-select: none;
 }
 
+.match-placed {
+    cursor: grab;
+}
+
 .match-rows {
     display: flex;
     flex-direction: column;
@@ -502,14 +556,6 @@ input[type="text"] {
     border-color: var(--danger);
 }
 
-.review-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -573,6 +619,27 @@ input[type="text"] {
     background: #f3f4f6;
     border-radius: 6px;
     font-size: 0.9rem;
+}
+
+/* Handbook */
+.handbook-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.handbook-item {
+    border-left: 5px solid var(--primary);
+}
+
+.handbook-answer {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--success-bg);
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    color: #166534;
 }
 
 /* Freeze Overlay */
