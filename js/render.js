@@ -345,11 +345,14 @@
             summary.appendChild(card);
         };
 
+        const showBonusAndTotal =
+            config.bonusEnabled && results.bonusPoints > 1;
+
         addStat("Eksamensscore (0–100)", String(results.examScore));
-        if (config.bonusEnabled) {
+        if (showBonusAndTotal) {
             addStat("PA-bonus (0–10)", `+${results.bonusPoints}`);
+            addStat("Samlet total", String(results.finalTotal));
         }
-        addStat("Samlet total", String(results.finalTotal));
         addStat("7-trinskarakter", results.grade);
         addStat(
             "Vægtede point",
