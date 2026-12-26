@@ -1,0 +1,14 @@
+[
+    {
+        "id": "algo-1",
+        "title": "Binary Search Tidskompleksitet",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er worst-case tidskompleksiteten for binary search på et sorteret array af størrelsen n?",
+        "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        "correct_option": 1,
+        "explanation": "Binary search halverer søgeområdet ved hver sammenligning, hvilket giver O(log n) / Θ(log n)."
+    }
+]
