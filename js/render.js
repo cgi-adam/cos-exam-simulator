@@ -102,6 +102,8 @@
 
     function renderQuestion(q, state, onAnswerChange) {
         const total = state.questions.length;
+        const isLast = state.currentIndex === total - 1;
+
         document.getElementById("q-progress").textContent =
             `Question ${state.currentIndex + 1} / ${total}`;
         document.getElementById("q-category").textContent = q.category;
@@ -172,24 +174,40 @@
             body.appendChild(list);
         } else if (q.type === "drag_match") {
             const currentMap = typeof ans === "object" && ans ? { ...ans } : {};
+            const usedMatches = new Set(
+                Object.values(currentMap).filter(Boolean),
+            );
             const wrapper = el("div", "match-container");
             wrapper.appendChild(
                 el(
                     "p",
                     "hint",
-                    "Drag an option from the pool into each matching box below.",
+                    "Drag an option from the pool into each matching box below. Each option can only be used once.",
                 ),
             );
 
             const pool = el("div", "match-pool");
-            q.matches.forEach((matchText) => {
-                const chip = el("div", "match-chip", matchText);
-                chip.draggable = true;
-                chip.addEventListener("dragstart", (e) => {
-                    e.dataTransfer.setData("text/plain", matchText);
+            const remainingMatches = q.matches.filter(
+                (m) => !usedMatches.has(m),
+            );
+            if (remainingMatches.length === 0) {
+                pool.appendChild(
+                    el(
+                        "span",
+                        "hint",
+                        "All options placed. Remove one with × to reassign.",
+                    ),
+                );
+            } else {
+                remainingMatches.forEach((matchText) => {
+                    const chip = el("div", "match-chip", matchText);
+                    chip.draggable = true;
+                    chip.addEventListener("dragstart", (e) => {
+                        e.dataTransfer.setData("text/plain", matchText);
+                    });
+                    pool.appendChild(chip);
                 });
-                pool.appendChild(chip);
-            });
+            }
             wrapper.appendChild(pool);
 
             const rows = el("div", "match-rows");
@@ -200,7 +218,20 @@
                 const zone = el("div", "drop-zone");
                 if (currentMap[promptText]) {
                     zone.classList.add("filled");
-                    zone.appendChild(el("span", "", currentMap[promptText]));
+                    const placed = el(
+                        "span",
+                        "match-placed",
+                        currentMap[promptText],
+                    );
+                    placed.draggable = true;
+                    placed.addEventListener("dragstart", (e) => {
+                        e.dataTransfer.setData(
+                            "text/plain",
+                            currentMap[promptText],
+                        );
+                    });
+                    zone.appendChild(placed);
+
                     const clearBtn = el("button", "clear-match", "×");
                     clearBtn.type = "button";
                     clearBtn.addEventListener("click", () => {
@@ -224,6 +255,11 @@
                     zone.classList.remove("drag-over");
                     const dropped = e.dataTransfer.getData("text/plain");
                     if (dropped) {
+                        // Ensure each match can only belong to one prompt
+                        Object.keys(currentMap).forEach((key) => {
+                            if (currentMap[key] === dropped)
+                                delete currentMap[key];
+                        });
                         currentMap[promptText] = dropped;
                         onAnswerChange({ ...currentMap });
                     }
@@ -247,7 +283,8 @@
                 input.value = currentVals[idx] || "";
                 input.addEventListener("input", () => {
                     currentVals[idx] = input.value;
-                    onAnswerChange([...currentVals]);
+                    // skipRerender keeps keyboard focus intact while typing
+                    onAnswerChange([...currentVals], { skipRerender: true });
                 });
                 wrap.appendChild(input);
                 line.appendChild(wrap);
@@ -263,8 +300,18 @@
         }
 
         document.getElementById("btn-prev").disabled = state.currentIndex === 0;
-        document.getElementById("btn-next").disabled =
-            state.currentIndex === total - 1;
+
+        const nextBtn = document.getElementById("btn-next");
+        nextBtn.disabled = false;
+        if (isLast) {
+            nextBtn.textContent = "End Exam";
+            nextBtn.classList.remove("btn-primary");
+            nextBtn.classList.add("btn-danger");
+        } else {
+            nextBtn.textContent = "Next";
+            nextBtn.classList.remove("btn-danger");
+            nextBtn.classList.add("btn-primary");
+        }
     }
 
     function renderOverviewGrid(state, onSelectIndex) {
@@ -371,5 +418,6 @@
         renderQuestion,
         renderOverviewGrid,
         renderReview,
+        renderFeedback,
     };
 })(window);

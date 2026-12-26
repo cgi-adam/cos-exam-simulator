@@ -23,11 +23,15 @@
             .classList.toggle("hidden", viewId !== "view-exam");
     }
 
-    function setBank(questions, message, isOk) {
+    function setBank(questions, message, isOk, isRealBank = false) {
         questionBank = questions;
         const status = document.getElementById("bank-status");
         status.textContent = message;
         status.className = `status-box ${isOk ? "ok" : "warn"}`;
+
+        const sampleBtn = document.getElementById("btn-load-sample");
+        sampleBtn.classList.toggle("hidden", isRealBank);
+
         COSExam.render.renderSetupFilters(questionBank);
         updateAvailableHint();
     }
@@ -133,10 +137,29 @@
     function renderCurrentExamView() {
         const st = COSExam.state.get();
         const q = st.questions[st.currentIndex];
-        COSExam.render.renderQuestion(q, st, (newAnswer) => {
+        COSExam.render.renderQuestion(q, st, (newAnswer, options = {}) => {
             COSExam.state.setAnswer(q.id, newAnswer);
+
+            if (options.skipRerender) {
+                COSExam.render.renderOverviewGrid(
+                    COSExam.state.get(),
+                    (idx) => {
+                        COSExam.state.update({ currentIndex: idx });
+                        renderCurrentExamView();
+                    },
+                );
+                const fb = document.getElementById("q-feedback");
+                if (st.config.practiceMode && COSExam.state.isAnswered(q)) {
+                    COSExam.render.renderFeedback(fb, q, newAnswer);
+                } else {
+                    fb.classList.add("hidden");
+                }
+                return;
+            }
+
             renderCurrentExamView();
         });
+
         COSExam.render.renderOverviewGrid(st, (idx) => {
             COSExam.state.update({ currentIndex: idx });
             renderCurrentExamView();
@@ -200,6 +223,7 @@
                         data,
                         `Loaded ${data.length} questions from "${file.name}".`,
                         true,
+                        true,
                     );
                 } catch (err) {
                     alert(`Invalid JSON file: ${err.message}`);
@@ -213,6 +237,7 @@
                     COSExam.SAMPLE_QUESTIONS,
                     `Loaded ${COSExam.SAMPLE_QUESTIONS.length} built-in sample questions.`,
                     true,
+                    false,
                 );
             });
 
@@ -307,6 +332,14 @@
             if (st.currentIndex < st.questions.length - 1) {
                 COSExam.state.update({ currentIndex: st.currentIndex + 1 });
                 renderCurrentExamView();
+            } else {
+                if (
+                    confirm(
+                        "End exam now and grade your answers? Unanswered questions receive 0 points.",
+                    )
+                ) {
+                    finishExam();
+                }
             }
         });
 
@@ -369,11 +402,13 @@
                 data,
                 `Auto-loaded ${data.length} questions from questions.json.`,
                 true,
+                true,
             );
         } catch {
             setBank(
                 COSExam.SAMPLE_QUESTIONS,
                 `Could not fetch questions.json (normal when opened via file://). Loaded ${COSExam.SAMPLE_QUESTIONS.length} built-in sample questions—or upload your own JSON file.`,
+                false,
                 false,
             );
         }
