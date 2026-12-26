@@ -40,7 +40,7 @@
         message,
         isOk,
         isRealBank = false,
-        hideBankCard = false,
+        showBankCard = false,
     ) {
         questionBank = questions;
         const status = document.getElementById("bank-status");
@@ -49,7 +49,7 @@
 
         const bankCard = document.getElementById("question-bank-card");
         if (bankCard) {
-            bankCard.classList.toggle("hidden", hideBankCard);
+            bankCard.classList.toggle("hidden", !showBankCard);
         }
 
         const sampleBtn = document.getElementById("btn-load-sample");
@@ -292,7 +292,7 @@
                     `Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål.`,
                     true,
                     false,
-                    false,
+                    true,
                 );
             });
 
@@ -455,18 +455,18 @@
             const data = await COSExam.loader.tryFetchDefault();
             setBank(
                 data,
-                `Indlæste automatisk ${data.length} spørgsmål fra questions.json.`,
+                `Indlæste automatisk ${data.length} spørgsmål.`,
                 true,
                 true,
-                true,
+                false,
             );
         } catch {
             setBank(
                 COSExam.SAMPLE_QUESTIONS,
-                `Kunne ikke hente questions.json (normalt ved åbning via file://). Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål — eller upload din egen JSON-fil.`,
+                `Kunne ikke hente spørgsmålene automatisk (normalt ved åbning via file://). Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål — eller upload din egen JSON-fil.`,
                 false,
                 false,
-                false,
+                true,
             );
         }
     }
