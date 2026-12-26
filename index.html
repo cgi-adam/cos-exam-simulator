@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SDU COS (Computersystemer) Exam Simulator</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <header class="app-header">
+            <h1>SDU COS Exam Simulator</h1>
+            <div id="exam-header-controls" class="header-controls hidden">
+                <div id="timer-display" class="timer-display">90:00</div>
+                <button id="btn-freeze" class="btn btn-secondary" type="button">
+                    Freeze
+                </button>
+                <button id="btn-end-exam" class="btn btn-danger" type="button">
+                    End Exam
+                </button>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- ==================== VIEW 1: SETUP SCREEN ==================== -->
+            <section id="view-setup" class="view">
+                <div id="resume-banner" class="banner hidden">
+                    <p>
+                        <strong>Saved exam detected.</strong> You have an
+                        unfinished exam in progress.
+                    </p>
+                    <div class="banner-actions">
+                        <button
+                            id="btn-resume-exam"
+                            class="btn btn-primary"
+                            type="button"
+                        >
+                            Resume Exam
+                        </button>
+                        <button
+                            id="btn-discard-save"
+                            class="btn btn-secondary"
+                            type="button"
+                        >
+                            Discard &amp; Start Fresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Question Bank</h2>
+                    <div id="bank-status" class="status-box">
+                        Loading <code>questions.json</code>…
+                    </div>
+                    <div class="loader-controls">
+                        <label class="file-label">
+                            <span>Upload JSON File:</span>
+                            <input
+                                id="file-input"
+                                type="file"
+                                accept=".json,application/json"
+                            />
+                        </label>
+                        <button
+                            id="btn-load-sample"
+                            class="btn btn-secondary"
+                            type="button"
+                        >
+                            Use Built-in Sample Data
+                        </button>
+                    </div>
+                </div>
+
+                <form id="setup-form" class="card">
+                    <h2>Exam Configuration</h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cfg-time-preset">Time Length</label>
+                            <select id="cfg-time-preset">
+                                <option value="90">Default (90 min)</option>
+                                <option value="120">
+                                    Extra Time (120 min)
+                                </option>
+                                <option value="0">Unlimited</option>
+                                <option value="custom">Custom (minutes)</option>
+                            </select>
+                            <input
+                                id="cfg-time-custom"
+                                class="hidden"
+                                type="number"
+                                min="1"
+                                max="600"
+                                value="60"
+                                placeholder="Minutes"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cfg-count-mode"
+                                >Number of Questions</label
+                            >
+                            <select id="cfg-count-mode">
+                                <option value="default">
+                                    Default (Random 24–30)
+                                </option>
+                                <option value="custom">Custom</option>
+                            </select>
+                            <input
+                                id="cfg-count-custom"
+                                class="hidden"
+                                type="number"
+                                min="1"
+                                value="10"
+                                placeholder="Count"
+                            />
+                            <small id="available-count-hint" class="hint"
+                                >Available after filters: 0</small
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cfg-difficulty">Difficulty</label>
+                            <select id="cfg-difficulty">
+                                <option value="mixed">Mixed (All)</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categories</label>
+                        <div id="cfg-categories" class="checkbox-group"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Question Types</label>
+                        <div id="cfg-types" class="checkbox-group"></div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group toggle-group">
+                            <label>
+                                <input id="cfg-bonus-enabled" type="checkbox" />
+                                Include PA1/PA2 Bonus Points (0–10)
+                            </label>
+                            <input
+                                id="cfg-bonus-points"
+                                class="hidden"
+                                type="number"
+                                min="0"
+                                max="10"
+                                step="1"
+                                value="0"
+                            />
+                        </div>
+
+                        <div class="form-group toggle-group">
+                            <label>
+                                <input id="cfg-practice-mode" type="checkbox" />
+                                Practice Mode (reveal feedback immediately)
+                            </label>
+                        </div>
+
+                        <div class="form-group toggle-group">
+                            <label>
+                                <input
+                                    id="cfg-shuffle-options"
+                                    type="checkbox"
+                                    checked
+                                />
+                                Shuffle answer order (MCQ &amp; Multi-select)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button
+                            id="btn-start-exam"
+                            class="btn btn-primary btn-lg"
+                            type="submit"
+                            disabled
+                        >
+                            Start Exam
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ==================== VIEW 2: EXAM VIEW ==================== -->
+            <section id="view-exam" class="view hidden">
+                <div class="exam-layout">
+                    <div class="card exam-main">
+                        <div class="question-meta">
+                            <span id="q-progress" class="badge"
+                                >Question 1 / 1</span
+                            >
+                            <span id="q-category" class="badge badge-muted"
+                                >Category</span
+                            >
+                            <span id="q-difficulty" class="badge badge-muted"
+                                >Difficulty</span
+                            >
+                            <span id="q-type" class="badge badge-muted"
+                                >Type</span
+                            >
+                            <span id="q-weight" class="badge badge-muted"
+                                >1 pt</span
+                            >
+                            <button
+                                id="btn-flag"
+                                class="btn btn-flag"
+                                type="button"
+                            >
+                                Flag for Review
+                            </button>
+                        </div>
+
+                        <h2 id="q-title">Question Title</h2>
+                        <div id="q-body" class="question-body"></div>
+                        <div id="q-feedback" class="feedback-box hidden"></div>
+
+                        <div class="question-nav">
+                            <button
+                                id="btn-prev"
+                                class="btn btn-secondary"
+                                type="button"
+                            >
+                                Previous
+                            </button>
+                            <button
+                                id="btn-next"
+                                class="btn btn-primary"
+                                type="button"
+                            >
+                                Next
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="card exam-sidebar">
+                        <h3>Overview</h3>
+                        <div class="legend">
+                            <span
+                                ><i class="dot dot-answered"></i> Answered</span
+                            >
+                            <span
+                                ><i class="dot dot-unanswered"></i>
+                                Unanswered</span
+                            >
+                            <span><i class="dot dot-flagged"></i> Flagged</span>
+                        </div>
+                        <div id="overview-grid" class="overview-grid"></div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 3: REVIEW SCREEN ==================== -->
+            <section id="view-review" class="view hidden">
+                <div class="card">
+                    <div class="review-header">
+                        <h2>Exam Results &amp; Review</h2>
+                        <button
+                            id="btn-new-exam"
+                            class="btn btn-primary"
+                            type="button"
+                        >
+                            Back to Setup
+                        </button>
+                    </div>
+                    <div id="review-summary" class="summary-grid"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Category Breakdown</h3>
+                    <div id="review-categories"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Question-by-Question Review</h3>
+                    <div id="review-questions" class="review-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== FREEZE OVERLAY ==================== -->
+        <div
+            id="freeze-overlay"
+            class="freeze-overlay hidden"
+            aria-hidden="true"
+        >
+            <div class="freeze-modal card">
+                <h2>Exam Frozen</h2>
+                <p>The timer is paused and the exam interface is locked.</p>
+                <button
+                    id="btn-unfreeze"
+                    class="btn btn-primary btn-lg"
+                    type="button"
+                >
+                    Unfreeze &amp; Resume
+                </button>
+            </div>
+        </div>
+
+        <!-- Scripts loaded in dependency order (works on GitHub Pages AND file://) -->
+        <script src="js/config.js" defer></script>
+        <script src="js/sample-data.js" defer></script>
+        <script src="js/loader.js" defer></script>
+        <script src="js/state.js" defer></script>
+        <script src="js/scoring.js" defer></script>
+        <script src="js/timer.js" defer></script>
+        <script src="js/render.js" defer></script>
+        <script src="js/app.js" defer></script>
+    </body>
+</html>
