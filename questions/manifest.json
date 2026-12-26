@@ -1,0 +1,10 @@
+{
+    "files": [
+        "./questions/bits-and-logic.json",
+        "./questions/python.json",
+        "./questions/vole-architecture.json",
+        "./questions/os.json",
+        "./questions/networks.json",
+        "./questions/algorithms.json"
+    ]
+}
