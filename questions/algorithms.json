@@ -19,7 +19,7 @@
         "weight": 1,
         "type": "multi_select",
         "text": "En algoritme skal definere en terminerende proces. Hvilke(t) af disse Python-programmer terminerer og overholder dermed definitionen?",
-        "code": "Program 1: x = 7; while x != 2: x = x + 1\nProgram 2: x = 7; while x != 2: x = x - 1\nProgram 3: x = 7; while x != 2: x = x + x\nProgram 4: x = 7; while x != 2: x = 2 + x",
+        "code": "Program 1:\nx = 7\nwhile x != 2:\n    x = x + 1\nProgram 2:\nx = 7\nwhile x != 2:\n    x = x - 1\nProgram 3:\nx = 7\nwhile x != 2:\n    x = x + x\nProgram 4:\nx = 7\nwhile x != 2:\n    x = 2 + x",
         "options": ["Program 1", "Program 2", "Program 3", "Program 4"],
         "correct_options": [1],
         "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så while-løkken terminerer. De andre tæller opad i det uendelige."
