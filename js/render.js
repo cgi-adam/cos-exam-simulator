@@ -428,7 +428,7 @@
             new Set(questions.map((q) => q.category)),
         ).sort();
         select.innerHTML = "";
-        const allOpt = el("option", "", "Alle kategorier");
+        const allOpt = el("option", "", "Alle emner");
         allOpt.value = "all";
         select.appendChild(allOpt);
         categories.forEach((cat) => {
