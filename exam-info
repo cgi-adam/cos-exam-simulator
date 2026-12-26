@@ -1,0 +1,33 @@
+# Exams Format
+- Dato: 6. januar, 2027
+- Format: MCQ
+- Tid: 90 minutter
+- Antal spørgsmål: 24-30 vægtet spørgsmål
+- Pointsystem: 110 point i alt (100 for eksamen + 10 bonus point fra PA)
+
+# Karakter
+- 12: 95-110
+- 10: 85-94
+- 7:  73-84
+- 4:  60-72
+- 02: 50-59
+- 00: 25-49
+- -3: 0-24
+
+------
+
+[] Download alle værktøjer { Vole.jar, logism.jar, Zed, Python, Java }
+[] Download opgaveløsninger
+[] Download materiale billeder (fx. officiel ASCII-tabel, logic gates, mm.)
+[] PDF med oversigt og cheatsheets
+[]
+[]
+[] Udvikl cos-eksamen-simulator
+[] Udvikl tal-til-binære converter
+
+------
+
+A custom-made exam simulator in HTML/CSS/JS with
+randomised questions—written in advance—and respects the
+true exam format with options to modify time length,
+questions, difficulty, etc...
