@@ -1,0 +1,102 @@
+[
+    {
+        "id": "bits-1",
+        "title": "Hexadecimal repræsentation",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den hexadecimale ækvivalent til decimaltallet 255?",
+        "options": ["FE", "FF", "100", "0F"],
+        "correct_option": 1,
+        "explanation": "15 * 16 + 15 = 255, hvilket skrives som FF (0xFF) i hexadecimal notation."
+    },
+    {
+        "id": "bits-2",
+        "title": "Bitwise AND Operation",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Evaluér det bitvise udtryk i 4-bit binær og decimal.",
+        "code": "1101 & 1011 = ?",
+        "boxes": ["Binær", "Decimal"],
+        "correct_values": ["1001", "9"],
+        "explanation": "Bitwise AND beholder kun de bits, der er 1 i begge operander: 1001₂ = 9₁₀."
+    },
+    {
+        "id": "bits-3",
+        "title": "2's Complement Repræsentation",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvordan repræsenteres decimaltallet -71 i 8-bit 2's complement notation?",
+        "options": ["10111001", "10110110", "01100111", "11011100"],
+        "correct_option": 0,
+        "explanation": "71 i binær er 01000111. Inverter bits (10111000) og læg 1 til for at få -71: 10111001 (-128 + 32 + 16 + 8 + 1 = -71)."
+    },
+    {
+        "id": "bits-4",
+        "title": "Floating-point (Excess 4)",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvilket 8-bit floating-point bitmønster (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse) repræsenterer decimaltallet 1.375?",
+        "options": ["01011011", "11011111", "10110010", "01011010"],
+        "correct_option": 0,
+        "explanation": "1.375₁₀ = 1.011₂. Normaliseret mantisse (0.4 format): .1011. Kommaet skal flyttes 1 plads til højre -> eksponent = 1 (som er 101₂ i 3-bit Excess 4). Sign bit er 0. Resultat: 0 101 1011."
+    },
+    {
+        "id": "bits-5",
+        "title": "Binær til Hexadecimal",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvilke værdier mangler i ligningen herunder?",
+        "code": "0b0111 [____] = 0x [__] D",
+        "boxes": ["Sidste 4 bits (binær)", "Første ciffer (hex)"],
+        "correct_values": ["1101", "7"],
+        "explanation": "0111₂ svarer til 7₁₆, og D₁₆ svarer til 13₁₀ = 1101₂. Så 0b01111101 = 0x7D."
+    },
+    {
+        "id": "bits-6",
+        "title": "Logiske Gates & Sandhedstabeller",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver logic gate til den korrekte beskrivelse af dens sandhedstabel (output = 1).",
+        "prompts": ["AND", "NAND", "XNOR (Exclusive NOR)"],
+        "matches": [
+            "Output er 1, kun hvis begge inputs er 1",
+            "Output er 1, medmindre begge inputs er 1",
+            "Output er 1, hvis begge inputs er ens (begge 0 eller begge 1)"
+        ],
+        "correct_mapping": {
+            "AND": "Output er 1, kun hvis begge inputs er 1",
+            "NAND": "Output er 1, medmindre begge inputs er 1",
+            "XNOR (Exclusive NOR)": "Output er 1, hvis begge inputs er ens (begge 0 eller begge 1)"
+        },
+        "explanation": "AND giver kun 1 ved (1,1). NAND er det modsatte af AND (kun 0 ved (1,1)). XNOR giver 1, når input A og B er ens."
+    },
+    {
+        "id": "bits-7",
+        "title": "Boolsk Algebra & Kredsløb",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Et logisk kredsløb tager inputs A og B. Først går A og B ind i en NAND-gate. Outputtet herfra går ind i en OR-gate sammen med input B. Hvilket boolsk udtryk repræsenterer kredsløbet?",
+        "options": [
+            "F = !(A · B) + B",
+            "F = A + B · !A",
+            "F = A + !B + B",
+            "F = !(A · B + B)"
+        ],
+        "correct_option": 0,
+        "explanation": "En NAND-gate giver !(A · B). Når dette kombineres med B i en OR-gate (+), fås F = !(A · B) + B."
+    }
+]

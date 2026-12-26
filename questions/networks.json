@@ -1,0 +1,87 @@
+[
+    {
+        "id": "net-1",
+        "title": "Transport- og Netværkslagsprotokoller",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver protokol til dens primære karakteristik.",
+        "prompts": ["TCP", "UDP", "IP"],
+        "matches": [
+            "Forbindelsesorienteret (connection-oriented) og pålidelig levering",
+            "Forbindelsesløs (connectionless) med lavt overhead og ingen garanti",
+            "Best-effort routing af pakker (datagrammer) mellem hosts"
+        ],
+        "correct_mapping": {
+            "TCP": "Forbindelsesorienteret (connection-oriented) og pålidelig levering",
+            "UDP": "Forbindelsesløs (connectionless) med lavt overhead og ingen garanti",
+            "IP": "Best-effort routing af pakker (datagrammer) mellem hosts"
+        },
+        "explanation": "TCP tilbyder pålidelighed og flow control, UDP er hurtig/forbindelsesløs, og IP håndterer routing."
+    },
+    {
+        "id": "net-2",
+        "title": "Subnetting (CIDR /28)",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "multi_select",
+        "text": "Betragt følgende subnet: 10.4.22.0/28. IP-adressen angiver netværks-ID'et. Hvad er sandt om dette subnet?",
+        "options": [
+            "Det har plads til 254 hosts",
+            "Broadcast-IP'en er 10.4.22.15",
+            "Subnet masken er 255.255.255.240",
+            "10.4.22.7 er en IP i subnettet, der kan tildeles en host"
+        ],
+        "correct_options": [1, 2, 3],
+        "explanation": "/28 giver 4 host-bits (2^4 = 16 adresser i alt, 14 brugbare hosts). Subnet masken er .240 (11110000₂). Net ID er .0, Broadcast er .15, så .7 er en gyldig host-IP."
+    },
+    {
+        "id": "net-3",
+        "title": "TCP/IP Protokol Stack",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket lag i TCP/IP-modellen anvender transportlaget services fra?",
+        "options": [
+            "Netværkslaget",
+            "Linklaget",
+            "Applikationslaget",
+            "Det fysiske lag"
+        ],
+        "correct_option": 0,
+        "explanation": "Hvert lag anvender services fra laget direkte under sig. Under transportlaget ligger netværkslaget."
+    },
+    {
+        "id": "net-4",
+        "title": "Sockets i Python",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken transportlags-protokol anvender nedenstående Python script?",
+        "code": "from socket import *\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect(('localhost', 14201))",
+        "options": ["TCP", "UDP", "HTTP", "SMTP"],
+        "correct_option": 0,
+        "explanation": "SOCK_STREAM angiver, at der oprettes en TCP-socket (hvorimod SOCK_DGRAM bruges til UDP)."
+    },
+    {
+        "id": "net-5",
+        "title": "Motivationen bag NAT",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er hovedmotivationen bag NAT (Network Address Translation)?",
+        "options": [
+            "IPv4 har ikke nok unikke adresser til alle enheder",
+            "Ved at anvende private adresser kan andre brugere ikke læse dine mails",
+            "Det er nødvendigt med mindst 1 port per IP-adresse",
+            "IPv4 har kun ca. 1 million adresser"
+        ],
+        "correct_option": 0,
+        "explanation": "IPv4 har 32-bit adresser (~4 mia.), hvilket ikke er nok. NAT lader os bruge private adresser internt bag én offentlig IP."
+    }
+]

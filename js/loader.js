@@ -64,15 +64,54 @@
         }));
     }
 
-    async function tryFetchDefault() {
-        const res = await fetch("./questions.json", { cache: "no-store" });
+    async function fetchJsonArray(url) {
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) {
-            throw new Error(
-                `HTTP ${res.status} ved indlæsning af questions.json`,
-            );
+            throw new Error(`HTTP ${res.status} ved indlæsning af ${url}`);
         }
         const data = await res.json();
-        return validateBank(data);
+        if (!Array.isArray(data)) {
+            throw new Error(`${url} skal indeholde et JSON-array.`);
+        }
+        return data;
+    }
+
+    async function tryFetchManifest() {
+        const res = await fetch("./questions/manifest.json", {
+            cache: "no-store",
+        });
+        if (!res.ok) {
+            throw new Error(
+                `HTTP ${res.status} ved indlæsning af questions/manifest.json`,
+            );
+        }
+        const manifest = await res.json();
+        const files = Array.isArray(manifest)
+            ? manifest
+            : manifest && manifest.files;
+        if (!Array.isArray(files) || files.length === 0) {
+            throw new Error(
+                "questions/manifest.json mangler et ikke-tomt 'files'-array.",
+            );
+        }
+
+        const chunks = await Promise.all(
+            files.map((path) => fetchJsonArray(path)),
+        );
+        return validateBank(chunks.flat());
+    }
+
+    async function tryFetchDefault() {
+        try {
+            return await tryFetchManifest();
+        } catch (manifestErr) {
+            const res = await fetch("./questions.json", { cache: "no-store" });
+            if (!res.ok) {
+                throw manifestErr;
+            }
+            const data = await res.json();
+            return validateBank(data);
+        }
     }
 
     function readFromFile(file) {
@@ -91,5 +130,10 @@
         });
     }
 
-    COSExam.loader = { validateBank, tryFetchDefault, readFromFile };
+    COSExam.loader = {
+        validateBank,
+        tryFetchManifest,
+        tryFetchDefault,
+        readFromFile,
+    };
 })(window);

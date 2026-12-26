@@ -1,0 +1,88 @@
+[
+    {
+        "id": "py-1",
+        "title": "List Slicing i Python",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad printer følgende Python-kode?",
+        "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])",
+        "options": [
+            "[10, 20, 30]",
+            "[20, 30, 40]",
+            "[20, 30, 40, 50]",
+            "[10, 20, 30, 40]"
+        ],
+        "correct_option": 1,
+        "explanation": "Slicing [1:4] starter ved indeks 1 (inklusiv) og slutter ved indeks 4 (eksklusiv)."
+    },
+    {
+        "id": "py-2",
+        "title": "Løkker i Python",
+        "category": "Python",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke udsagn om løkker (loops) i Python er sande?",
+        "options": [
+            "break afslutter den inderste løkke med det samme",
+            "continue springer resten af den nuværende iteration over",
+            "Python har en indbygget do-while løkke",
+            "En for-løkke kan have en else-blok"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "Python understøtter break, continue og for...else, men har ikke en indbygget do-while løkke."
+    },
+    {
+        "id": "py-3",
+        "title": "Gyldige variabelnavne",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse er IKKE gyldige variabelnavne i Python?",
+        "options": [
+            "myFirstVariable",
+            "-list_of_ints",
+            "2nd_var",
+            "count_of_apples"
+        ],
+        "correct_options": [1, 2],
+        "explanation": "Variabelnavne i Python må kun starte med et bogstav eller underscore (_), og må ikke indeholde bindestreger (-)."
+    },
+    {
+        "id": "py-4",
+        "title": "Python Egenskaber",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse udsagn om Python er sande?",
+        "options": [
+            "Det er et fortolket (interpreted) sprog",
+            "Python-kode der ikke overholder PEP 8 kan ikke køre",
+            "Funktioner erklæres med keywordet def og derefter navnet på funktionen",
+            "Det er muligt at printe værdien af flere variabler i samme linje kode"
+        ],
+        "correct_options": [0, 2, 3],
+        "explanation": "PEP 8 er blot en navngivnings- og stilkonvention (ikke et krav for kørsel). Python er fortolket, bruger 'def' til funktioner, og print() kan tage flere argumenter."
+    },
+    {
+        "id": "py-5",
+        "title": "Logiske og bitvise operatorer",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse Python-udtryk indeholder bitvise logiske operatorer?",
+        "options": [
+            "print(0b1011 & 0b0010)",
+            "a = b | c",
+            "a = b + c",
+            "print(\"Value = %.2f\" % val)"
+        ],
+        "correct_options": [0, 1],
+        "explanation": "& er bitwise AND, og | er bitwise OR. + er addition og % bruges her til string-formatering."
+    }
+]

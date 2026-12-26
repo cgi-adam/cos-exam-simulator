@@ -1,0 +1,67 @@
+[
+    {
+        "id": "vole-1",
+        "title": "VOLE Opcodes",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "drag_match",
+        "text": "Match hver VOLE opcode til dens operation.",
+        "prompts": ["1RXY", "2RXY", "3RXY", "C000"],
+        "matches": [
+            "LOAD register R med indholdet fra memory cellen på adresse XY",
+            "LOAD register R med bitmønsteret XY",
+            "STORE indholdet af register R i memory cellen på adresse XY",
+            "HALT eksekvering"
+        ],
+        "correct_mapping": {
+            "1RXY": "LOAD register R med indholdet fra memory cellen på adresse XY",
+            "2RXY": "LOAD register R med bitmønsteret XY",
+            "3RXY": "STORE indholdet af register R i memory cellen på adresse XY",
+            "C000": "HALT eksekvering"
+        },
+        "explanation": "Opcode 1 loader fra memory, 2 loader værdien direkte (immediate), 3 gemmer (STORE) til memory, og C000 stopper (HALT) maskinen."
+    },
+    {
+        "id": "vole-2",
+        "title": "Størrelse på VOLE-program",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvor mange bytes fylder nedenstående VOLE-program i main memory?",
+        "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000",
+        "options": ["8", "10", "12", "16"],
+        "correct_option": 1,
+        "explanation": "Hver VOLE-instruktion er på 16 bits (4 hex-cifre), hvilket svarer til 2 bytes. 5 instruktioner * 2 bytes = 10 bytes."
+    },
+    {
+        "id": "vole-3",
+        "title": "Von Neumann Flaskehalsen",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket af disse udsagn beskriver bedst \"Von Neumann\"-flaskehalsen?",
+        "options": [
+            "Controllere, CPU'en og main memory deler den samme bus",
+            "Arkitekturen har separate busser til program og data",
+            "Illustrationen af en Von Neumann arkitektur ligner en flaske",
+            "Flaskehalsen opstår, når adresse-bussen er mindre end data-bussen"
+        ],
+        "correct_option": 0,
+        "explanation": "Von Neumann-flaskehalsen opstår, fordi CPU'en, controllere (fx DMA) og main memory konkurrerer om adgang til den samme fælles bus."
+    },
+    {
+        "id": "vole-4",
+        "title": "Komponenter i CPU'en",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse er en del af selve CPU'en?",
+        "options": ["ALU", "Registre", "Control Unit (CU)", "Main Memory"],
+        "correct_options": [0, 1, 2],
+        "explanation": "CPU'en består af ALU, Registre og Control Unit. Main memory er en separat enhed forbundet via bussen."
+    }
+]

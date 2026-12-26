@@ -1,0 +1,61 @@
+[
+    {
+        "id": "os-1",
+        "title": "Process States",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af følgende er standard process states i et operativsystem?",
+        "options": ["Ready", "Running", "Waiting / Blocked", "Defragmenting"],
+        "correct_options": [0, 1, 2],
+        "explanation": "Ready, Running og Waiting (samt New og Terminated) er klassiske process states i et OS."
+    },
+    {
+        "id": "os-2",
+        "title": "Operativsystemets arkitektur",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse udsagn om operativsystemer er sande?",
+        "options": [
+            "Memory manageren administrerer den primære hukommelse",
+            "Operativsystemets kernel er den del, som brugeren interagerer direkte med",
+            "Et operativsystems brugerflade (UI) kan være både grafisk og tekst-baseret",
+            "Når et interrupt-signal afbryder en proces, går dens tilstand tabt"
+        ],
+        "correct_options": [0, 2],
+        "explanation": "Brugeren interagerer med User Interface (shell/GUI), ikke direkte med kernen. Ved et interrupt gemmes processens tilstand (context switch), så den ikke går tabt."
+    },
+    {
+        "id": "os-3",
+        "title": "Boot Loaderens opgave",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er boot loaderens primære opgave?",
+        "options": [
+            "At kopiere operativsystemet ind i den primære hukommelse og give det kontrollen",
+            "At kompilere styresystemet og tjekke det for fejl",
+            "At sørge for at den rigtige hukommelses-chip bliver aktiveret",
+            "At oprette virtuel hukommelse på harddisken"
+        ],
+        "correct_option": 0,
+        "explanation": "Boot loaderen (ligger i ROM) overfører OS'et fra masselageret til main memory og udfører et JUMP til OS'et."
+    },
+    {
+        "id": "os-4",
+        "title": "Deadlock og Semaforer",
+        "category": "OS",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Antag at to processer starter samtidig på hver deres CPU. Hvilke 2 programmer vil ende i en deadlock?",
+        "code": "Program 1:\n  wait(sem_0) -> user_input\n  wait(sem_1) -> score_table\n  clear(sem_0), clear(sem_1)\n\nProgram 2:\n  wait(sem_1) -> score_table\n  wait(sem_0) -> user_input\n  clear(sem_0), clear(sem_1)\n\nProgram 3:\n  wait(sem_1) -> score_table\n  clear(sem_1)",
+        "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
+        "correct_option": 0,
+        "explanation": "Program 1 låser sem_0 og venter på sem_1, mens Program 2 låser sem_1 og venter på sem_0. De blokerer hinanden i et deadlock."
+    }
+]
