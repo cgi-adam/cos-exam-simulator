@@ -10,5 +10,65 @@
         "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
         "correct_option": 1,
         "explanation": "Binary search halverer søgeområdet ved hver sammenligning, hvilket giver O(log n) / Θ(log n)."
+    },
+    {
+        "id": "algo-2",
+        "title": "Definitionen på en algoritme",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "En algoritme skal definere en terminerende proces. Hvilke(t) af disse Python-programmer terminerer og overholder dermed definitionen?",
+        "code": "Program 1: x = 7; while x != 2: x = x + 1\nProgram 2: x = 7; while x != 2: x = x - 1\nProgram 3: x = 7; while x != 2: x = x + x\nProgram 4: x = 7; while x != 2: x = 2 + x",
+        "options": ["Program 1", "Program 2", "Program 3", "Program 4"],
+        "correct_options": [1],
+        "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så while-løkken terminerer. De andre tæller opad i det uendelige."
+    },
+    {
+        "id": "algo-3",
+        "title": "Polyas Problemløsningsfaser",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse er IKKE en af Polyas 4 problemløsningsfaser?",
+        "options": [
+            "Forstå problemet",
+            "Evaluér løsningens nøjagtighed og potentiale",
+            "Forstå løsningen",
+            "Implementér løsningen i et programmeringssprog"
+        ],
+        "correct_options": [2, 3],
+        "explanation": "Polyas faser er: 1) Forstå problemet, 2) Udtænk en plan, 3) Udfør planen, 4) Evaluér løsningen."
+    },
+    {
+        "id": "algo-4",
+        "title": "Termination Condition i Pseudokode",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Herunder ses while-løkken for sequential search. Hvad er løkkens termination condition (betingelse for at stoppe)?",
+        "code": "while(TargetValue > TestEntry and entries remain):\n    Select the next entry in List as TestEntry",
+        "options": [
+            "TargetValue > TestEntry and entries remain",
+            "TargetValue <= TestEntry or no entries remain",
+            "TargetValue <= TestEntry and entries remain",
+            "TargetValue > TestEntry and no entries remain"
+        ],
+        "correct_option": 1,
+        "explanation": "En while-løkke stopper (terminerer), når dens betingelse bliver falsk. Ved De Morgans lov bliver !(A and B) til (!A or !B)."
+    },
+    {
+        "id": "algo-5",
+        "title": "Bubble Sort vs. Merge Sort",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken sorteringsalgoritme bliver sidst færdig med denne allerede sorterede liste: [3, 27, 43, 44, 56, 59, 77, 311, 345, 499, 1024, 20256]?",
+        "options": ["Bubble sort", "Merge sort", "De er lige hurtige"],
+        "correct_option": 1,
+        "explanation": "På en allerede sorteret liste (best case) er Bubble sort Θ(n), da den kan stoppe efter ét pass uden swaps, mens Merge sort altid splitter og merger alt i Θ(n log n)."
     }
 ]
