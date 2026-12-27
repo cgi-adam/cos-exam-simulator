@@ -14,6 +14,23 @@
         hard: "Svær",
     };
 
+    const ICONS = {
+        list: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>',
+        check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>',
+        cross: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+        chevronDown:
+            '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>',
+        info: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v3.6M8 5h.01"/></svg>',
+    };
+
+    function createIconSpan(name, className) {
+        const span = document.createElement("span");
+        if (className) span.className = className;
+        span.setAttribute("aria-hidden", "true");
+        span.innerHTML = ICONS[name] || "";
+        return span;
+    }
+
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -445,40 +462,272 @@
         table.appendChild(tbody);
         catDiv.appendChild(table);
 
+        const controls = document.getElementById("review-controls");
         const list = document.getElementById("review-questions");
-        list.innerHTML = "";
-        results.details.forEach((item, idx) => {
-            const q = item.question;
-            const cls =
-                item.ratio >= 1
-                    ? "correct"
-                    : item.ratio > 0
-                      ? "partial"
-                      : "incorrect";
-            const box = el("div", `review-item ${cls}`);
-            box.appendChild(
-                el(
-                    "strong",
-                    "",
-                    `Q${idx + 1}: ${q.title} (${Math.round(item.earned * 100) / 100} / ${item.weight} point)`,
-                ),
+
+        // Delvist korrekte (ratio > 0) hører under "Kun rigtige"
+        const correctCount = results.details.filter((d) => d.ratio > 0).length;
+        const incorrectCount = results.details.length - correctCount;
+
+        const filterState = {
+            status: "all", // "all" | "correct" | "incorrect"
+            category: "all",
+            expanded: new Set(), // Kollapset som standard
+        };
+
+        const reviewCategories = sortCategories(
+            Array.from(
+                new Set(results.details.map((d) => d.question.category)),
+            ),
+        );
+
+        function getVisibleItems() {
+            return results.details
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    if (filterState.status === "correct" && item.ratio <= 0)
+                        return false;
+                    if (filterState.status === "incorrect" && item.ratio > 0)
+                        return false;
+                    if (
+                        filterState.category !== "all" &&
+                        item.question.category !== filterState.category
+                    )
+                        return false;
+                    return true;
+                });
+        }
+
+        function renderReviewControls() {
+            if (!controls) return;
+            controls.innerHTML = "";
+
+            const topRow = el("div", "review-toolbar-top");
+            const chipGroup = el("div", "review-filter-chips");
+
+            const filterDefs = [
+                {
+                    key: "all",
+                    label: `Alle (${results.details.length})`,
+                    icon: "list",
+                    cls: "",
+                },
+                {
+                    key: "correct",
+                    label: `Kun rigtige (${correctCount})`,
+                    icon: "check",
+                    cls: "filter-chip-correct",
+                },
+                {
+                    key: "incorrect",
+                    label: `Kun forkerte (${incorrectCount})`,
+                    icon: "cross",
+                    cls: "filter-chip-incorrect",
+                },
+            ];
+
+            filterDefs.forEach((f) => {
+                const btn = el(
+                    "button",
+                    `filter-chip ${f.cls} ${filterState.status === f.key ? "active" : ""}`.trim(),
+                );
+                btn.type = "button";
+                btn.appendChild(createIconSpan(f.icon));
+                btn.appendChild(document.createTextNode(f.label));
+                btn.addEventListener("click", () => {
+                    filterState.status = f.key;
+                    renderReviewControls();
+                    renderReviewList();
+                });
+                chipGroup.appendChild(btn);
+            });
+
+            const expandActions = el("div", "review-expand-actions");
+            const btnExpandAll = el("button", "filter-chip", "+ Udvid alle");
+            btnExpandAll.type = "button";
+            btnExpandAll.addEventListener("click", () => {
+                getVisibleItems().forEach(({ idx }) =>
+                    filterState.expanded.add(idx),
+                );
+                renderReviewList();
+            });
+
+            const btnCollapseAll = el(
+                "button",
+                "filter-chip",
+                "− Fold alle sammen",
             );
-            box.appendChild(el("p", "", q.text));
-            box.appendChild(
-                el(
-                    "div",
-                    "",
-                    `Dit svar: ${formatUserAnswer(q, item.userAnswer)}`,
-                ),
-            );
-            box.appendChild(
-                el("div", "", `Korrekt svar: ${formatCorrectAnswer(q)}`),
-            );
-            if (q.explanation) {
-                box.appendChild(el("div", "explanation", q.explanation));
+            btnCollapseAll.type = "button";
+            btnCollapseAll.addEventListener("click", () => {
+                filterState.expanded.clear();
+                renderReviewList();
+            });
+
+            expandActions.appendChild(btnExpandAll);
+            expandActions.appendChild(btnCollapseAll);
+
+            topRow.appendChild(chipGroup);
+            topRow.appendChild(expandActions);
+            controls.appendChild(topRow);
+
+            const bottomRow = el("div", "review-toolbar-bottom");
+            const label = el("label", "", "Filtrér efter emne:");
+            label.setAttribute("for", "review-category-filter");
+            const select = document.createElement("select");
+            select.id = "review-category-filter";
+
+            const allOpt = el("option", "", "Alle emner");
+            allOpt.value = "all";
+            select.appendChild(allOpt);
+            reviewCategories.forEach((cat) => {
+                const opt = el("option", "", getCategoryLabel(cat));
+                opt.value = cat;
+                select.appendChild(opt);
+            });
+            select.value = filterState.category;
+            select.addEventListener("change", (e) => {
+                filterState.category = e.target.value;
+                renderReviewList();
+            });
+
+            bottomRow.appendChild(label);
+            bottomRow.appendChild(select);
+            controls.appendChild(bottomRow);
+        }
+
+        function renderReviewList() {
+            list.innerHTML = "";
+            const visible = getVisibleItems();
+
+            if (visible.length === 0) {
+                list.appendChild(
+                    el(
+                        "p",
+                        "hint",
+                        "Ingen spørgsmål matcher det valgte filter.",
+                    ),
+                );
+                return;
             }
-            list.appendChild(box);
-        });
+
+            visible.forEach(({ item, idx }) => {
+                const q = item.question;
+                const cls =
+                    item.ratio >= 1
+                        ? "correct"
+                        : item.ratio > 0
+                          ? "partial"
+                          : "incorrect";
+                const earnedRounded = Math.round(item.earned * 100) / 100;
+                const isOpen = filterState.expanded.has(idx);
+
+                const box = el(
+                    "div",
+                    `review-item ${cls}${isOpen ? " open" : ""}`,
+                );
+
+                // Kollapsbar header
+                const header = el("button", "review-item-header");
+                header.type = "button";
+                header.setAttribute("aria-expanded", String(isOpen));
+
+                const titleRow = el("div", "review-item-title-row");
+                titleRow.appendChild(
+                    el("span", "review-item-title", `Q${idx + 1}: ${q.title}`),
+                );
+
+                const scorePill = el("span", `review-pill review-pill-${cls}`);
+                scorePill.appendChild(
+                    createIconSpan(cls === "incorrect" ? "cross" : "check"),
+                );
+                scorePill.appendChild(
+                    document.createTextNode(
+                        `${earnedRounded} / ${item.weight} point`,
+                    ),
+                );
+                titleRow.appendChild(scorePill);
+
+                titleRow.appendChild(
+                    el(
+                        "span",
+                        "review-pill review-pill-category",
+                        getCategoryLabel(q.category),
+                    ),
+                );
+
+                header.appendChild(titleRow);
+                header.appendChild(
+                    createIconSpan("chevronDown", "review-chevron"),
+                );
+
+                // Indhold (kollapset som standard)
+                const body = el(
+                    "div",
+                    `review-item-body${isOpen ? "" : " hidden"}`,
+                );
+                body.appendChild(el("p", "review-question-text", q.text));
+
+                // Samlet beholder for brugersvar + korrekt svar
+                const answerBox = el("div", `review-answer-box ${cls}`);
+                const userRow = el("div", "review-answer-row");
+                userRow.appendChild(
+                    createIconSpan(
+                        cls === "incorrect" ? "cross" : "check",
+                        "review-answer-icon",
+                    ),
+                );
+                const userText = el("span");
+                userText.appendChild(el("strong", "", "Dit svar: "));
+                userText.appendChild(
+                    document.createTextNode(
+                        formatUserAnswer(q, item.userAnswer),
+                    ),
+                );
+                userRow.appendChild(userText);
+
+                const correctRow = el("div", "review-answer-row");
+                const spacer = el("span", "review-answer-icon");
+                spacer.style.width = "13px";
+                correctRow.appendChild(spacer);
+                const correctText = el("span");
+                correctText.appendChild(el("strong", "", "Korrekt svar: "));
+                correctText.appendChild(
+                    document.createTextNode(formatCorrectAnswer(q)),
+                );
+                correctRow.appendChild(correctText);
+
+                answerBox.appendChild(userRow);
+                answerBox.appendChild(correctRow);
+                body.appendChild(answerBox);
+
+                // Forklaring med (i)-ikon
+                if (q.explanation) {
+                    const exp = el("div", "explanation explanation-row");
+                    exp.appendChild(createIconSpan("info", "explanation-icon"));
+                    const expText = el("span");
+                    expText.appendChild(el("strong", "", "Forklaring: "));
+                    expText.appendChild(document.createTextNode(q.explanation));
+                    exp.appendChild(expText);
+                    body.appendChild(exp);
+                }
+
+                header.addEventListener("click", () => {
+                    const nowOpen = !filterState.expanded.has(idx);
+                    if (nowOpen) filterState.expanded.add(idx);
+                    else filterState.expanded.delete(idx);
+                    box.classList.toggle("open", nowOpen);
+                    body.classList.toggle("hidden", !nowOpen);
+                    header.setAttribute("aria-expanded", String(nowOpen));
+                });
+
+                box.appendChild(header);
+                box.appendChild(body);
+                list.appendChild(box);
+            });
+        }
+
+        renderReviewControls();
+        renderReviewList();
     }
 
     function renderHandbookCategories(questions) {
