@@ -240,6 +240,19 @@
                     .classList.toggle("hidden", !e.target.checked);
             });
 
+        document.querySelectorAll("[data-select-group]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const group = btn.getAttribute("data-select-group");
+                const checked = btn.getAttribute("data-select-state") === "all";
+                document
+                    .querySelectorAll(`input[name="${group}"]`)
+                    .forEach((input) => {
+                        input.checked = checked;
+                    });
+                updateAvailableHint();
+            });
+        });
+
         document
             .getElementById("setup-form")
             .addEventListener("change", updateAvailableHint);

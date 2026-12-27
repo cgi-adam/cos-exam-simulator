@@ -85,10 +85,10 @@
                     </div>
                 </div>
 
-                <form id="setup-form" class="card">
-                    <h2>Eksamenskonfiguration fwefewg</h2>
+                <form id="setup-form" class="card setup-card">
+                    <h2 class="setup-title">Eksamenskonfiguration</h2>
 
-                    <div class="form-grid">
+                    <div class="form-grid setup-top-grid">
                         <div class="form-group">
                             <label for="cfg-time-preset">Tidsramme</label>
                             <select id="cfg-time-preset">
@@ -144,25 +144,75 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Inkluder emner</label>
-                        <div id="cfg-categories" class="checkbox-group"></div>
+                    <div class="form-group chip-section chip-section-spaced">
+                        <div class="chip-section-header">
+                            <label>Inkluder emner</label>
+                            <div class="select-actions">
+                                <button
+                                    type="button"
+                                    class="link-btn"
+                                    data-select-group="category"
+                                    data-select-state="all"
+                                >
+                                    Vælg alle
+                                </button>
+                                <span class="sep">·</span>
+                                <button
+                                    type="button"
+                                    class="link-btn"
+                                    data-select-group="category"
+                                    data-select-state="none"
+                                >
+                                    Fravælg alle
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cfg-categories" class="chip-group"></div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Spørgsmålstyper</label>
-                        <div id="cfg-types" class="checkbox-group"></div>
+                    <div class="form-group chip-section">
+                        <div class="chip-section-header">
+                            <label>Spørgsmålstyper</label>
+                            <div class="select-actions">
+                                <button
+                                    type="button"
+                                    class="link-btn"
+                                    data-select-group="qtype"
+                                    data-select-state="all"
+                                >
+                                    Vælg alle
+                                </button>
+                                <span class="sep">·</span>
+                                <button
+                                    type="button"
+                                    class="link-btn"
+                                    data-select-group="qtype"
+                                    data-select-state="none"
+                                >
+                                    Fravælg alle
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cfg-types" class="chip-group"></div>
                     </div>
 
-                    <div class="form-grid">
-                        <div class="form-group toggle-group">
-                            <label>
-                                <input id="cfg-bonus-enabled" type="checkbox" />
-                                Medregn PA1/PA2 bonuspoint (0–10)
+                    <div class="setup-toggles">
+                        <div class="switch-row">
+                            <label class="switch-label">
+                                <input
+                                    id="cfg-bonus-enabled"
+                                    type="checkbox"
+                                    class="switch-input"
+                                />
+                                <span
+                                    class="switch-track"
+                                    aria-hidden="true"
+                                ></span>
+                                <span>Medregn PA1/PA2 bonuspoint (0–10)</span>
                             </label>
                             <input
                                 id="cfg-bonus-points"
-                                class="hidden"
+                                class="hidden bonus-input"
                                 type="number"
                                 min="0"
                                 max="10"
@@ -171,23 +221,34 @@
                             />
                         </div>
 
-                        <div class="form-group toggle-group">
-                            <label>
-                                <input id="cfg-practice-mode" type="checkbox" />
-                                Øvetilstand (vis feedback med det samme)
-                            </label>
-                        </div>
+                        <label class="switch-label">
+                            <input
+                                id="cfg-practice-mode"
+                                type="checkbox"
+                                class="switch-input"
+                            />
+                            <span
+                                class="switch-track"
+                                aria-hidden="true"
+                            ></span>
+                            <span
+                                >Øvetilstand (vis feedback med det samme)</span
+                            >
+                        </label>
 
-                        <div class="form-group toggle-group">
-                            <label>
-                                <input
-                                    id="cfg-shuffle-options"
-                                    type="checkbox"
-                                    checked
-                                />
-                                Bland svarrækkefølge
-                            </label>
-                        </div>
+                        <label class="switch-label">
+                            <input
+                                id="cfg-shuffle-options"
+                                type="checkbox"
+                                class="switch-input"
+                                checked
+                            />
+                            <span
+                                class="switch-track"
+                                aria-hidden="true"
+                            ></span>
+                            <span>Bland svarrækkefølge</span>
+                        </label>
                     </div>
 
                     <div class="form-actions">

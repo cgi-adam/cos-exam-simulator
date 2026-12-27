@@ -51,28 +51,34 @@
         const catContainer = document.getElementById("cfg-categories");
         catContainer.innerHTML = "";
         categories.forEach((cat) => {
-            const label = el("label");
+            const label = el("label", "chip-option");
             const input = document.createElement("input");
             input.type = "checkbox";
             input.name = "category";
             input.value = cat;
             input.checked = true;
+            const check = el("span", "chip-check", "✓");
+            check.setAttribute("aria-hidden", "true");
             label.appendChild(input);
-            label.appendChild(document.createTextNode(getCategoryLabel(cat)));
+            label.appendChild(check);
+            label.appendChild(el("span", "", getCategoryLabel(cat)));
             catContainer.appendChild(label);
         });
 
         const typeContainer = document.getElementById("cfg-types");
         typeContainer.innerHTML = "";
         COSExam.CONFIG.QUESTION_TYPES.forEach((t) => {
-            const label = el("label");
+            const label = el("label", "chip-option");
             const input = document.createElement("input");
             input.type = "checkbox";
             input.name = "qtype";
             input.value = t.value;
             input.checked = true;
+            const check = el("span", "chip-check", "✓");
+            check.setAttribute("aria-hidden", "true");
             label.appendChild(input);
-            label.appendChild(document.createTextNode(t.label));
+            label.appendChild(check);
+            label.appendChild(el("span", "", t.label));
             typeContainer.appendChild(label);
         });
     }
