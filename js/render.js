@@ -21,12 +21,19 @@
         return node;
     }
 
-    function createCheckIcon() {
+    function createCheckIcon(style = "light") {
         const span = document.createElement("span");
-        span.className = "chip-check";
+        span.className = style === "regular" ? "handbook-check" : "chip-check";
         span.setAttribute("aria-hidden", "true");
-        span.innerHTML =
-            '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>';
+        const strokeWidth = style === "regular" ? "2" : "1.5";
+        const size = style === "regular" ? "14" : "12";
+        span.innerHTML = `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>`;
+        if (style === "regular") {
+            span.style.display = "inline-flex";
+            span.style.alignItems = "center";
+            span.style.marginLeft = "0.35rem";
+            span.style.verticalAlign = "middle";
+        }
         return span;
     }
 
@@ -67,7 +74,7 @@
             input.value = cat;
             input.checked = true;
             label.appendChild(input);
-            label.appendChild(createCheckIcon());
+            label.appendChild(createCheckIcon("light"));
             label.appendChild(el("span", "", getCategoryLabel(cat)));
             catContainer.appendChild(label);
         });
@@ -82,7 +89,7 @@
             input.value = t.value;
             input.checked = true;
             label.appendChild(input);
-            label.appendChild(createCheckIcon());
+            label.appendChild(createCheckIcon("light"));
             label.appendChild(el("span", "", t.label));
             typeContainer.appendChild(label);
         });
@@ -595,12 +602,11 @@
                             ? i === q.correct_option
                             : Array.isArray(q.correct_options) &&
                               q.correct_options.includes(i);
-                    const li = el(
-                        "li",
-                        "",
-                        isCorrect ? `${optText} ✓` : optText,
-                    );
-                    if (isCorrect) li.style.fontWeight = "700";
+                    const li = el("li", "", optText);
+                    if (isCorrect) {
+                        li.style.fontWeight = "700";
+                        li.appendChild(createCheckIcon("regular"));
+                    }
                     ul.appendChild(li);
                 });
                 card.appendChild(ul);
