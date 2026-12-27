@@ -21,6 +21,15 @@
         return node;
     }
 
+    function createCheckIcon() {
+        const span = document.createElement("span");
+        span.className = "chip-check";
+        span.setAttribute("aria-hidden", "true");
+        span.innerHTML =
+            '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>';
+        return span;
+    }
+
     function getCategoryLabel(category) {
         const labels = (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_LABELS) || {};
         return labels[category] || category;
@@ -57,10 +66,8 @@
             input.name = "category";
             input.value = cat;
             input.checked = true;
-            const check = el("span", "chip-check", "✓");
-            check.setAttribute("aria-hidden", "true");
             label.appendChild(input);
-            label.appendChild(check);
+            label.appendChild(createCheckIcon());
             label.appendChild(el("span", "", getCategoryLabel(cat)));
             catContainer.appendChild(label);
         });
@@ -74,10 +81,8 @@
             input.name = "qtype";
             input.value = t.value;
             input.checked = true;
-            const check = el("span", "chip-check", "✓");
-            check.setAttribute("aria-hidden", "true");
             label.appendChild(input);
-            label.appendChild(check);
+            label.appendChild(createCheckIcon());
             label.appendChild(el("span", "", t.label));
             typeContainer.appendChild(label);
         });
