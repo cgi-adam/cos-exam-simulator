@@ -278,24 +278,38 @@
             .getElementById("handbook-search")
             .addEventListener("input", updateHandbookView);
 
+        async function handleFileSelection(e) {
+            const files = e.target.files;
+            if (!files || files.length === 0) return;
+            try {
+                const { questions, fileCount } =
+                    await COSExam.loader.readFromFiles(files);
+                const label =
+                    fileCount === 1
+                        ? `"${files[0].name}"`
+                        : `${fileCount} JSON-filer`;
+                setBank(
+                    questions,
+                    `Indlæste ${questions.length} spørgsmål fra ${label}.`,
+                    true,
+                    true,
+                    false,
+                );
+            } catch (err) {
+                alert(`Fejl ved indlæsning: ${err.message}`);
+            } finally {
+                e.target.value = "";
+            }
+        }
+
         document
             .getElementById("file-input")
-            .addEventListener("change", async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                try {
-                    const data = await COSExam.loader.readFromFile(file);
-                    setBank(
-                        data,
-                        `Indlæste ${data.length} spørgsmål fra "${file.name}".`,
-                        true,
-                        true,
-                        false,
-                    );
-                } catch (err) {
-                    alert(`Ugyldig JSON-fil: ${err.message}`);
-                }
-            });
+            .addEventListener("change", handleFileSelection);
+
+        const folderInput = document.getElementById("folder-input");
+        if (folderInput) {
+            folderInput.addEventListener("change", handleFileSelection);
+        }
 
         document
             .getElementById("btn-load-sample")
@@ -476,7 +490,7 @@
         } catch {
             setBank(
                 COSExam.SAMPLE_QUESTIONS,
-                `Kunne ikke hente spørgsmålene automatisk (normalt ved åbning via file://). Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål — eller upload din egen JSON-fil.`,
+                `Kunne ikke hente spørgsmålene automatisk (normalt ved åbning via file://). Indlæste ${COSExam.SAMPLE_QUESTIONS.length} indbyggede eksempelspørgsmål — eller upload din questions/-mappe eller JSON-filer herunder.`,
                 false,
                 false,
                 true,

@@ -120,20 +120,57 @@
         }
     }
 
-    function readFromFile(file) {
+    function readJsonText(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => {
                 try {
-                    const parsed = JSON.parse(String(reader.result));
-                    resolve(validateBank(parsed));
+                    resolve(JSON.parse(String(reader.result)));
                 } catch (err) {
-                    reject(err);
+                    reject(
+                        new Error(
+                            `Ugyldig JSON i "${file.name}": ${err.message}`,
+                        ),
+                    );
                 }
             };
-            reader.onerror = () => reject(new Error("Kunne ikke læse filen."));
+            reader.onerror = () =>
+                reject(new Error(`Kunne ikke læse filen "${file.name}".`));
             reader.readAsText(file);
         });
+    }
+
+    async function readFromFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => {
+            const name = f.name.toLowerCase();
+            return name.endsWith(".json") && name !== "manifest.json";
+        });
+
+        if (files.length === 0) {
+            throw new Error(
+                "Ingen gyldige spørgsmålsfiler (.json) fundet. Husk at manifest.json springes over automatisk.",
+            );
+        }
+
+        const chunks = [];
+        for (const file of files) {
+            const parsed = await readJsonText(file);
+            if (!Array.isArray(parsed)) {
+                throw new Error(
+                    `Filen "${file.name}" skal indeholde et JSON-array af spørgsmål.`,
+                );
+            }
+            chunks.push(parsed);
+        }
+
+        return {
+            questions: validateBank(chunks.flat()),
+            fileCount: files.length,
+        };
+    }
+
+    function readFromFile(file) {
+        return readJsonText(file).then((parsed) => validateBank(parsed));
     }
 
     COSExam.loader = {
@@ -141,5 +178,6 @@
         tryFetchManifest,
         tryFetchDefault,
         readFromFile,
+        readFromFiles,
     };
 })(window);

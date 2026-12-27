@@ -68,11 +68,22 @@
                     </div>
                     <div class="loader-controls">
                         <label class="file-label">
-                            <span>Upload JSON-fil:</span>
+                            <span>Upload JSON-fil(er):</span>
                             <input
                                 id="file-input"
                                 type="file"
                                 accept=".json,application/json"
+                                multiple
+                            />
+                        </label>
+                        <label class="file-label">
+                            <span>Upload <code>questions/</code>-mappe:</span>
+                            <input
+                                id="folder-input"
+                                type="file"
+                                webkitdirectory
+                                directory
+                                multiple
                             />
                         </label>
                         <button
