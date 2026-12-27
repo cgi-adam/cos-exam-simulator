@@ -870,23 +870,10 @@ input[type="text"] {
 /* Collapsible review items */
 .review-item {
     border: 1px solid var(--border);
-    border-left: 5px solid var(--border);
     border-radius: 6px;
     margin-bottom: 0.75rem;
     background: #ffffff;
     overflow: hidden;
-}
-
-.review-item.correct {
-    border-left-color: #d1d5db;
-}
-
-.review-item.partial {
-    border-left-color: var(--warning);
-}
-
-.review-item.incorrect {
-    border-left-color: var(--danger);
 }
 
 .review-item-header {
