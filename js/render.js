@@ -18,6 +18,8 @@
         list: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>',
         check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>',
         cross: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+        warning:
+            '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14.2 13H1.8L8 2.2Z"/><path d="M8 6.4v3.2M8 11.2h.01"/></svg>',
         chevronDown:
             '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>',
         info: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v3.6M8 5h.01"/></svg>',
@@ -147,6 +149,74 @@
                 .join(" | ");
         }
         return "";
+    }
+
+    function renderReviewMatchAnswer(answerBox, q, userAnswer, cls) {
+        const isUnanswered =
+            !userAnswer ||
+            typeof userAnswer !== "object" ||
+            Object.values(userAnswer).filter(Boolean).length === 0;
+
+        // Status-overskrift (beholder ikon)
+        const statusRow = el("div", "review-answer-row");
+        let iconName = "cross";
+        let statusText = "Ubesvaret";
+
+        if (cls === "correct") {
+            iconName = "check";
+            statusText = "Korrekt";
+        } else if (cls === "partial") {
+            iconName = "warning";
+            statusText = "Delvist korrekt";
+        }
+
+        statusRow.appendChild(createIconSpan(iconName, "review-answer-icon"));
+        const statusSpan = el("span");
+        statusSpan.appendChild(el("strong", "", "Dit svar: "));
+        statusSpan.appendChild(document.createTextNode(statusText));
+        statusRow.appendChild(statusSpan);
+        answerBox.appendChild(statusRow);
+
+        // 3-kolonne liste: prompt -> chip (+ evt. korrekt svar)
+        const grid = el("div", "review-match-list");
+        q.prompts.forEach((promptText) => {
+            const correctVal = q.correct_mapping[promptText];
+            const userVal = isUnanswered ? null : userAnswer[promptText];
+            const isRowCorrect = !isUnanswered && userVal === correctVal;
+
+            grid.appendChild(el("div", "review-match-prompt", promptText));
+            grid.appendChild(el("div", "review-match-arrow", "→"));
+
+            const valueCell = el("div", "review-match-value");
+            if (isUnanswered) {
+                valueCell.appendChild(
+                    el("span", "match-result-chip is-incorrect", correctVal),
+                );
+            } else if (isRowCorrect) {
+                valueCell.appendChild(
+                    el("span", "match-result-chip is-correct", userVal),
+                );
+            } else {
+                valueCell.appendChild(
+                    el(
+                        "span",
+                        "match-result-chip is-incorrect",
+                        userVal || "(tom)",
+                    ),
+                );
+                valueCell.appendChild(
+                    el(
+                        "span",
+                        "match-result-correction",
+                        `(Korrekt: ${correctVal})`,
+                    ),
+                );
+            }
+
+            grid.appendChild(valueCell);
+        });
+
+        answerBox.appendChild(grid);
     }
 
     function renderFeedback(container, q, userAnswer) {
@@ -669,35 +739,41 @@
 
                 // Samlet beholder for brugersvar + korrekt svar
                 const answerBox = el("div", `review-answer-box ${cls}`);
-                const userRow = el("div", "review-answer-row");
-                userRow.appendChild(
-                    createIconSpan(
-                        cls === "incorrect" ? "cross" : "check",
-                        "review-answer-icon",
-                    ),
-                );
-                const userText = el("span");
-                userText.appendChild(el("strong", "", "Dit svar: "));
-                userText.appendChild(
-                    document.createTextNode(
-                        formatUserAnswer(q, item.userAnswer),
-                    ),
-                );
-                userRow.appendChild(userText);
 
-                const correctRow = el("div", "review-answer-row");
-                const spacer = el("span", "review-answer-icon");
-                spacer.style.width = "13px";
-                correctRow.appendChild(spacer);
-                const correctText = el("span");
-                correctText.appendChild(el("strong", "", "Korrekt svar: "));
-                correctText.appendChild(
-                    document.createTextNode(formatCorrectAnswer(q)),
-                );
-                correctRow.appendChild(correctText);
+                if (q.type === "drag_match") {
+                    renderReviewMatchAnswer(answerBox, q, item.userAnswer, cls);
+                } else {
+                    const userRow = el("div", "review-answer-row");
+                    userRow.appendChild(
+                        createIconSpan(
+                            cls === "incorrect" ? "cross" : "check",
+                            "review-answer-icon",
+                        ),
+                    );
+                    const userText = el("span");
+                    userText.appendChild(el("strong", "", "Dit svar: "));
+                    userText.appendChild(
+                        document.createTextNode(
+                            formatUserAnswer(q, item.userAnswer),
+                        ),
+                    );
+                    userRow.appendChild(userText);
 
-                answerBox.appendChild(userRow);
-                answerBox.appendChild(correctRow);
+                    const correctRow = el("div", "review-answer-row");
+                    const spacer = el("span", "review-answer-icon");
+                    spacer.style.width = "13px";
+                    correctRow.appendChild(spacer);
+                    const correctText = el("span");
+                    correctText.appendChild(el("strong", "", "Korrekt svar: "));
+                    correctText.appendChild(
+                        document.createTextNode(formatCorrectAnswer(q)),
+                    );
+                    correctRow.appendChild(correctText);
+
+                    answerBox.appendChild(userRow);
+                    answerBox.appendChild(correctRow);
+                }
+
                 body.appendChild(answerBox);
 
                 // Forklaring med (i)-ikon
@@ -862,16 +938,37 @@
             }
 
             const answerBox = el("div", "handbook-answer");
-            answerBox.appendChild(el("strong", "", "Svar: "));
-            answerBox.appendChild(
-                document.createTextNode(formatCorrectAnswer(q)),
-            );
+            if (q.type === "drag_match") {
+                answerBox.appendChild(el("strong", "", "Svar:"));
+                const grid = el("div", "review-match-list");
+                q.prompts.forEach((promptText) => {
+                    const correctVal = q.correct_mapping[promptText];
+                    grid.appendChild(
+                        el("div", "review-match-prompt", promptText),
+                    );
+                    grid.appendChild(el("div", "review-match-arrow", "→"));
+                    const valueCell = el("div", "review-match-value");
+                    valueCell.appendChild(
+                        el("span", "match-result-chip is-correct", correctVal),
+                    );
+                    grid.appendChild(valueCell);
+                });
+                answerBox.appendChild(grid);
+            } else {
+                answerBox.appendChild(el("strong", "", "Svar: "));
+                answerBox.appendChild(
+                    document.createTextNode(formatCorrectAnswer(q)),
+                );
+            }
             card.appendChild(answerBox);
 
             if (q.explanation) {
-                const exp = el("div", "explanation");
-                exp.appendChild(el("strong", "", "Forklaring: "));
-                exp.appendChild(document.createTextNode(q.explanation));
+                const exp = el("div", "explanation explanation-row");
+                exp.appendChild(createIconSpan("info", "explanation-icon"));
+                const expText = el("span");
+                expText.appendChild(el("strong", "", "Forklaring: "));
+                expText.appendChild(document.createTextNode(q.explanation));
+                exp.appendChild(expText);
                 card.appendChild(exp);
             }
 
