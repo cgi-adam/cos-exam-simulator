@@ -352,5 +352,23 @@
             "Teksttegn": "ASCII / Unicode (UTF-8)"
         },
         "explanation": "Heltal med fortegn gemmes typisk som 2's complement, kommatal som floating-point, og tekst via tegntabeller som ASCII eller UTF-8."
+    },
+    {
+        "id": "bits-26",
+        "title": "Logic Gates & Sandhedstabeller (Billede)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "image": "images/dnm-logic-gate-truth-table-1.png",
+        "text": "Match hver logic gate på billedet til den korrekte sandhedstabel.",
+        "prompts": ["Logic gate 1", "Logic gate 2", "Logic gate 3"],
+        "matches": ["Sandhedstabel A", "Sandhedstabel B", "Sandhedstabel C"],
+        "correct_mapping": {
+            "Logic gate 1": "Sandhedstabel A",
+            "Logic gate 2": "Sandhedstabel B",
+            "Logic gate 3": "Sandhedstabel C"
+        },
+        "explanation": "Logic gate 1 er en AND-gate (kun output 1 når både A og B er 1 -> Sandhedstabel A). Logic gate 2 er en XNOR-gate (output 1 når inputs er ens, dvs. 0,0 og 1,1 -> Sandhedstabel B). Logic gate 3 er en NAND-gate (omvendt AND: output 1 medmindre begge er 1 -> Sandhedstabel C)."
     }
 ]
