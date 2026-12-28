@@ -1,13 +1,6 @@
 (function (global) {
     const COSExam = (global.COSExam = global.COSExam || {});
 
-    const TYPE_LABELS = {
-        mcq: "Multiple choice",
-        multi_select: "Multiple select",
-        drag_match: "Træk og match",
-        fill_blank: "Udfyld felter",
-    };
-
     const DIFFICULTY_LABELS = {
         easy: "Let",
         medium: "Middel",
@@ -248,10 +241,6 @@
         );
         document.getElementById("q-difficulty").textContent =
             DIFFICULTY_LABELS[q.difficulty] || q.difficulty;
-        document.getElementById("q-type").textContent =
-            TYPE_LABELS[q.type] || q.type.replace("_", " ");
-        document.getElementById("q-weight").textContent =
-            `${q.weight} ${q.weight === 1 ? "point" : "point"}`;
         document.getElementById("q-title").textContent = q.title;
 
         const flagBtn = document.getElementById("btn-flag");
@@ -882,20 +871,6 @@
                     "span",
                     "badge badge-muted",
                     DIFFICULTY_LABELS[q.difficulty] || q.difficulty,
-                ),
-            );
-            meta.appendChild(
-                el(
-                    "span",
-                    "badge badge-muted",
-                    TYPE_LABELS[q.type] || q.type.replace("_", " "),
-                ),
-            );
-            meta.appendChild(
-                el(
-                    "span",
-                    "badge badge-muted",
-                    `${q.weight} ${q.weight === 1 ? "point" : "point"}`,
                 ),
             );
             card.appendChild(meta);
