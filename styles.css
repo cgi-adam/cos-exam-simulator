@@ -1192,17 +1192,18 @@ input[type="text"] {
     text-align: center;
     color: #4b5563;
     font-size: 0.9rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     line-height: 1.6;
 }
 
 .setup-watermark .watermark-name {
     margin: 0;
     font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     color: #374151;
 }
 
 .setup-watermark .watermark-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     margin: 0.15rem 0 0;
 }
 
@@ -1210,6 +1211,7 @@ input[type="text"] {
     color: #2563eb;
     text-decoration: none;
     font-weight: 500;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .setup-watermark a:hover {
