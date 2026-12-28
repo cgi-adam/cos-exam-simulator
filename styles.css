@@ -1184,3 +1184,33 @@ input[type="text"] {
     max-width: 400px;
     text-align: center;
 }
+
+/* Vandmærke i hovedmenuen */
+.setup-watermark {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1rem 0.5rem;
+    text-align: center;
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.setup-watermark .watermark-name {
+    margin: 0;
+    font-weight: 600;
+    color: #374151;
+}
+
+.setup-watermark .watermark-meta {
+    margin: 0.15rem 0 0;
+}
+
+.setup-watermark a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.setup-watermark a:hover {
+    text-decoration: underline;
+}
