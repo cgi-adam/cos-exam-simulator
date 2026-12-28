@@ -1192,6 +1192,7 @@ input[type="text"] {
     text-align: center;
     color: #4b5563;
     font-size: 0.9rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     line-height: 1.6;
 }
 
