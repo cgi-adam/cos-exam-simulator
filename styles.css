@@ -16,6 +16,62 @@
     --radius: 8px;
 }
 
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-Thin.otf") format("opentype");
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-ExtraLight.otf") format("opentype");
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-Light.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-SemiBold.otf") format("opentype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lilex";
+    src: url("../fonts/Lilex-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -91,7 +147,7 @@ body {
 }
 
 .timer-display {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Lilex", ui-monospace, monospace;
     font-size: 1.1rem;
     font-weight: 700;
     background: #1e293b;
@@ -517,7 +573,7 @@ input[type="text"] {
     padding: 0.85rem 1rem;
     border-radius: 6px;
     overflow-x: auto;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Lilex", ui-monospace, monospace;
     font-size: 0.9rem;
 }
 
@@ -1198,12 +1254,12 @@ input[type="text"] {
 .setup-watermark .watermark-name {
     margin: 0;
     font-weight: 600;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Lilex", ui-monospace, monospace;
     color: #374151;
 }
 
 .setup-watermark .watermark-meta {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Lilex", ui-monospace, monospace;
     margin: 0.15rem 0 0;
 }
 
@@ -1211,7 +1267,6 @@ input[type="text"] {
     color: #2563eb;
     text-decoration: none;
     font-weight: 500;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .setup-watermark a:hover {
