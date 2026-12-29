@@ -567,14 +567,27 @@ input[type="text"] {
     color: #374151;
 }
 
+/* Kodeblokke (light mode) */
 .code-block {
-    background: #0f172a;
-    color: #e2e8f0;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
     padding: 0.85rem 1rem;
     border-radius: 6px;
     overflow-x: auto;
     font-family: "Lilex", ui-monospace, monospace;
     font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Nulstil evt. inline-styling inde i kodeblokke */
+.code-block code {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
 }
 
 .q-image {
@@ -1273,12 +1286,12 @@ input[type="text"] {
     text-decoration: underline;
 }
 
-/* Inline formatering (<code> og <i>) */
-.question-body code,
-.feedback-box code,
-.review-item-body code,
-.handbook-item code,
-.explanation code {
+/* Inline formatering (<code> og <i>) – udelukker kode inde i <pre> */
+.question-body :not(pre) > code,
+.feedback-box :not(pre) > code,
+.review-item-body :not(pre) > code,
+.handbook-item :not(pre) > code,
+.explanation :not(pre) > code {
     font-family:
         "Lilex", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         monospace;
@@ -1290,10 +1303,10 @@ input[type="text"] {
     border: 1px solid #d1d5db;
 }
 
-/* Sørger for god kontrast på grøn/gul/rød baggrund i feedback, gennemgang og håndbog */
-.feedback-box code,
-.review-answer-box code,
-.handbook-answer code {
+/* God kontrast på grøn/gul/rød baggrund i feedback, gennemgang og håndbog */
+.feedback-box :not(pre) > code,
+.review-answer-box :not(pre) > code,
+.handbook-answer :not(pre) > code {
     background: rgba(255, 255, 255, 0.7);
     border-color: rgba(15, 23, 42, 0.12);
     color: inherit;
