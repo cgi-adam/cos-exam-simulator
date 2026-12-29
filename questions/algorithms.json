@@ -236,7 +236,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Vi kører Bubble sort på listen [7, 2, 8, 5, 4]. Hvordan ser listen ud efter PRÆCIS ÉT komplet 'pass'?",
+        "text": "Vi kører Bubble sort på listen [7, 2, 8, 5, 4]. Hvordan ser listen ud efter PRÆCIS ÉT komplet \"pass\"?",
         "options": [
             "[2, 7, 5, 4, 8]",
             "[2, 5, 4, 7, 8]",
@@ -244,7 +244,7 @@
             "[7, 2, 5, 4, 8]"
         ],
         "correct_option": 0,
-        "explanation": "(7,2)->[2,7,8,5,4], (7,8)->ingen swap, (8,5)->[2,7,5,8,4], (8,4)->[2,7,5,4,8]. Det største tal (8) er nu 'boblet' helt til højre."
+        "explanation": "(7,2)->[2,7,8,5,4], (7,8)->ingen swap, (8,5)->[2,7,5,8,4], (8,4)->[2,7,5,4,8]. Det største tal (8) er nu \"boblet\" helt til højre."
     },
     {
         "id": "algo-17",
@@ -286,7 +286,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "I analogien mellem en algoritme og et stykke musik, hvad svarer 'noderne' (nodearket) til?",
+        "text": "I analogien mellem en algoritme og et stykke musik, hvad svarer \"noderne\" (nodearket) til?",
         "options": [
             "Selv algoritmen (ideen)",
             "Programmet (repræsentationen)",
@@ -320,7 +320,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad kendetegner 'Top-down methodology' (stepwise refinement) når man skal løse et algoritme-problem?",
+        "text": "Hvad kendetegner \"Top-down methodology\" (stepwise refinement) når man skal løse et algoritme-problem?",
         "options": [
             "Man starter med et specifikt lille tilfælde og arbejder mod det generelle problem",
             "Man deler det generelle problem op i mindre, mere overskuelige sub-problemer",
@@ -346,7 +346,7 @@
             "Binary search"
         ],
         "correct_option": 2,
-        "explanation": "Brugen af et 'Pivot'-element der flyttes til et midlertidigt hul, mens større elementer rykkes ned, er den klassiske beskrivelse af Insertion sort fra bogen."
+        "explanation": "Brugen af et \"Pivot\"-element der flyttes til et midlertidigt hul, mens større elementer rykkes ned, er den klassiske beskrivelse af Insertion sort fra bogen."
     },
     {
         "id": "algo-23",
@@ -355,7 +355,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Når man definerer primitiver i et programmeringssprog, hvad beskriver så 'semantik'?",
+        "text": "Når man definerer primitiver i et programmeringssprog, hvad beskriver så \"semantik\"?",
         "options": [
             "Reglerne for hvordan primitiven staves og tegnsætning (f.eks. semikolon)",
             "Betydningen af primitivet (hvad det rent faktisk gør eller repræsenterer)",
@@ -380,7 +380,7 @@
             "En algoritme kan godt udføres parallelt på flere processorer"
         ],
         "correct_options": [1, 2, 3],
-        "explanation": "'Ordered set' betyder ikke nødvendigvis lineært; trinnene kan også køres parallelt eller som cause-and-effect i et kredsløb."
+        "explanation": "\"Ordered set\" betyder ikke nødvendigvis lineært; trinnene kan også køres parallelt eller som cause-and-effect i et kredsløb."
     },
     {
         "id": "algo-25",
@@ -391,7 +391,7 @@
         "type": "multi_select",
         "text": "Hvilke(t) af følgende udsagn om Merge Sort er KORREKTE?",
         "options": [
-            "Det er en 'divide and conquer' algoritme",
+            "Det er en \"divide and conquer\" algoritme",
             "Den består typisk af to funktioner: en der deler listen op (<code>mergeSort</code>) og en der fletter dem sammen (<code>merge</code>)",
             "Dens best-case er Θ(n), ligesom Bubble sort",
             "Den bruger rekursion til at sortere del-listerne"

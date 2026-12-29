@@ -301,7 +301,7 @@
             "<code>None</code>"
         ],
         "correct_options": [0, 1, 3],
-        "explanation": "<code>0</code>, <code>None</code>, <code>False</code> og tomme samlinger (<code>[]</code>, <code>''</code>, <code>{}</code>, <code>()</code>) er 'falsy'. Strengen <code>'False'</code> er ikke tom, så den er 'truthy' (<code>True</code>)!"
+        "explanation": "<code>0</code>, <code>None</code>, <code>False</code> og tomme samlinger (<code>[]</code>, <code>''</code>, <code>{}</code>, <code>()</code>) er \"falsy\". Strengen <code>'False'</code> er ikke tom, så den er \"truthy\" (<code>True</code>)!"
     },
     {
         "id": "py-20",

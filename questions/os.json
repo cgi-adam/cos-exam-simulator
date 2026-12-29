@@ -84,7 +84,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad sker der under et 'context switch', når CPU'en skifter fra Proces A til Proces B?",
+        "text": "Hvad sker der under et \"context switch\", når CPU'en skifter fra Proces A til Proces B?",
         "options": [
             "Proces A slettes fra RAM, og Proces B genstartes forfra",
             "Proces A's tilstand (registre, program counter) gemmes i dens proces-tabel/PCB, og Proces B's tilstand indlæses i CPU'en",
@@ -105,11 +105,11 @@
         "options": [
             "Konkurrence om ikke-delte ressourcer",
             "Anmodninger om delvis adgang til ressourcer",
-            "En allokeret ressource kan ikke 'tvangs-hentes'",
+            "En allokeret ressource kan ikke \"tvangs-hentes\"",
             "Alle processer skal køre på den samme CPU-kerne"
         ],
         "correct_options": [0, 1, 2],
-        "explanation": "Deadlock opstår, når processer blokerer for hinanden, fordi alle venter på en ressource, der er allokeret til en anden proces. Det kræver: 1) Konkurrence om ikke-delte ressourcer, 2) Anmodninger om delvis adgang til ressourcer, og 3) At en allokeret ressource ikke kan 'tvangs-hentes'."
+        "explanation": "Deadlock opstår, når processer blokerer for hinanden, fordi alle venter på en ressource, der er allokeret til en anden proces. Det kræver: 1) Konkurrence om ikke-delte ressourcer, 2) Anmodninger om delvis adgang til ressourcer, og 3) At en allokeret ressource ikke kan \"tvangs-hentes\"."
     },
     {
         "id": "os-8",
@@ -118,7 +118,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er formålet med et 'time slice' (tidsinterval) i et time-sharing operativsystem på en single-core CPU?",
+        "text": "Hvad er formålet med et \"time slice\" (tidsinterval) i et time-sharing operativsystem på en single-core CPU?",
         "options": [
             "At sikre at CPU'en aldrig bliver varm",
             "At begrænse hvor længe én proces må have CPU'en ad gangen, så andre processer også får tur (illusionen af samtidighed)",
@@ -135,7 +135,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er hovedformålet med 'virtual memory' (virtuel hukommelse) og 'paging'?",
+        "text": "Hvad er hovedformålet med \"virtual memory\" (virtuel hukommelse) og \"paging\"?",
         "options": [
             "At skabe illusionen af, at maskinen har mere hovedhukommelse (RAM) end den fysisk har, ved at bruge harddisken som midlertidigt lager",
             "At gøre CPU'ens clock-frekvens hurtigere",
@@ -194,10 +194,10 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "En proces er i tilstanden 'Running', men beder nu om at læse en stor fil fra harddisken (I/O-operation). Hvilken tilstand skifter processen typisk til, mens den venter på harddisken?",
+        "text": "En proces er i tilstanden \"Running\", men beder nu om at læse en stor fil fra harddisken (I/O-operation). Hvilken tilstand skifter processen typisk til, mens den venter på harddisken?",
         "options": ["Ready", "Waiting / Blocked", "Terminated", "New"],
         "correct_option": 1,
-        "explanation": "Da processen ikke kan komme videre før harddisken svarer, sættes den i Waiting/Blocked, så en anden 'Ready' proces kan bruge CPU'en imens."
+        "explanation": "Da processen ikke kan komme videre før harddisken svarer, sættes den i Waiting/Blocked, så en anden \"Ready\" proces kan bruge CPU'en imens."
     },
     {
         "id": "os-14",
@@ -265,7 +265,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er formålet med 'spooling' (f.eks. i forbindelse med en printer)?",
+        "text": "Hvad er formålet med \"spooling\" (f.eks. i forbindelse med en printer)?",
         "options": [
             "At lade programmer tro, de har hurtig adgang til en delt enhed ved at lægge output i en kø på disken/i hukommelsen",
             "At slette midlertidige internetfiler automatisk",
@@ -333,7 +333,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvor ligger 'boot loaderen' (eller BIOS/UEFI) typisk gemt, så computeren kan finde den lige når der tændes for strømmen (før RAM har noget indhold)?",
+        "text": "Hvor ligger \"boot loaderen\" (eller BIOS/UEFI) typisk gemt, så computeren kan finde den lige når der tændes for strømmen (før RAM har noget indhold)?",
         "options": [
             "I RAM (Main Memory)",
             "I ROM / Flash-hukommelse (non-volatile memory) på bundkortet",
@@ -350,7 +350,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er den klassiske forskel mellem et 'program' og en 'proces'?",
+        "text": "Hvad er den klassiske forskel mellem et \"program\" og en \"proces\"?",
         "options": [
             "Et program er statisk (passiv kode på disken), mens en proces er dynamisk (en aktiv udførelse af programmet i hukommelsen)",
             "Et program er skrevet i Python, mens en proces er skrevet i C#",
@@ -367,7 +367,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad kendetegnede de tidlige 'batch processing' operativsystemer sammenlignet med moderne interaktive OS'er?",
+        "text": "Hvad kendetegnede de tidlige \"batch processing\" operativsystemer sammenlignet med moderne interaktive OS'er?",
         "options": [
             "Brugeren havde ingen direkte interaktion med programmet under kørslen; jobs blev samlet i kø og kørt i rækkefølge",
             "De brugte altid grafiske brugerflader med mus",
@@ -384,7 +384,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er formålet med 'device drivers' i et operativsystem?",
+        "text": "Hvad er formålet med \"device drivers\" i et operativsystem?",
         "options": [
             "At oversætte OS'ets generelle kommandoer til specifikke instruktioner, som et bestemt stykke hardware (f.eks. grafikkort eller printer) forstår",
             "At skrive brugerens kode om fra Python til maskinkode",
@@ -452,7 +452,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er formålet med 'mutual exclusion' (mutex) i et operativsystem?",
+        "text": "Hvad er formålet med \"mutual exclusion\" (mutex) i et operativsystem?",
         "options": [
             "At sikre, at kun én proces ad gangen må udføre sin critical region for en given ressource",
             "At lade alle processer skrive til den samme variabel samtidig for maksimal hastighed",
@@ -469,7 +469,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er en 'semaphore' i et operativsystem?",
+        "text": "Hvad er en \"semaphore\" i et operativsystem?",
         "options": [
             "Et flag eller en tæller, der bruges til at styre adgangen til delte ressourcer og koordinere processer",
             "Et specielt CPU-register, der holder adressen på næste instruktion",
@@ -477,7 +477,7 @@
             "En hardware-enhed, der erstatter behovet for RAM"
         ],
         "correct_option": 0,
-        "explanation": "En semaphore er en synkroniseringsmekanisme (et 'stopskilt' / flag / tæller). En proces skal teste og sætte semaforen før den går ind i en critical region, og frigive den igen bagefter."
+        "explanation": "En semaphore er en synkroniseringsmekanisme (et \"stopskilt\" / flag / tæller). En proces skal teste og sætte semaforen før den går ind i en critical region, og frigive den igen bagefter."
     },
     {
         "id": "os-30",
@@ -505,6 +505,6 @@
             "Mutual exclusion (mutex)": "Princippet/kravet om, at kun én proces ad gangen må befinde sig i en critical region",
             "Semaphore": "Et flag/signal, som processer bruger til at koordinere adgang til en critical region"
         },
-        "explanation": "Deadlock er en fastlåst tilstand. Critical region er selve kodeblokken. Mutual exclusion er reglen om 'kun én ad gangen', og en semaphore er det konkrete flag/værktøj, man bruger til at håndhæve reglen."
+        "explanation": "Deadlock er en fastlåst tilstand. Critical region er selve kodeblokken. Mutual exclusion er reglen om \"kun én ad gangen\", og en semaphore er det konkrete flag/værktøj, man bruger til at håndhæve reglen."
     }
 ]

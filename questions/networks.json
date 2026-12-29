@@ -396,7 +396,7 @@
         "text": "Hvorfor bruger Wi-Fi (trådløst netværk) CSMA/CA (Collision Avoidance) i stedet for CSMA/CD (Collision Detection) som kablet Ethernet?",
         "options": [
             "Fordi Wi-Fi ikke kan opleve kollisioner",
-            "Fordi trådløse enheder typisk ikke kan lytte og sende på samme tid og har problemer med 'hidden nodes'",
+            "Fordi trådløse enheder typisk ikke kan lytte og sende på samme tid og har problemer med \"hidden nodes\"",
             "Fordi Wi-Fi ikke bruger MAC-adresser",
             "Fordi kabler kun virker med halv dupleks"
         ],

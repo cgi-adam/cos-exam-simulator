@@ -235,7 +235,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er hovedideen bag 'pipelining' i moderne CPU'er?",
+        "text": "Hvad er hovedideen bag \"pipelining\" i moderne CPU'er?",
         "options": [
             "At gøre hver enkelt instruktion hurtigere at hente fra harddisken",
             "At overlappe Fetch-, Decode- og Execute-faserne for flere instruktioner på samme tid (ligesom et samlebånd)",
@@ -269,7 +269,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad betyder 'the stored-program concept' i en Von Neumann-arkitektur?",
+        "text": "Hvad betyder \"the stored-program concept\" i en Von Neumann-arkitektur?",
         "options": [
             "At både programmets instruktioner og de data, det arbejder på, lagres sammen i den samme main memory",
             "At programmer skal printes ud på papir, før de køres",
@@ -303,7 +303,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvordan kommunikerer CPU'en med ydre enheder (controllere) ved 'memory-mapped I/O'?",
+        "text": "Hvordan kommunikerer CPU'en med ydre enheder (controllere) ved \"memory-mapped I/O\"?",
         "options": [
             "Enhederne tildeles bestemte adresser i hukommelsesrummet, så CPU'en kan bruge almindelige LOAD/STORE-instruktioner til at læse/skrive til dem",
             "CPU'en skal bruge et helt separat programmeringssprog til hver enhed",
@@ -409,7 +409,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Når et multi-byte tal (fx <code>0x1234</code>) gemmes i byte-adresserbar memory, hvad kendetegner så 'Big Endian'?",
+        "text": "Når et multi-byte tal (fx <code>0x1234</code>) gemmes i byte-adresserbar memory, hvad kendetegner så \"Big Endian\"?",
         "options": [
             "Den mest betydende byte (<code>0x12</code>) gemmes på den laveste memory-adresse",
             "Den mindst betydende byte (<code>0x34</code>) gemmes på den laveste memory-adresse",
@@ -417,6 +417,6 @@
             "Tallet gemmes altid i CPU'ens cache i stedet for RAM"
         ],
         "correct_option": 0,
-        "explanation": "I Big Endian ligger 'den store ende' (MSB, <code>0x12</code>) først på den laveste adresse. I Little Endian ligger LSB (<code>0x34</code>) først."
+        "explanation": "I Big Endian ligger \"den store ende\" (MSB, <code>0x12</code>) først på den laveste adresse. I Little Endian ligger LSB (<code>0x34</code>) først."
     }
 ]
