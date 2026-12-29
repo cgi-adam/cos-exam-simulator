@@ -156,9 +156,9 @@ body {
 }
 
 .container {
-    max-width: 1120px;
+    max-width: 1400px;
     margin: 1.5rem auto;
-    padding: 0 1rem;
+    padding: 0 1.5rem;
 }
 
 .card {
@@ -167,16 +167,6 @@ body {
     border-radius: var(--radius);
     padding: 1.25rem;
     margin-bottom: 1rem;
-}
-
-.setup-card {
-    padding: 1.75rem 1.85rem;
-}
-
-.setup-title {
-    margin: 0 0 1.25rem;
-    font-size: 1.5rem;
-    font-weight: 700;
 }
 
 .setup-header,
@@ -219,10 +209,6 @@ body {
     margin-bottom: 1rem;
 }
 
-.setup-top-grid {
-    margin-bottom: 1.5rem;
-}
-
 .form-group {
     display: flex;
     flex-direction: column;
@@ -233,23 +219,6 @@ body {
 .form-group label {
     font-weight: 300;
     font-size: 0.92rem;
-}
-
-/* Chip sections (Inkluder emner / Spørgsmålstyper) */
-.chip-section {
-    margin-bottom: 1.25rem;
-}
-
-.chip-section-spaced {
-    margin-bottom: 1.85rem;
-}
-
-.chip-section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.35rem;
 }
 
 .select-actions {
@@ -287,14 +256,14 @@ body {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.32rem;
-    padding: 0.2rem 0.65rem;
-    border: 1px solid #bfdbfe;
+    gap: 0.38rem;
+    padding: 0.28rem 0.7rem;
+    border: 1px solid #cbd5e1;
     border-radius: 999px;
     background: #ffffff;
-    color: #374151;
+    color: #334155;
     font-family: inherit;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 500;
     line-height: 1.35;
     cursor: pointer;
@@ -318,6 +287,11 @@ body {
     flex-shrink: 0;
 }
 
+.chip-option .chip-icon {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
 .chip-option:has(input:checked) {
     background: #eff6ff;
     border-color: #93c5fd;
@@ -330,6 +304,10 @@ body {
     justify-content: center;
 }
 
+.chip-option:has(input:checked) .chip-icon {
+    color: #1d4ed8;
+}
+
 .chip-option:hover {
     border-color: #60a5fa;
 }
@@ -339,23 +317,7 @@ body {
     outline-offset: 2px;
 }
 
-/* Toggle switches row */
-.setup-toggles {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2.25rem;
-    padding-top: 1.25rem;
-    margin-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
-}
-
-.switch-row {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-
+/* Toggle switches */
 .bonus-input {
     width: 68px;
 }
@@ -530,6 +492,323 @@ input[type="text"] {
     margin-top: 1.25rem;
 }
 
+/* ==================== REDESIGN: HOVEDMENU ==================== */
+.setup-card {
+    padding: 1.85rem 2rem;
+    border-radius: 12px;
+}
+
+.setup-header-block {
+    margin-bottom: 1.6rem;
+}
+
+.setup-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.setup-subtitle {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #64748b;
+}
+
+.setup-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .setup-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.setup-section {
+    margin-bottom: 2rem;
+}
+
+.setup-section-last {
+    margin-bottom: 0;
+}
+
+.setup-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #0f172a;
+}
+
+.setup-section-heading i {
+    color: #475569;
+    font-size: 0.95rem;
+    width: 18px;
+    text-align: center;
+}
+
+.setup-section-heading h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.84rem;
+    color: #64748b;
+}
+
+/* Grundlæggende rammer: 3 bokse */
+.setup-frames-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.7rem;
+}
+
+@media (max-width: 720px) {
+    .setup-frames-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.frame-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.frame-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.frame-card-header label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.frame-card-header i {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.recommended-badge {
+    display: inline-block;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.frame-card select,
+.frame-card input[type="number"] {
+    width: 100%;
+    padding: 0.48rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.frame-hint {
+    font-size: 0.77rem;
+    color: #64748b;
+    line-height: 1.3;
+}
+
+.chip-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.chip-section-header .link-btn {
+    color: #2563eb;
+    font-weight: 500;
+}
+
+/* Ekstra indstillinger (vertikal liste) */
+.setup-toggles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+}
+
+.toggle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.25rem 0;
+}
+
+.toggle-item .switch-label {
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.toggle-item .switch-track {
+    margin-top: 0.15rem;
+}
+
+.toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.toggle-title {
+    font-size: 0.91rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.toggle-desc {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.toggle-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.toggle-info-icon {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Højre side: Din prøveeksamen oversigtskort */
+.setup-summary-card {
+    position: sticky;
+    top: 1.25rem;
+    background: #eef6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 1.45rem 1.35rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.summary-card-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.summary-card-subtitle {
+    margin: 0.2rem 0 1.1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.summary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.summary-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.summary-icon {
+    width: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e40af;
+    font-size: 0.95rem;
+    margin-top: 0.12rem;
+    flex-shrink: 0;
+}
+
+.summary-item-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.summary-item-desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.3;
+    margin-top: 0.12rem;
+}
+
+.summary-footer {
+    margin-top: 1.3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.summary-ready-wrap {
+    text-align: center;
+}
+
+.ready-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.ready-badge.not-ready {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-start-full {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.25rem;
+    border-radius: 8px;
+}
+
 /* Exam Layout */
 .exam-layout {
     display: grid;
@@ -583,6 +862,7 @@ input[type="text"] {
         "liga" 0,
         "calt" 0;
 }
+
 /* Nulstil evt. inline-styling inde i kodeblokke */
 .code-block code {
     background: transparent;

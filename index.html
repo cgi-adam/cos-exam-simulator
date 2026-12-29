@@ -4,7 +4,13 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>SDU COS (Computersystemer) Eksamenssimulator</title>
-        <link rel="stylesheet" href="styles.css?v=4" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link rel="stylesheet" href="styles.css?v=5" />
     </head>
     <body>
         <header class="app-header">
@@ -97,180 +103,403 @@
                 </div>
 
                 <form id="setup-form" class="card setup-card">
-                    <h2 class="setup-title">Eksamenskonfiguration</h2>
-
-                    <div class="form-grid setup-top-grid">
-                        <div class="form-group">
-                            <label for="cfg-time-preset">Tidsramme</label>
-                            <select id="cfg-time-preset">
-                                <option value="90">Standard (90 min)</option>
-                                <option value="120">
-                                    Ekstra tid (120 min)
-                                </option>
-                                <option value="0">Ubegrænset</option>
-                                <option value="custom">
-                                    Brugerdefineret (minutter)
-                                </option>
-                            </select>
-                            <input
-                                id="cfg-time-custom"
-                                class="hidden"
-                                type="number"
-                                min="1"
-                                max="600"
-                                value="60"
-                                placeholder="Minutter"
-                            />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cfg-count-mode">Antal spørgsmål</label>
-                            <select id="cfg-count-mode">
-                                <option value="default">
-                                    Standard (Tilfældigt 24–30)
-                                </option>
-                                <option value="custom">Brugerdefineret</option>
-                            </select>
-                            <input
-                                id="cfg-count-custom"
-                                class="hidden"
-                                type="number"
-                                min="1"
-                                value="10"
-                                placeholder="Antal"
-                            />
-                            <small id="available-count-hint" class="hint"
-                                >Tilgængelige efter filtre: 0</small
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cfg-difficulty">Sværhedsgrad</label>
-                            <select id="cfg-difficulty">
-                                <option value="mixed">Blandet (Alle)</option>
-                                <option value="easy">Let</option>
-                                <option value="medium">Middel</option>
-                                <option value="hard">Svær</option>
-                            </select>
-                        </div>
+                    <div class="setup-header-block">
+                        <h2 class="setup-title">Eksamenskonfiguration</h2>
+                        <p class="setup-subtitle">
+                            Tilpas dine indstillinger, før du starter din
+                            prøveeksamen
+                        </p>
                     </div>
 
-                    <div class="form-group chip-section chip-section-spaced">
-                        <div class="chip-section-header">
-                            <label>Inkluder emner</label>
-                            <div class="select-actions">
-                                <button
-                                    type="button"
-                                    class="link-btn"
-                                    data-select-group="category"
-                                    data-select-state="all"
-                                >
-                                    Vælg alle
-                                </button>
-                                <span class="sep">·</span>
-                                <button
-                                    type="button"
-                                    class="link-btn"
-                                    data-select-group="category"
-                                    data-select-state="none"
-                                >
-                                    Fravælg alle
-                                </button>
+                    <div class="setup-layout">
+                        <!-- Venstre kolonne: Indstillinger -->
+                        <div class="setup-main">
+                            <!-- Grundlæggende rammer -->
+                            <div class="setup-section">
+                                <div class="setup-section-heading">
+                                    <h3>Grundlæggende rammer</h3>
+                                </div>
+
+                                <div class="setup-frames-grid">
+                                    <div class="frame-card">
+                                        <div class="frame-card-header">
+                                            <label for="cfg-time-preset">
+                                                <i
+                                                    class="fa-regular fa-clock"
+                                                    aria-hidden="true"
+                                                ></i>
+                                                Tidsramme
+                                            </label>
+                                        </div>
+                                        <select id="cfg-time-preset">
+                                            <option value="90">
+                                                Standard (90 min)
+                                            </option>
+                                            <option value="120">
+                                                Ekstra tid (120 min)
+                                            </option>
+                                            <option value="0">
+                                                Ubegrænset
+                                            </option>
+                                            <option value="custom">
+                                                Brugerdefineret (minutter)
+                                            </option>
+                                        </select>
+                                        <input
+                                            id="cfg-time-custom"
+                                            class="hidden"
+                                            type="number"
+                                            min="1"
+                                            max="600"
+                                            value="60"
+                                            placeholder="Minutter"
+                                        />
+                                    </div>
+
+                                    <div class="frame-card">
+                                        <div class="frame-card-header">
+                                            <label for="cfg-count-mode">
+                                                <i
+                                                    class="fa-regular fa-clipboard"
+                                                    aria-hidden="true"
+                                                ></i>
+                                                Antal spørgsmål
+                                            </label>
+                                        </div>
+                                        <select id="cfg-count-mode">
+                                            <option value="default">
+                                                Standard (Tilfældigt 24–30)
+                                            </option>
+                                            <option value="custom">
+                                                Brugerdefineret
+                                            </option>
+                                        </select>
+                                        <input
+                                            id="cfg-count-custom"
+                                            class="hidden"
+                                            type="number"
+                                            min="1"
+                                            value="10"
+                                            placeholder="Antal"
+                                        />
+                                        <small
+                                            id="available-count-hint"
+                                            class="frame-hint"
+                                            >0 spørgsmål tilgængelige efter
+                                            filtre</small
+                                        >
+                                    </div>
+
+                                    <div class="frame-card">
+                                        <div class="frame-card-header">
+                                            <label for="cfg-difficulty">
+                                                <i
+                                                    class="fa-solid fa-signal"
+                                                    aria-hidden="true"
+                                                ></i>
+                                                Sværhedsgrad
+                                            </label>
+                                        </div>
+                                        <select id="cfg-difficulty">
+                                            <option value="mixed">
+                                                Blandet (Alle)
+                                            </option>
+                                            <option value="easy">Let</option>
+                                            <option value="medium">
+                                                Middel
+                                            </option>
+                                            <option value="hard">Svær</option>
+                                        </select>
+                                        <small
+                                            id="difficulty-hint"
+                                            class="frame-hint"
+                                            >Let, middel &amp; svær</small
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Inkluder emner -->
+                            <div class="setup-section">
+                                <div class="chip-section-header">
+                                    <div>
+                                        <div class="setup-section-heading">
+                                            <h3>Inkluder emner</h3>
+                                        </div>
+                                        <p class="section-subtitle">
+                                            Vælg emner til prøven
+                                        </p>
+                                    </div>
+                                    <div class="select-actions">
+                                        <button
+                                            type="button"
+                                            class="link-btn"
+                                            data-select-group="category"
+                                            data-select-state="all"
+                                        >
+                                            Vælg alle
+                                        </button>
+                                        <span class="sep">·</span>
+                                        <button
+                                            type="button"
+                                            class="link-btn"
+                                            data-select-group="category"
+                                            data-select-state="none"
+                                        >
+                                            Fravælg alle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div
+                                    id="cfg-categories"
+                                    class="chip-group"
+                                ></div>
+                            </div>
+
+                            <!-- Spørgsmålstyper -->
+                            <div class="setup-section">
+                                <div class="chip-section-header">
+                                    <div>
+                                        <div class="setup-section-heading">
+                                            <h3>Spørgsmålstyper</h3>
+                                        </div>
+                                        <p class="section-subtitle">
+                                            Vælg spørgsmålstyper
+                                        </p>
+                                    </div>
+                                    <div class="select-actions">
+                                        <button
+                                            type="button"
+                                            class="link-btn"
+                                            data-select-group="qtype"
+                                            data-select-state="all"
+                                        >
+                                            Vælg alle
+                                        </button>
+                                        <span class="sep">·</span>
+                                        <button
+                                            type="button"
+                                            class="link-btn"
+                                            data-select-group="qtype"
+                                            data-select-state="none"
+                                        >
+                                            Fravælg alle
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="cfg-types" class="chip-group"></div>
+                            </div>
+
+                            <!-- Ekstra indstillinger -->
+                            <div class="setup-section setup-section-last">
+                                <div class="setup-section-heading">
+                                    <h3>Ekstra indstillinger</h3>
+                                </div>
+
+                                <div class="setup-toggles-list">
+                                    <div class="toggle-item">
+                                        <label class="switch-label">
+                                            <input
+                                                id="cfg-bonus-enabled"
+                                                type="checkbox"
+                                                class="switch-input"
+                                            />
+                                            <span
+                                                class="switch-track"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span class="toggle-text">
+                                                <span class="toggle-title"
+                                                    >Medregn PA1/PA2 bonuspoint
+                                                    (0–10)</span
+                                                >
+                                                <span class="toggle-desc"
+                                                    >Inkluderer optjente
+                                                    bonuspoint i det endelige
+                                                    resultat</span
+                                                >
+                                            </span>
+                                        </label>
+                                        <div class="toggle-right">
+                                            <input
+                                                id="cfg-bonus-points"
+                                                class="hidden bonus-input"
+                                                type="number"
+                                                min="0"
+                                                max="10"
+                                                step="1"
+                                                value="0"
+                                                aria-label="Antal PA1/PA2 bonuspoint"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="toggle-item">
+                                        <label class="switch-label">
+                                            <input
+                                                id="cfg-practice-mode"
+                                                type="checkbox"
+                                                class="switch-input"
+                                            />
+                                            <span
+                                                class="switch-track"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span class="toggle-text">
+                                                <span class="toggle-title"
+                                                    >Øvetilstand (vis feedback
+                                                    med det samme)</span
+                                                >
+                                                <span class="toggle-desc"
+                                                    >Giver øjeblikkelig feedback
+                                                    efter hvert spørgsmål</span
+                                                >
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="toggle-item">
+                                        <label class="switch-label">
+                                            <input
+                                                id="cfg-shuffle-options"
+                                                type="checkbox"
+                                                class="switch-input"
+                                                checked
+                                            />
+                                            <span
+                                                class="switch-track"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span class="toggle-text">
+                                                <span class="toggle-title"
+                                                    >Bland svarrækkefølge</span
+                                                >
+                                                <span class="toggle-desc"
+                                                    >Svaralternativer vises i
+                                                    tilfældig rækkefølge</span
+                                                >
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div id="cfg-categories" class="chip-group"></div>
-                    </div>
 
-                    <div class="form-group chip-section">
-                        <div class="chip-section-header">
-                            <label>Spørgsmålstyper</label>
-                            <div class="select-actions">
+                        <!-- Højre kolonne: Prøveoversigt -->
+                        <aside class="setup-summary-card">
+                            <h3 class="summary-card-title">Din prøveeksamen</h3>
+                            <p class="summary-card-subtitle">Prøveoversigt</p>
+
+                            <ul class="summary-list">
+                                <li class="summary-list-item">
+                                    <span class="summary-icon">
+                                        <i
+                                            class="fa-regular fa-clock"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </span>
+                                    <div>
+                                        <div
+                                            id="summary-time-value"
+                                            class="summary-item-title"
+                                        >
+                                            90 minutter
+                                        </div>
+                                        <div
+                                            id="summary-time-desc"
+                                            class="summary-item-desc"
+                                        >
+                                            Standard tidsramme
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="summary-list-item">
+                                    <span class="summary-icon">
+                                        <i
+                                            class="fa-regular fa-clipboard"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </span>
+                                    <div>
+                                        <div
+                                            id="summary-count-value"
+                                            class="summary-item-title"
+                                        >
+                                            24–30 spørgsmål
+                                        </div>
+                                        <div
+                                            id="summary-count-desc"
+                                            class="summary-item-desc"
+                                        >
+                                            Tilfældig udvælgelse
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="summary-list-item">
+                                    <span class="summary-icon">
+                                        <i
+                                            class="fa-regular fa-square-check"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </span>
+                                    <div>
+                                        <div
+                                            id="summary-cats-value"
+                                            class="summary-item-title"
+                                        >
+                                            6 emner inkluderet
+                                        </div>
+                                        <div
+                                            id="summary-cats-desc"
+                                            class="summary-item-desc"
+                                        >
+                                            Bits &amp; logik, OS, netværk, m.fl.
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="summary-list-item">
+                                    <span class="summary-icon">
+                                        <i
+                                            class="fa-solid fa-signal"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </span>
+                                    <div>
+                                        <div class="summary-item-title">
+                                            Sværhedsgrad
+                                        </div>
+                                        <div
+                                            id="summary-difficulty-desc"
+                                            class="summary-item-desc"
+                                        >
+                                            Blandet (alle niveauer)
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <div class="summary-footer">
+                                <div class="summary-ready-wrap">
+                                    <span
+                                        id="summary-ready-badge"
+                                        class="ready-badge"
+                                        >Klar til start</span
+                                    >
+                                </div>
+
                                 <button
-                                    type="button"
-                                    class="link-btn"
-                                    data-select-group="qtype"
-                                    data-select-state="all"
+                                    id="btn-start-exam"
+                                    class="btn btn-primary btn-lg btn-start-full"
+                                    type="submit"
+                                    disabled
                                 >
-                                    Vælg alle
-                                </button>
-                                <span class="sep">·</span>
-                                <button
-                                    type="button"
-                                    class="link-btn"
-                                    data-select-group="qtype"
-                                    data-select-state="none"
-                                >
-                                    Fravælg alle
+                                    Start simulation
                                 </button>
                             </div>
-                        </div>
-                        <div id="cfg-types" class="chip-group"></div>
-                    </div>
-
-                    <div class="setup-toggles">
-                        <div class="switch-row">
-                            <label class="switch-label">
-                                <input
-                                    id="cfg-bonus-enabled"
-                                    type="checkbox"
-                                    class="switch-input"
-                                />
-                                <span
-                                    class="switch-track"
-                                    aria-hidden="true"
-                                ></span>
-                                <span>Medregn PA1/PA2 bonuspoint (0–10)</span>
-                            </label>
-                            <input
-                                id="cfg-bonus-points"
-                                class="hidden bonus-input"
-                                type="number"
-                                min="0"
-                                max="10"
-                                step="1"
-                                value="0"
-                            />
-                        </div>
-
-                        <label class="switch-label">
-                            <input
-                                id="cfg-practice-mode"
-                                type="checkbox"
-                                class="switch-input"
-                            />
-                            <span
-                                class="switch-track"
-                                aria-hidden="true"
-                            ></span>
-                            <span
-                                >Øvetilstand (vis feedback med det samme)</span
-                            >
-                        </label>
-
-                        <label class="switch-label">
-                            <input
-                                id="cfg-shuffle-options"
-                                type="checkbox"
-                                class="switch-input"
-                                checked
-                            />
-                            <span
-                                class="switch-track"
-                                aria-hidden="true"
-                            ></span>
-                            <span>Bland svarrækkefølge</span>
-                        </label>
-                    </div>
-
-                    <div class="form-actions">
-                        <button
-                            id="btn-start-exam"
-                            class="btn btn-primary btn-lg"
-                            type="submit"
-                            disabled
-                        >
-                            Start simulation
-                        </button>
+                        </aside>
                     </div>
                 </form>
             </section>
@@ -433,14 +662,14 @@
             </p>
         </footer>
         <!-- Scripts indlæst i afhængighedsrækkefølge (virker både på GitHub Pages og file://) -->
-        <script src="js/config.js?v=3" defer></script>
-        <script src="js/sample-data.js?v=3" defer></script>
-        <script src="js/loader.js?v=3" defer></script>
-        <script src="js/state.js?v=3" defer></script>
-        <script src="js/scoring.js?v=3" defer></script>
-        <script src="js/timer.js?v=3" defer></script>
-        <script src="js/render.js?v=4" defer></script>
-        <script src="js/app.js?v=3" defer></script>
+        <script src="js/config.js?v=4" defer></script>
+        <script src="js/sample-data.js?v=4" defer></script>
+        <script src="js/loader.js?v=4" defer></script>
+        <script src="js/state.js?v=4" defer></script>
+        <script src="js/scoring.js?v=4" defer></script>
+        <script src="js/timer.js?v=4" defer></script>
+        <script src="js/render.js?v=5" defer></script>
+        <script src="js/app.js?v=4" defer></script>
         <script
             data-goatcounter="https://adam02.goatcounter.com/count"
             async

@@ -7,6 +7,22 @@
         hard: "Svær",
     };
 
+    const CATEGORY_ICONS = {
+        "Bits & logik": "fa-solid fa-binary",
+        "VOLE/Computerarkitektur": "fa-solid fa-microchip",
+        Operativsystemer: "fa-solid fa-desktop",
+        Netværk: "fa-solid fa-diagram-project",
+        Algoritmer: "fa-solid fa-sitemap",
+        Python: "fa-brands fa-python",
+    };
+
+    const TYPE_ICONS = {
+        mcq: "fa-solid fa-list-ul",
+        multi_select: "fa-regular fa-square-check",
+        drag_match: "fa-solid fa-shuffle",
+        fill_blank: "fa-regular fa-rectangle-list",
+    };
+
     const ICONS = {
         list: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4h8M5 8h8M5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>',
         check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 4.3 6.5 11.2 2.8 7.6"/></svg>',
@@ -112,6 +128,7 @@
         const catContainer = document.getElementById("cfg-categories");
         catContainer.innerHTML = "";
         categories.forEach((cat) => {
+            const catLabel = getCategoryLabel(cat);
             const label = el("label", "chip-option");
             const input = document.createElement("input");
             input.type = "checkbox";
@@ -120,7 +137,16 @@
             input.checked = true;
             label.appendChild(input);
             label.appendChild(createCheckIcon("light"));
-            label.appendChild(el("span", "", getCategoryLabel(cat)));
+
+            const iconClass = CATEGORY_ICONS[catLabel];
+            if (iconClass) {
+                const icon = document.createElement("i");
+                icon.className = `${iconClass} chip-icon`;
+                icon.setAttribute("aria-hidden", "true");
+                label.appendChild(icon);
+            }
+
+            label.appendChild(el("span", "", catLabel));
             catContainer.appendChild(label);
         });
 
@@ -135,6 +161,15 @@
             input.checked = true;
             label.appendChild(input);
             label.appendChild(createCheckIcon("light"));
+
+            const iconClass = TYPE_ICONS[t.value];
+            if (iconClass) {
+                const icon = document.createElement("i");
+                icon.className = `${iconClass} chip-icon`;
+                icon.setAttribute("aria-hidden", "true");
+                label.appendChild(icon);
+            }
+
             label.appendChild(el("span", "", t.label));
             typeContainer.appendChild(label);
         });

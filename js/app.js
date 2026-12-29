@@ -80,11 +80,109 @@
         });
     }
 
+    function updateSetupSummary(availableCount) {
+        const timePreset = document.getElementById("cfg-time-preset").value;
+        const customTime =
+            Number(document.getElementById("cfg-time-custom").value) || 60;
+        const countMode = document.getElementById("cfg-count-mode").value;
+        const customCount =
+            Number(document.getElementById("cfg-count-custom").value) || 10;
+        const difficulty = document.getElementById("cfg-difficulty").value;
+        const bonusEnabled =
+            document.getElementById("cfg-bonus-enabled").checked;
+        const bonusPoints =
+            Number(document.getElementById("cfg-bonus-points").value) || 0;
+        const practiceMode =
+            document.getElementById("cfg-practice-mode").checked;
+        const shuffleOptions = document.getElementById(
+            "cfg-shuffle-options",
+        ).checked;
+
+        const timeValEl = document.getElementById("summary-time-value");
+        const timeDescEl = document.getElementById("summary-time-desc");
+        if (timePreset === "90") {
+            timeValEl.textContent = "90 minutter";
+            timeDescEl.textContent = "Standard tidsramme";
+        } else if (timePreset === "120") {
+            timeValEl.textContent = "120 minutter";
+            timeDescEl.textContent = "Ekstra tid";
+        } else if (timePreset === "0") {
+            timeValEl.textContent = "Ubegrænset";
+            timeDescEl.textContent = "Ingen tidsgrænse";
+        } else {
+            timeValEl.textContent = `${customTime} minutter`;
+            timeDescEl.textContent = "Brugerdefineret tidsramme";
+        }
+
+        // Antal spørgsmål
+        const countValEl = document.getElementById("summary-count-value");
+        const countDescEl = document.getElementById("summary-count-desc");
+        if (countMode === "default") {
+            countValEl.textContent = "24–30 spørgsmål";
+            countDescEl.textContent = "Tilfældig udvælgelse";
+        } else {
+            countValEl.textContent = `${customCount} spørgsmål`;
+            countDescEl.textContent = "Brugerdefineret antal";
+        }
+
+        // Emner
+        const checkedCats = Array.from(
+            document.querySelectorAll('input[name="category"]:checked'),
+        ).map((el) => {
+            const labels = COSExam.CONFIG.CATEGORY_LABELS || {};
+            return labels[el.value] || el.value;
+        });
+        document.getElementById("summary-cats-value").textContent =
+            `${checkedCats.length} ${checkedCats.length === 1 ? "emne" : "emner"} inkluderet`;
+        const catsDescEl = document.getElementById("summary-cats-desc");
+        if (checkedCats.length === 0) {
+            catsDescEl.textContent = "Ingen emner valgt";
+        } else if (checkedCats.length <= 3) {
+            catsDescEl.textContent = checkedCats.join(", ");
+        } else {
+            catsDescEl.textContent = `${checkedCats.slice(0, 3).join(", ")}, m.fl.`;
+        }
+
+        // Sværhedsgrad
+        const diffMap = {
+            mixed: "Blandet (alle niveauer)",
+            easy: "Kun lette spørgsmål",
+            medium: "Kun middel spørgsmål",
+            hard: "Kun svære spørgsmål",
+        };
+        document.getElementById("summary-difficulty-desc").textContent =
+            diffMap[difficulty] || "Blandet (alle niveauer)";
+        const diffHintMap = {
+            mixed: "Let, middel & svær",
+            easy: "Kun let",
+            medium: "Kun middel",
+            hard: "Kun svær",
+        };
+        const diffHintEl = document.getElementById("difficulty-hint");
+        if (diffHintEl) {
+            diffHintEl.textContent =
+                diffHintMap[difficulty] || "Let, middel & svær";
+        }
+
+        // Klar-badge
+        const readyBadge = document.getElementById("summary-ready-badge");
+        if (readyBadge) {
+            if (availableCount > 0) {
+                readyBadge.textContent = "Klar til start";
+                readyBadge.classList.remove("not-ready");
+            } else {
+                readyBadge.textContent = "Ingen spørgsmål valgt";
+                readyBadge.classList.add("not-ready");
+            }
+        }
+    }
+
     function updateAvailableHint() {
         const count = getFilteredQuestions().length;
         document.getElementById("available-count-hint").textContent =
-            `Tilgængelige efter filtre: ${count}`;
+            `${count} spørgsmål tilgængelige efter filtre`;
         document.getElementById("btn-start-exam").disabled = count === 0;
+        updateSetupSummary(count);
     }
 
     function updateHandbookView() {
@@ -256,6 +354,10 @@
         document
             .getElementById("setup-form")
             .addEventListener("change", updateAvailableHint);
+
+        document
+            .getElementById("setup-form")
+            .addEventListener("input", updateAvailableHint);
 
         document
             .getElementById("btn-nav-home")
