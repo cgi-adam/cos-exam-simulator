@@ -56,7 +56,7 @@
         "code": "Program 1:\n  wait(sem_0) -> user_input\n  wait(sem_1) -> score_table\n  clear(sem_0), clear(sem_1)\n\nProgram 2:\n  wait(sem_1) -> score_table\n  wait(sem_0) -> user_input\n  clear(sem_0), clear(sem_1)\n\nProgram 3:\n  wait(sem_1) -> score_table\n  clear(sem_1)",
         "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
         "correct_option": 0,
-        "explanation": "Program 1 låser sem_0 og venter på sem_1, mens Program 2 låser sem_1 og venter på sem_0. De blokerer hinanden i et deadlock."
+        "explanation": "Program 1 låser <code>sem_0</code> og venter på <code>sem_1</code>, mens Program 2 låser <code>sem_1</code> og venter på <code>sem_0</code>. De blokerer hinanden i et deadlock."
     },
     {
         "id": "os-5",
@@ -248,7 +248,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "To tråde kører samtidig og prøver begge at lægge 1 til den delte variabel `counter` (som starter på 10). Begge læser 10, begge beregner 11, og begge gemmer 11. Hvad kaldes denne type fejl?",
+        "text": "To tråde kører samtidig og prøver begge at lægge 1 til den delte variabel <code>counter</code> (som starter på 10). Begge læser 10, begge beregner 11, og begge gemmer 11. Hvad kaldes denne type fejl?",
         "options": [
             "Deadlock",
             "Race condition",
@@ -403,13 +403,13 @@
         "type": "mcq",
         "text": "Hvad skal en proces gøre med en binær semaphore (flag), der bruges til at beskytte en critical region?",
         "options": [
-            "Tjekke/vente til flaget er ledigt og sætte det (wait/lock) før regionen, og nulstille det (clear/signal) efter regionen",
+            "Tjekke/vente til flaget er ledigt og sætte det (<code>wait/lock</code>) før regionen, og nulstille det (<code>clear/signal</code>) efter regionen",
             "Nulstille flaget før regionen, og slette hele semaforen efter regionen",
             "Ignorere flaget, hvis processen har kørt i mere end ét time slice",
             "Oprette en ny deadlock, så andre processer ikke forstyrrer"
         ],
         "correct_option": 0,
-        "explanation": "For at beskytte en critical region tjekker og låser processen semaforen (ofte kaldet wait/test-and-set). Når den forlader regionen, frigiver den semaforen igen (clear/signal), så næste proces kan komme til."
+        "explanation": "For at beskytte en critical region tjekker og låser processen semaforen (ofte kaldet <code>wait/test-and-set</code>). Når den forlader regionen, frigiver den semaforen igen (<code>clear/signal</code>), så næste proces kan komme til."
     },
     {
         "id": "os-26",

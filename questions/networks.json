@@ -27,15 +27,15 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "multi_select",
-        "text": "Betragt følgende subnet: 10.4.22.0/28. IP-adressen angiver netværks-ID'et. Hvad er sandt om dette subnet?",
+        "text": "Betragt følgende subnet: <code>10.4.22.0/28</code>. IP-adressen angiver netværks-ID'et. Hvad er sandt om dette subnet?",
         "options": [
             "Det har plads til 254 hosts",
-            "Broadcast-IP'en er 10.4.22.15",
-            "Subnet masken er 255.255.255.240",
-            "10.4.22.7 er en IP i subnettet, der kan tildeles en host"
+            "Broadcast-IP'en er <code>10.4.22.15</code>",
+            "Subnet masken er <code>255.255.255.240</code>",
+            "<code>10.4.22.7</code> er en IP i subnettet, der kan tildeles en host"
         ],
         "correct_options": [1, 2, 3],
-        "explanation": "/28 giver 4 host-bits (2^4 = 16 adresser i alt, 14 brugbare hosts). Subnet masken er .240 (11110000₂). Net ID er .0, Broadcast er .15, så .7 er en gyldig host-IP."
+        "explanation": "<code>/28</code> giver 4 host-bits (2^4 = 16 adresser i alt, 14 brugbare hosts). Subnet masken er .240 (11110000₂). Net ID er .0, Broadcast er .15, så .7 er en gyldig host-IP."
     },
     {
         "id": "net-3",
@@ -65,7 +65,7 @@
         "code": "from socket import *\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect(('localhost', 14201))",
         "options": ["TCP", "UDP", "HTTP", "SMTP"],
         "correct_option": 0,
-        "explanation": "SOCK_STREAM angiver, at der oprettes en TCP-socket (hvorimod SOCK_DGRAM bruges til UDP)."
+        "explanation": "<code>SOCK_STREAM</code> angiver, at der oprettes en TCP-socket (hvorimod <code>SOCK_DGRAM</code> bruges til UDP)."
     },
     {
         "id": "net-5",
@@ -112,7 +112,7 @@
         "code": "from socket import *\nserverSocket = socket(AF_INET, [__________])\nserverSocket.bind(('', 12000))",
         "boxes": ["Socket type"],
         "correct_values": ["SOCK_DGRAM"],
-        "explanation": "SOCK_DGRAM (datagram) bruges til forbindelsesløse UDP-sockets, mens SOCK_STREAM bruges til TCP."
+        "explanation": "<code>SOCK_DGRAM</code> (datagram) bruges til forbindelsesløse UDP-sockets, mens <code>SOCK_STREAM</code> bruges til TCP."
     },
     {
         "id": "net-8",
@@ -138,13 +138,13 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "fill_blank",
-        "text": "Betragt et IPv4-subnet med CIDR-notation /26 (f.eks. 192.168.10.0/26). Angiv det maksimale antal brugbare host-adresser og den sidste oktet i subnet masken.",
+        "text": "Betragt et IPv4-subnet med CIDR-notation <code>/26</code> (f.eks. <code>192.168.10.0/26</code>). Angiv det maksimale antal brugbare host-adresser og den sidste oktet i subnet masken.",
         "boxes": [
             "Antal brugbare hosts",
             "Sidste oktet i subnet mask (255.255.255.X)"
         ],
         "correct_values": ["62", "192"],
-        "explanation": "/26 efterlader 32 - 26 = 6 host-bits. 2^6 = 64 adresser i alt, minus netværks-ID og broadcast = 62 brugbare hosts. Subnet masken er 11000000₂ = 192."
+        "explanation": "<code>/26</code> efterlader 32 - 26 = 6 host-bits. 2^6 = 64 adresser i alt, minus netværks-ID og broadcast = 62 brugbare hosts. Subnet masken er 11000000₂ = 192."
     },
     {
         "id": "net-10",
@@ -254,7 +254,7 @@
         "text": "Hvilken af følgende IPv4-adresser er IKKE en reserveret privat IP-adresse (RFC 1918)?",
         "options": ["10.0.15.4", "172.16.40.2", "192.168.1.100", "172.32.0.1"],
         "correct_option": 3,
-        "explanation": "De private IPv4-områder er: 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x til 172.31.x.x) og 192.168.0.0/16. 172.32.0.1 er derfor en offentlig IP."
+        "explanation": "De private IPv4-områder er: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> (<code>172.16.x.x</code> til <code>172.31.x.x</code>) og <code>192.168.0.0/16</code>. <code>172.32.0.1</code> er derfor en offentlig IP."
     },
     {
         "id": "net-16",
@@ -342,15 +342,15 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "mcq",
-        "text": "Maskine A har IP 192.168.1.50/24 og Maskine B har IP 192.168.1.120/24. Ligger de på samme lokale subnet?",
+        "text": "Maskine A har IP <code>192.168.1.50/24</code> og Maskine B har IP <code>192.168.1.120/24</code>. Ligger de på samme lokale subnet?",
         "options": [
-            "Ja, fordi de første 24 bits (192.168.1) er ens",
+            "Ja, fordi de første 24 bits (<code>192.168.1</code>) er ens",
             "Nej, fordi 50 og 120 er forskellige",
             "Nej, fordi de har forskellige subnet masker",
             "Kun hvis de er forbundet via TCP"
         ],
         "correct_option": 0,
-        "explanation": "/24 betyder, at netværks-ID'et er de første 3 oktetter (255.255.255.0). Da begge starter med 192.168.1, er de på samme subnet."
+        "explanation": "<code>/24</code> betyder, at netværks-ID'et er de første 3 oktetter (<code>255.255.255.0</code>). Da begge starter med <code>192.168.1</code>, er de på samme subnet."
     },
     {
         "id": "net-21",
@@ -411,9 +411,14 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvilken af følgende metodekald bruges KUN på en TCP-server (og ikke på klienten) for at vente på indkommende forbindelser?",
-        "options": ["connect()", "send()", "listen() og accept()", "recv()"],
+        "options": [
+            "<code>connect()</code>",
+            "<code>send()</code>",
+            "<code>listen()</code> og <code>accept()</code>",
+            "<code>recv()</code>"
+        ],
         "correct_option": 2,
-        "explanation": "En TCP-server binder sig til en port, kalder listen() for at lytte, og accept() for at tage imod en klients connect()."
+        "explanation": "En TCP-server binder sig til en port, kalder <code>listen()</code> for at lytte, og <code>accept()</code> for at tage imod en klients <code>connect()</code>."
     },
     {
         "id": "net-25",

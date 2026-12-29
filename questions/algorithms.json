@@ -22,7 +22,7 @@
         "code": "Program 1:\nx = 7\nwhile x != 2:\n    x = x + 1\n\nProgram 2:\nx = 7\nwhile x != 2:\n    x = x - 1\n\nProgram 3:\nx = 7\nwhile x != 2:\n    x = x + x\n\nProgram 4:\nx = 7\nwhile x != 2:\n    x = 2 + x",
         "options": ["Program 1", "Program 2", "Program 3", "Program 4"],
         "correct_options": [1],
-        "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så while-løkken terminerer. De andre tæller opad i det uendelige."
+        "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så <code>while</code>-løkken terminerer. De andre tæller opad i det uendelige."
     },
     {
         "id": "algo-3",
@@ -48,7 +48,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Herunder ses while-løkken for sequential search. Hvad er løkkens termination condition (betingelse for at stoppe)?",
+        "text": "Herunder ses <code>while</code>-løkken for sequential search. Hvad er løkkens termination condition (betingelse for at stoppe)?",
         "code": "while(TargetValue > TestEntry and entries remain):\n    Select the next entry in List as TestEntry",
         "options": [
             "TargetValue > TestEntry and entries remain",
@@ -57,7 +57,7 @@
             "TargetValue > TestEntry and no entries remain"
         ],
         "correct_option": 1,
-        "explanation": "En while-løkke stopper (terminerer), når dens betingelse bliver falsk. Ved De Morgans lov bliver !(A and B) til (!A or !B)."
+        "explanation": "En <code>while</code>-løkke stopper (terminerer), når dens betingelse bliver falsk. Ved De Morgans lov bliver !(A and B) til (!A or !B)."
     },
     {
         "id": "algo-5",
@@ -95,7 +95,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad returnerer følgende implementation af Euklids algoritme, når den kaldes med euclid(48, 18)?",
+        "text": "Hvad returnerer følgende implementation af Euklids algoritme, når den kaldes med <code>euclid(48, 18)</code>?",
         "code": "def euclid(a, b):\n    M = max(a, b)\n    N = min(a, b)\n    while N != 0:\n        R = M % N\n        M = N\n        N = R\n    return M",
         "options": ["2", "3", "6", "12"],
         "correct_option": 2,
@@ -154,7 +154,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Betragt følgende while-løkke. Hvad er løkkens termination condition (betingelse for at stoppe)?",
+        "text": "Betragt følgende <code>while</code>-løkke. Hvad er løkkens termination condition (betingelse for at stoppe)?",
         "code": "while(x < 100 or y != 0):\n    x = x + 10\n    y = y - 1",
         "options": [
             "x >= 100 and y == 0",
@@ -163,7 +163,7 @@
             "x < 100 and y != 0"
         ],
         "correct_option": 0,
-        "explanation": "Løkken stopper når !(x < 100 or y != 0). Ved De Morgans lov vendes 'or' til 'and', og hver betingelse negeres: x >= 100 and y == 0."
+        "explanation": "Løkken stopper når <code>!(x < 100 or y != 0)</code>. Ved De Morgans lov vendes <code>or</code> til <code>and</code>, og hver betingelse negeres: <code>x >= 100 and y == 0</code>."
     },
     {
         "id": "algo-12",
@@ -184,15 +184,15 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er den primære forskel på en 'while'-løkke og en 'repeat-until' (do-while) løkke?",
+        "text": "Hvad er den primære forskel på en <code>while</code>-løkke og en <code>repeat-until</code> (<code>do-while</code>) løkke?",
         "options": [
-            "En while-løkke kan kun køre et fast antal gange",
-            "En repeat-until løkke udfører altid sin body mindst én gang, før betingelsen testes",
-            "En while-løkke har ikke brug for en termination condition",
+            "En <code>while</code>-løkke kan kun køre et fast antal gange",
+            "En <code>repeat-until</code> løkke udfører altid sin body mindst én gang, før betingelsen testes",
+            "En <code>while</code>-løkke har ikke brug for en termination condition",
             "Der er ingen forskel på de to strukturer"
         ],
         "correct_option": 1,
-        "explanation": "I en repeat-until/do-while løkke testes betingelsen EFTER body'en er kørt, så den kører altid mindst 1 gang. En while-løkke tester FØR og kan derfor køre 0 gange."
+        "explanation": "I en <code>repeat-until</code>/<code>do-while</code> løkke testes betingelsen EFTER body'en er kørt, så den kører altid mindst 1 gang. En <code>while</code>-løkke tester FØR og kan derfor køre 0 gange."
     },
     {
         "id": "algo-14",
@@ -204,8 +204,8 @@
         "text": "Hvad mangler i nedenstående rekursive potens-funktion for at den ikke ender i uendelig rekursion?",
         "code": "def power(x, y):\n    # Mangler noget her!\n    return x * power(x, y - 1)",
         "options": [
-            "En while-løkke",
-            "Et base case (f.eks. if y <= 0: return 1)",
+            "En <code>while</code>-løkke",
+            "Et base case (f.eks. <code>if y <= 0: return 1</code>)",
             "En import af math-biblioteket",
             "Et ekstra parameter z"
         ],
@@ -392,7 +392,7 @@
         "text": "Hvilke(t) af følgende udsagn om Merge Sort er KORREKTE?",
         "options": [
             "Det er en 'divide and conquer' algoritme",
-            "Den består typisk af to funktioner: en der deler listen op (mergeSort) og en der fletter dem sammen (merge)",
+            "Den består typisk af to funktioner: en der deler listen op (<code>mergeSort</code>) og en der fletter dem sammen (<code>merge</code>)",
             "Dens best-case er Θ(n), ligesom Bubble sort",
             "Den bruger rekursion til at sortere del-listerne"
         ],

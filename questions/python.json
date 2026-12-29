@@ -15,7 +15,7 @@
             "[10, 20, 30, 40]"
         ],
         "correct_option": 1,
-        "explanation": "Slicing [1:4] starter ved indeks 1 (inklusiv) og slutter ved indeks 4 (eksklusiv)."
+        "explanation": "Slicing <code>[1:4]</code> starter ved indeks 1 (inklusiv) og slutter ved indeks 4 (eksklusiv)."
     },
     {
         "id": "py-2",
@@ -26,13 +26,13 @@
         "type": "multi_select",
         "text": "Hvilke udsagn om løkker (loops) i Python er sande?",
         "options": [
-            "break afslutter den inderste løkke med det samme",
-            "continue springer resten af den nuværende iteration over",
-            "Python har en indbygget do-while løkke",
-            "En for-løkke kan have en else-blok"
+            "<code>break</code> afslutter den inderste løkke med det samme",
+            "<code>continue</code> springer resten af den nuværende iteration over",
+            "Python har en indbygget <code>do-while</code> løkke",
+            "En <code>for</code>-løkke kan have en <code>else</code>-blok"
         ],
         "correct_options": [0, 1, 3],
-        "explanation": "Python understøtter break, continue og for...else, men har ikke en indbygget do-while løkke."
+        "explanation": "Python understøtter <code>break</code>, <code>continue</code> og <code>for...else</code>, men har ikke en indbygget <code>do-while</code> løkke."
     },
     {
         "id": "py-3",
@@ -43,13 +43,13 @@
         "type": "multi_select",
         "text": "Hvilke af disse er IKKE gyldige variabelnavne i Python?",
         "options": [
-            "myFirstVariable",
-            "-list_of_ints",
-            "2nd_var",
-            "count_of_apples"
+            "<code>myFirstVariable</code>",
+            "<code>-list_of_ints</code>",
+            "<code>2nd_var</code>",
+            "<code>count_of_apples</code>"
         ],
         "correct_options": [1, 2],
-        "explanation": "Variabelnavne i Python må kun starte med et bogstav eller underscore (_), og må ikke indeholde bindestreger (-)."
+        "explanation": "Variabelnavne i Python må kun starte med et bogstav eller underscore (<code>_</code>), og må ikke indeholde bindestreger (<code>-</code>)."
     },
     {
         "id": "py-4",
@@ -62,11 +62,11 @@
         "options": [
             "Det er et fortolket (interpreted) sprog",
             "Python-kode der ikke overholder PEP 8 kan ikke køre",
-            "Funktioner erklæres med keywordet def og derefter navnet på funktionen",
+            "Funktioner erklæres med keywordet <code>def</code> og derefter navnet på funktionen",
             "Det er muligt at printe værdien af flere variabler i samme linje kode"
         ],
         "correct_options": [0, 2, 3],
-        "explanation": "PEP 8 er blot en navngivnings- og stilkonvention (ikke et krav for kørsel). Python er fortolket, bruger 'def' til funktioner, og print() kan tage flere argumenter."
+        "explanation": "PEP 8 er blot en navngivnings- og stilkonvention (ikke et krav for kørsel). Python er fortolket, bruger <code>def</code> til funktioner, og <code>print()</code> kan tage flere argumenter."
     },
     {
         "id": "py-5",
@@ -77,13 +77,13 @@
         "type": "multi_select",
         "text": "Hvilke af disse Python-udtryk indeholder bitvise logiske operatorer?",
         "options": [
-            "print(0b1011 & 0b0010)",
-            "a = b | c",
-            "a = b + c",
-            "print(\"Value = %.2f\" % val)"
+            "<code>print(0b1011 & 0b0010)</code>",
+            "<code>a = b | c</code>",
+            "<code>a = b + c</code>",
+            "<code>print(\"Value = %.2f\" % val)</code>"
         ],
         "correct_options": [0, 1],
-        "explanation": "& er bitwise AND, og | er bitwise OR. + er addition og % bruges her til string-formatering."
+        "explanation": "<code>&</code> er bitwise AND, og <code>|</code> er bitwise OR. <code>+</code> er addition og <code>%</code> bruges her til string-formatering."
     },
     {
         "id": "py-6",
@@ -93,9 +93,14 @@
         "weight": 1,
         "type": "multi_select",
         "text": "Hvilke af følgende datatyper i Python er IMMUTABLE (kan ikke ændres efter de er oprettet)?",
-        "options": ["list", "tuple", "str", "dict"],
+        "options": [
+            "<code>list</code>",
+            "<code>tuple</code>",
+            "<code>str</code>",
+            "<code>dict</code>"
+        ],
         "correct_options": [1, 2],
-        "explanation": "Tuples og strings (samt int, float, bool) er immutable. Lister, dictionaries og sets er mutable."
+        "explanation": "Tuples og strings (samt <code>int</code>, <code>float</code>, <code>bool</code>) er immutable. Lister, dictionaries og sets er mutable."
     },
     {
         "id": "py-7",
@@ -108,7 +113,7 @@
         "code": "a = 17 // 5\nb = 17 % 5",
         "boxes": ["Værdi af a", "Værdi af b"],
         "correct_values": ["3", "2"],
-        "explanation": "// er heltalsdivision (floor division): 5 går 3 hele gange op i 17. % er modulo (rest): der er 2 i rest."
+        "explanation": "<code>//</code> er heltalsdivision (floor division): 5 går 3 hele gange op i 17. <code>%</code> er modulo (rest): der er 2 i rest."
     },
     {
         "id": "py-8",
@@ -121,7 +126,7 @@
         "code": "print(list(range(2, 10, 3)))",
         "options": ["[2, 5, 8]", "[2, 5, 8, 10]", "[2, 3, 10]", "[3, 6, 9]"],
         "correct_option": 0,
-        "explanation": "range(start, stop, step) starter på 2, går op med 3 ad gangen, og stopper før 10 (eksklusiv)."
+        "explanation": "<code>range(start, stop, step)</code> starter på 2, går op med 3 ad gangen, og stopper før 10 (eksklusiv)."
     },
     {
         "id": "py-9",
@@ -133,13 +138,13 @@
         "text": "Hvad sker der, hvis du kører følgende kode?",
         "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0))",
         "options": [
-            "Den kaster en KeyError",
-            "Den printer None",
+            "Den kaster en <code>KeyError</code>",
+            "Den printer <code>None</code>",
             "Den printer 0",
-            "Den tilføjer 'c': 0 til d og printer dict'en"
+            "Den tilføjer <code>'c': 0</code> til <code>d</code> og printer dict'en"
         ],
         "correct_option": 2,
-        "explanation": ".get(key, default) returnerer værdien for nøglen, hvis den findes, og ellers default-værdien (0) uden at kaste en fejl eller ændre dictionary'en."
+        "explanation": "<code>.get(key, default)</code> returnerer værdien for nøglen, hvis den findes, og ellers default-værdien (0) uden at kaste en fejl eller ændre dictionary'en."
     },
     {
         "id": "py-10",
@@ -152,7 +157,7 @@
         "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
         "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "TypeError"],
         "correct_option": 1,
-        "explanation": "b = a laver IKKE en kopi af listen, men en reference (alias) til den samme liste i hukommelsen. Ændringer via b ses derfor også på a."
+        "explanation": "<code>b = a</code> laver IKKE en kopi af listen, men en reference (alias) til den samme liste i hukommelsen. Ændringer via <code>b</code> ses derfor også på <code>a</code>."
     },
     {
         "id": "py-11",
@@ -165,7 +170,7 @@
         "code": "s = 'python'\nprint(s[-1], s[::-1])",
         "boxes": ["s[-1]", "s[::-1]"],
         "correct_values": ["n", "nohtyp"],
-        "explanation": "s[-1] giver det sidste tegn ('n'). Slicing med step -1 ([::-1]) vender hele strengen om."
+        "explanation": "<code>s[-1]</code> giver det sidste tegn (<code>'n'</code>). Slicing med step -1 (<code>[::-1]</code>) vender hele strengen om."
     },
     {
         "id": "py-12",
@@ -192,10 +197,15 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad returnerer en Python-funktion, hvis den ikke indeholder et return-statement (eller kun skriver 'return')?",
-        "options": ["0", "False", "None", "'' (tom streng)"],
+        "text": "Hvad returnerer en Python-funktion, hvis den ikke indeholder et <code>return</code>-statement (eller kun skriver <code>return</code>)?",
+        "options": [
+            "0",
+            "<code>False</code>",
+            "<code>None</code>",
+            "<code>''</code> (tom streng)"
+        ],
         "correct_option": 2,
-        "explanation": "Alle funktioner i Python, der ikke eksplicit returnerer en værdi, returnerer automatisk None."
+        "explanation": "Alle funktioner i Python, der ikke eksplicit returnerer en værdi, returnerer automatisk <code>None</code>."
     },
     {
         "id": "py-14",
@@ -204,11 +214,11 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er værdien af 'res' efter følgende kode?",
+        "text": "Hvad er værdien af <code>res</code> efter følgende kode?",
         "code": "res = [x * 2 for x in range(5) if x % 2 == 0]",
         "options": ["[0, 2, 4, 6, 8]", "[0, 4, 8]", "[2, 6]", "[0, 2, 4]"],
         "correct_option": 1,
-        "explanation": "range(5) giver 0,1,2,3,4. Filtreringen x % 2 == 0 beholder 0, 2, 4. Hvert element ganges med 2 -> [0, 4, 8]."
+        "explanation": "<code>range(5)</code> giver 0,1,2,3,4. Filtreringen <code>x % 2 == 0</code> beholder 0, 2, 4. Hvert element ganges med 2 -> <code>[0, 4, 8]</code>."
     },
     {
         "id": "py-15",
@@ -217,15 +227,15 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er forskellen på 'a == b' og 'a is b' i Python?",
+        "text": "Hvad er forskellen på <code>a == b</code> og <code>a is b</code> i Python?",
         "options": [
             "Der er ingen forskel",
-            "== tjekker om værdierne er ens, mens is tjekker om det er præcis det samme objekt i hukommelsen (identitet)",
-            "is bruges kun til tal, mens == bruges til strings",
-            "== er hurtigere end is"
+            "<code>==</code> tjekker om værdierne er ens, mens <code>is</code> tjekker om det er præcis det samme objekt i hukommelsen (identitet)",
+            "<code>is</code> bruges kun til tal, mens <code>==</code> bruges til strings",
+            "<code>==</code> er hurtigere end <code>is</code>"
         ],
         "correct_option": 1,
-        "explanation": "To forskellige lister [1, 2] og [1, 2] har samme værdi (== er True), men ligger forskellige steder i hukommelsen (is er False)."
+        "explanation": "To forskellige lister <code>[1, 2]</code> og <code>[1, 2]</code> har samme værdi (<code>==</code> er <code>True</code>), men ligger forskellige steder i hukommelsen (<code>is</code> er <code>False</code>)."
     },
     {
         "id": "py-16",
@@ -238,7 +248,7 @@
         "code": "s = set([1, 2, 2, 3, 3, 3])\nprint(len(s))",
         "boxes": ["Output"],
         "correct_values": ["3"],
-        "explanation": "Et set indeholder kun unikke elementer, så duplikater fjernes: {1, 2, 3}, som har længden 3."
+        "explanation": "Et set indeholder kun unikke elementer, så duplikater fjernes: <code>{1, 2, 3}</code>, som har længden 3."
     },
     {
         "id": "py-17",
@@ -253,10 +263,10 @@
             "Fejl",
             "Slut",
             "Fejl efterfulgt af Slut",
-            "Programmet crasher med ZeroDivisionError"
+            "Programmet crasher med <code>ZeroDivisionError</code>"
         ],
         "correct_option": 2,
-        "explanation": "except-blokken fanger ZeroDivisionError og printer 'Fejl'. finally-blokken kører altid bagefter og printer 'Slut'."
+        "explanation": "<code>except</code>-blokken fanger <code>ZeroDivisionError</code> og printer <code>'Fejl'</code>. <code>finally</code>-blokken kører altid bagefter og printer <code>'Slut'</code>."
     },
     {
         "id": "py-18",
@@ -271,10 +281,10 @@
             "5 og derefter 5",
             "10 og derefter 10",
             "5 og derefter 10",
-            "UnboundLocalError"
+            "<code>UnboundLocalError</code>"
         ],
         "correct_option": 2,
-        "explanation": "x = 5 inde i foo() opretter en ny lokal variabel x. Den globale variabel x forbliver 10."
+        "explanation": "<code>x = 5</code> inde i <code>foo()</code> opretter en ny lokal variabel <code>x</code>. Den globale variabel <code>x</code> forbliver 10."
     },
     {
         "id": "py-19",
@@ -283,10 +293,15 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "multi_select",
-        "text": "Hvilke af følgende værdier evalueres som FALSE i en boolsk kontekst (f.eks. i en if-sætning)?",
-        "options": ["0", "[] (tom liste)", "'False' (ikke-tom streng)", "None"],
+        "text": "Hvilke af følgende værdier evalueres som <code>FALSE</code> i en boolsk kontekst (f.eks. i en <code>if</code>-sætning)?",
+        "options": [
+            "<code>0</code>",
+            "<code>[]</code> (tom liste)",
+            "<code>'False'</code> (ikke-tom streng)",
+            "<code>None</code>"
+        ],
         "correct_options": [0, 1, 3],
-        "explanation": "0, None, False og tomme samlinger ([], '', {}, ()) er 'falsy'. Strengen 'False' er ikke tom, så den er 'truthy' (True)!"
+        "explanation": "<code>0</code>, <code>None</code>, <code>False</code> og tomme samlinger (<code>[]</code>, <code>''</code>, <code>{}</code>, <code>()</code>) er 'falsy'. Strengen <code>'False'</code> er ikke tom, så den er 'truthy' (<code>True</code>)!"
     },
     {
         "id": "py-20",
@@ -299,7 +314,7 @@
         "code": "ord_liste = 'a,b,c'.split(',')\nprint('-'.join(ord_liste))",
         "options": ["a,b,c", "a-b-c", "['a', 'b', 'c']", "a - b - c"],
         "correct_option": 1,
-        "explanation": ".split(',') deler strengen ved komma til ['a', 'b', 'c']. '-'.join(...) samler listen igen med bindestreg imellem."
+        "explanation": "<code>.split(',')</code> deler strengen ved komma til <code>['a', 'b', 'c']</code>. <code>'-'.join(...)</code> samler listen igen med bindestreg imellem."
     },
     {
         "id": "py-21",
@@ -308,15 +323,15 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "mcq",
-        "text": "Hvornår bliver else-blokken udført i en Python 'for...else' løkke?",
+        "text": "Hvornår bliver <code>else</code>-blokken udført i en Python <code>for...else</code> løkke?",
         "options": [
-            "Kun hvis løkken blev stoppet af et break-statement",
-            "Kun hvis løkken kørte helt færdig uden at ramme et break-statement",
-            "Altid, uanset om der var break eller ej",
+            "Kun hvis løkken blev stoppet af et <code>break</code>-statement",
+            "Kun hvis løkken kørte helt færdig uden at ramme et <code>break</code>-statement",
+            "Altid, uanset om der var <code>break</code> eller ej",
             "Kun hvis listen man itererer over er tom"
         ],
         "correct_option": 1,
-        "explanation": "else-blokken i en for- eller while-løkke kører kun, hvis løkken afsluttes normalt (altså uden at blive afbrudt af break)."
+        "explanation": "<code>else</code>-blokken i en <code>for</code>- eller <code>while</code>-løkke kører kun, hvis løkken afsluttes normalt (altså uden at blive afbrudt af <code>break</code>)."
     },
     {
         "id": "py-22",
@@ -329,7 +344,7 @@
         "code": "pi = 3.14159\nprint(f'{pi:.2f}')",
         "boxes": ["Output"],
         "correct_values": ["3.14"],
-        "explanation": "Format-specifikationen :.2f afrunder og formaterer et kommatal til præcis 2 decimaler."
+        "explanation": "Format-specifikationen <code>:.2f</code> afrunder og formaterer et kommatal til præcis 2 decimaler."
     },
     {
         "id": "py-23",
@@ -338,11 +353,16 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er værdien af 'a' og 'b' efter følgende kode?",
+        "text": "Hvad er værdien af <code>a</code> og <code>b</code> efter følgende kode?",
         "code": "a, b = 1, 2\na, b = b, a",
-        "options": ["a=1, b=2", "a=2, b=1", "a=2, b=2", "SyntaxError"],
+        "options": [
+            "<code>a=1, b=2</code>",
+            "<code>a=2, b=1</code>",
+            "<code>a=2, b=2</code>",
+            "<code>SyntaxError</code>"
+        ],
         "correct_option": 1,
-        "explanation": "Python bruger tuple packing/unpacking på højre side før tildeling, så a og b bytter værdi direkte uden en midlertidig variabel."
+        "explanation": "Python bruger tuple packing/unpacking på højre side før tildeling, så <code>a</code> og <code>b</code> bytter værdi direkte uden en midlertidig variabel."
     },
     {
         "id": "py-24",
@@ -355,7 +375,7 @@
         "code": "2 + 3 * 2 ** 2",
         "boxes": ["Resultat"],
         "correct_values": ["14"],
-        "explanation": "Potens (**) har højest prioritet: 2 ** 2 = 4. Derefter multiplikation: 3 * 4 = 12. Til sidst addition: 2 + 12 = 14."
+        "explanation": "Potens (<code>**</code>) har højest prioritet: <code>2 ** 2 = 4</code>. Derefter multiplikation: <code>3 * 4 = 12</code>. Til sidst addition: <code>2 + 12 = 14</code>."
     },
     {
         "id": "py-25",
@@ -366,8 +386,13 @@
         "type": "mcq",
         "text": "Hvad printer følgende Python-kode?",
         "code": "nums = [3, 1, 2]\nres = nums.sort()\nprint(res)",
-        "options": ["[1, 2, 3]", "[3, 1, 2]", "None", "True"],
+        "options": [
+            "[1, 2, 3]",
+            "[3, 1, 2]",
+            "<code>None</code>",
+            "<code>True</code>"
+        ],
         "correct_option": 2,
-        "explanation": ".sort() sorterer listen in-place (direkte i nums) og returnerer None. Vil man have en ny sorteret liste returneret, skal man bruge sorted(nums)."
+        "explanation": "<code>.sort()</code> sorterer listen in-place (direkte i <code>nums</code>) og returnerer <code>None</code>. Vil man have en ny sorteret liste returneret, skal man bruge <code>sorted(nums)</code>."
     }
 ]
