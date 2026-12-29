@@ -46,7 +46,7 @@
         "text": "Hvilket 8-bit floating-point bitmønster (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse) repræsenterer decimaltallet 1.375?",
         "options": ["01011011", "11011111", "10110010", "01011010"],
         "correct_option": 0,
-        "explanation": "1.375₁₀ = 1.011₂. Normaliseret mantisse (0.4 format): .1011. Kommaet skal flyttes 1 plads til højre -> eksponent = 1 (som er 101₂ i 3-bit Excess 4). Sign bit er 0. Resultat: 0 101 1011."
+        "explanation": "1.375₁₀ = 1.011₂. For at normalisere til 0.xxxx-format flyttes kommaet 1 plads til venstre: 0.1011₂ × 2¹. Eksponenten er derfor 1, som i 3-bit Excess-4 bliver 1 + 4 = 5 (101₂). Mantissen er 1011, og sign-bitten er 0 (positivt tal). Resultat: 0 101 1011."
     },
     {
         "id": "bits-5",
@@ -56,10 +56,10 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvilke værdier mangler i ligningen herunder?",
-        "code": "0b0111 [____] = 0x [__] D",
-        "boxes": ["Sidste 4 bits (binær)", "Første ciffer (hex)"],
+        "code": "0b0111 [____] = 0x[__]D",
+        "boxes": ["Sidste 4 bits (binær)", "Første hex-ciffer (uden 0x)"],
         "correct_values": ["1101", "7"],
-        "explanation": "0111₂ svarer til 7₁₆, og D₁₆ svarer til 13₁₀ = 1101₂. Så 0b01111101 = 0x7D."
+        "explanation": "0111₂ svarer til 7₁₆, og D₁₆ svarer til 13₁₀ = 1101₂. Derfor er 0b01111101 = 0x7D."
     },
     {
         "id": "bits-6",

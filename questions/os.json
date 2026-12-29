@@ -101,15 +101,15 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "multi_select",
-        "text": "For at en deadlock kan opstå mellem to eller flere processer, skal der være tre nødvendige betingelser til stede samtidigt. Hvilke af disse hører til de tre?",
+        "text": "For at en deadlock kan opstå, skal tre betingelser være opfyldt samtidigt. Hvilke af følgende er en del af de tre betingelser?",
         "options": [
-            "Competition for non-shareable resources (ressourcer kan kun bruges af én proces ad gangen)",
-            "Resources are requested on a partial basis (processer beder om ressourcer løbende, mens de allerede holder nogle)",
-            "Once a resource is allocated, it cannot be forcibly retrieved (ingen preemption)",
+            "Konkurrence om ikke-delte ressourcer",
+            "Anmodninger om delvis adgang til ressourcer",
+            "En allokeret ressource kan ikke 'tvangs-hentes'",
             "Alle processer skal køre på den samme CPU-kerne"
         ],
         "correct_options": [0, 1, 2],
-        "explanation": "Deadlock kræver: 1) Ikke-delbare ressourcer, 2) Delvis tildeling (hold and wait), og 3) Ingen tvangsfratagelse (no preemption). Hvis blot én brydes, kan deadlock ikke opstå."
+        "explanation": "Deadlock opstår, når processer blokerer for hinanden, fordi alle venter på en ressource, der er allokeret til en anden proces. Det kræver: 1) Konkurrence om ikke-delte ressourcer, 2) Anmodninger om delvis adgang til ressourcer, og 3) At en allokeret ressource ikke kan 'tvangs-hentes'."
     },
     {
         "id": "os-8",
@@ -147,7 +147,7 @@
     },
     {
         "id": "os-10",
-        "title": "Thrashing",
+        "title": "Hukommelsesproblem (Fagbegreb)",
         "category": "OS",
         "difficulty": "medium",
         "weight": 1,
@@ -159,7 +159,7 @@
     },
     {
         "id": "os-11",
-        "title": "Critical Section & Mutual Exclusion",
+        "title": "Proces-synkronisering (Fagbegreb)",
         "category": "OS",
         "difficulty": "medium",
         "weight": 1,
@@ -243,7 +243,7 @@
     },
     {
         "id": "os-16",
-        "title": "Race Condition",
+        "title": "Samtidige tråde & Delt data",
         "category": "OS",
         "difficulty": "medium",
         "weight": 1,
@@ -362,23 +362,6 @@
     },
     {
         "id": "os-23",
-        "title": "Undgåelse af Deadlock",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "I deadlock-eksemplet fra os-4 (Program 1 tager sem_0 så sem_1; Program 2 tager sem_1 så sem_0). Hvad er den enkleste måde at fjerne risikoen for deadlock mellem de to programmer?",
-        "options": [
-            "Give computeren dobbelt så meget RAM",
-            "Sørge for at begge programmer anmoder om semaforerne i samme faste rækkefølge (f.eks. altid sem_0 før sem_1)",
-            "Fjerne alle wait()-kald fra koden",
-            "Køre programmerne på to forskellige harddiske"
-        ],
-        "correct_option": 1,
-        "explanation": "Ved at håndhæve en global rækkefølge for ressource-anmodninger (f.eks. altid sem_0 før sem_1) brydes muligheden for cirkulær venten (deadlock)."
-    },
-    {
-        "id": "os-24",
         "title": "Batch vs. Interactive OS",
         "category": "OS",
         "difficulty": "easy",
@@ -395,7 +378,7 @@
         "explanation": "I batch-systemer indleverede man sine jobs (f.eks. hulkort) til en operatør, hvorefter de blev eksekveret ét efter ét i en kø uden brugerinteraktion."
     },
     {
-        "id": "os-25",
+        "id": "os-24",
         "title": "Device Drivers",
         "category": "OS",
         "difficulty": "easy",
@@ -410,5 +393,118 @@
         ],
         "correct_option": 0,
         "explanation": "Device drivers skjuler hardwarens særlige detaljer for resten af OS'et, så applikationer kan skrive til en disk eller printer på en ensartet måde."
+    },
+    {
+        "id": "os-25",
+        "title": "Hvordan virker en Semaphore?",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad skal en proces gøre med en binær semaphore (flag), der bruges til at beskytte en critical region?",
+        "options": [
+            "Tjekke/vente til flaget er ledigt og sætte det (wait/lock) før regionen, og nulstille det (clear/signal) efter regionen",
+            "Nulstille flaget før regionen, og slette hele semaforen efter regionen",
+            "Ignorere flaget, hvis processen har kørt i mere end ét time slice",
+            "Oprette en ny deadlock, så andre processer ikke forstyrrer"
+        ],
+        "correct_option": 0,
+        "explanation": "For at beskytte en critical region tjekker og låser processen semaforen (ofte kaldet wait/test-and-set). Når den forlader regionen, frigiver den semaforen igen (clear/signal), så næste proces kan komme til."
+    },
+    {
+        "id": "os-26",
+        "title": "Definition: Proces-synkronisering (1)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad beskriver følgende definition: 'Processer blokerer for hinanden, fordi alle venter på en ressource, som er allokeret til en anden proces'?",
+        "options": [
+            "Deadlock",
+            "Mutual exclusion",
+            "Race condition",
+            "Thrashing"
+        ],
+        "correct_option": 0,
+        "explanation": "Det er den præcise definition på deadlock. Ingen af processerne kan fortsætte, fordi de venter på ressourcer, som de andre holder fast i."
+    },
+    {
+        "id": "os-27",
+        "title": "Definition: Proces-synkronisering (2)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket begreb passer på denne definition: 'En sekvens af instruktioner i et program, der tilgår en delt ressource, og som kun må udføres af én proces ad gangen'?",
+        "options": [
+            "Semaphore",
+            "Critical region (critical section)",
+            "Deadlock",
+            "Context switch"
+        ],
+        "correct_option": 1,
+        "explanation": "En critical region (eller critical section) er den del af koden, hvor en proces manipulerer delte ressourcer. Den skal beskyttes, så flere processer ikke er derinde samtidig."
+    },
+    {
+        "id": "os-28",
+        "title": "Definition: Mutual Exclusion (Mutex)",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med 'mutual exclusion' (mutex) i et operativsystem?",
+        "options": [
+            "At sikre, at kun én proces ad gangen må udføre sin critical region for en given ressource",
+            "At lade alle processer skrive til den samme variabel samtidig for maksimal hastighed",
+            "At fordele CPU-tid ligeligt med faste time slices",
+            "At flytte inaktive sider fra RAM til harddisken"
+        ],
+        "correct_option": 0,
+        "explanation": "Mutual exclusion betyder gensidig udelukkelse: når én proces er inde i sin critical region, udelukkes alle andre processer fra at gå ind i den samme region, indtil den første er færdig."
+    },
+    {
+        "id": "os-29",
+        "title": "Definition: Semaphore",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er en 'semaphore' i et operativsystem?",
+        "options": [
+            "Et flag eller en tæller, der bruges til at styre adgangen til delte ressourcer og koordinere processer",
+            "Et specielt CPU-register, der holder adressen på næste instruktion",
+            "En algoritme til at sortere filer i et katalog",
+            "En hardware-enhed, der erstatter behovet for RAM"
+        ],
+        "correct_option": 0,
+        "explanation": "En semaphore er en synkroniseringsmekanisme (et 'stopskilt' / flag / tæller). En proces skal teste og sætte semaforen før den går ind i en critical region, og frigive den igen bagefter."
+    },
+    {
+        "id": "os-30",
+        "title": "Match OS-synkroniseringsbegreber",
+        "category": "OS",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hvert begreb fra proces-synkronisering til den rigtige definition.",
+        "prompts": [
+            "Deadlock",
+            "Critical region",
+            "Mutual exclusion (mutex)",
+            "Semaphore"
+        ],
+        "matches": [
+            "Processer blokerer for hinanden, fordi alle venter på en ressource holdt af en anden proces",
+            "Den del af koden, der tilgår en delt ressource og ikke må køres af flere processer samtidig",
+            "Princippet/kravet om, at kun én proces ad gangen må befinde sig i en critical region",
+            "Et flag/signal, som processer bruger til at koordinere adgang til en critical region"
+        ],
+        "correct_mapping": {
+            "Deadlock": "Processer blokerer for hinanden, fordi alle venter på en ressource holdt af en anden proces",
+            "Critical region": "Den del af koden, der tilgår en delt ressource og ikke må køres af flere processer samtidig",
+            "Mutual exclusion (mutex)": "Princippet/kravet om, at kun én proces ad gangen må befinde sig i en critical region",
+            "Semaphore": "Et flag/signal, som processer bruger til at koordinere adgang til en critical region"
+        },
+        "explanation": "Deadlock er en fastlåst tilstand. Critical region er selve kodeblokken. Mutual exclusion er reglen om 'kun én ad gangen', og en semaphore er det konkrete flag/værktøj, man bruger til at håndhæve reglen."
     }
 ]

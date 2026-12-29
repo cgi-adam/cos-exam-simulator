@@ -177,8 +177,8 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Et VOLE-program starter på memory-adresse 0xA0. Hvad er værdien af Program Counter (PC) i hex, lige efter den første instruktion er blevet hentet (under fetch-fasen)?",
-        "boxes": ["Ny PC-værdi (hex, fx 0x...)"],
-        "correct_values": ["0xA2"],
+        "boxes": ["Ny PC-værdi (2 hex-cifre, uden 0x)"],
+        "correct_values": ["A2"],
         "explanation": "Hver VOLE-instruktion fylder 2 bytes (2 memory-celler). Derfor tæller PC altid 2 op efter fetch: 0xA0 + 2 = 0xA2."
     },
     {
@@ -188,9 +188,9 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "fill_blank",
-        "text": "Hvad er indholdet af register 3 (i hex, 2 cifre), når nedenstående VOLE-program stopper (rammer C000)?",
+        "text": "Hvad er indholdet af register 3 (i hex), når nedenstående VOLE-program stopper (rammer C000)?",
         "code": "0x2105\n0x220A\n0x5312\n0xC000",
-        "boxes": ["Register 3 (hex, fx 0F)"],
+        "boxes": ["Register 3 (2 hex-cifre, uden 0x)"],
         "correct_values": ["0F"],
         "explanation": "2105 sætter R1 = 0x05. 220A sætter R2 = 0x0A (10). 5312 lægger R1 og R2 sammen (5 + 10 = 15 = 0x0F) og gemmer resultatet i R3."
     },
