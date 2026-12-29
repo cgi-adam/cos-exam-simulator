@@ -372,7 +372,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "multi_select",
-        "text": "Den formelle definition lyder: 'An algorithm is an ordered set of unambiguous, executable steps that defines a terminating process'. Hvilke af følgende udsagn er SANDE om denne definition?",
+        "text": "Den formelle definition lyder: <i>\"An algorithm is an ordered set of unambiguous, executable steps that defines a terminating process\"</i>. Hvilke af følgende udsagn er SANDE om denne definition?",
         "options": [
             "Trinnene i en algoritme må kun udføres lineært (1, 2, 3...)",
             "Trinnene må ikke være til at misforstå (entydige)",

@@ -33,6 +33,39 @@
         return node;
     }
 
+    function appendFormattedText(container, text) {
+        if (text === undefined || text === null) return container;
+        const str = String(text);
+        const tokenRegex = /<(code|i)>([\s\S]*?)<\/\1>/gi;
+        let lastIndex = 0;
+        let match;
+
+        while ((match = tokenRegex.exec(str)) !== null) {
+            if (match.index > lastIndex) {
+                container.appendChild(
+                    document.createTextNode(str.slice(lastIndex, match.index)),
+                );
+            }
+            const tag = match[1].toLowerCase(); // kun "code" eller "i"
+            const node = document.createElement(tag);
+            node.textContent = match[2];
+            container.appendChild(node);
+            lastIndex = tokenRegex.lastIndex;
+        }
+
+        if (lastIndex < str.length) {
+            container.appendChild(
+                document.createTextNode(str.slice(lastIndex)),
+            );
+        }
+        return container;
+    }
+
+    function elFormatted(tag, className, text) {
+        const node = el(tag, className);
+        return appendFormattedText(node, text);
+    }
+
     function createCheckIcon(style = "light") {
         const span = document.createElement("span");
         span.className = style === "regular" ? "handbook-check" : "chip-check";
@@ -177,33 +210,41 @@
             const userVal = isUnanswered ? null : userAnswer[promptText];
             const isRowCorrect = !isUnanswered && userVal === correctVal;
 
-            grid.appendChild(el("div", "review-match-prompt", promptText));
+            grid.appendChild(
+                elFormatted("div", "review-match-prompt", promptText),
+            );
             grid.appendChild(el("div", "review-match-arrow", "→"));
 
             const valueCell = el("div", "review-match-value");
             if (isUnanswered) {
                 valueCell.appendChild(
-                    el("span", "match-result-chip is-incorrect", correctVal),
+                    elFormatted(
+                        "span",
+                        "match-result-chip is-incorrect",
+                        correctVal,
+                    ),
                 );
             } else if (isRowCorrect) {
                 valueCell.appendChild(
-                    el("span", "match-result-chip is-correct", userVal),
+                    elFormatted(
+                        "span",
+                        "match-result-chip is-correct",
+                        userVal,
+                    ),
                 );
             } else {
                 valueCell.appendChild(
-                    el(
+                    elFormatted(
                         "span",
                         "match-result-chip is-incorrect",
                         userVal || "(tom)",
                     ),
                 );
-                valueCell.appendChild(
-                    el(
-                        "span",
-                        "match-result-correction",
-                        `(Korrekt: ${correctVal})`,
-                    ),
-                );
+                const correction = el("span", "match-result-correction");
+                correction.appendChild(document.createTextNode("(Korrekt: "));
+                appendFormattedText(correction, correctVal);
+                correction.appendChild(document.createTextNode(")"));
+                valueCell.appendChild(correction);
             }
 
             grid.appendChild(valueCell);
@@ -222,11 +263,14 @@
         container.innerHTML = "";
         const pct = Math.round(ratio * 100);
         container.appendChild(el("strong", "", `Øvefeedback: ${pct}% point. `));
-        container.appendChild(
-            el("span", "", `Korrekt svar: ${formatCorrectAnswer(q)}`),
-        );
+        const correctSpan = el("span");
+        correctSpan.appendChild(document.createTextNode("Korrekt svar: "));
+        appendFormattedText(correctSpan, formatCorrectAnswer(q));
+        container.appendChild(correctSpan);
         if (q.explanation) {
-            container.appendChild(el("div", "explanation", q.explanation));
+            container.appendChild(
+                elFormatted("div", "explanation", q.explanation),
+            );
         }
     }
 
@@ -250,7 +294,7 @@
 
         const body = document.getElementById("q-body");
         body.innerHTML = "";
-        body.appendChild(el("p", "", q.text));
+        body.appendChild(elFormatted("p", "", q.text));
 
         if (q.code) {
             const pre = el("pre", "code-block");
@@ -277,7 +321,7 @@
                 input.checked = ans === idx;
                 input.addEventListener("change", () => onAnswerChange(idx));
                 label.appendChild(input);
-                label.appendChild(el("span", "", optText));
+                label.appendChild(elFormatted("span", "", optText));
                 list.appendChild(label);
             });
             body.appendChild(list);
@@ -295,7 +339,7 @@
                     onAnswerChange(Array.from(selected).sort((a, b) => a - b));
                 });
                 label.appendChild(input);
-                label.appendChild(el("span", "", optText));
+                label.appendChild(elFormatted("span", "", optText));
                 list.appendChild(label);
             });
             body.appendChild(list);
@@ -327,7 +371,7 @@
                 );
             } else {
                 remainingMatches.forEach((matchText) => {
-                    const chip = el("div", "match-chip", matchText);
+                    const chip = elFormatted("div", "match-chip", matchText);
                     chip.draggable = true;
                     chip.addEventListener("dragstart", (e) => {
                         e.dataTransfer.setData("text/plain", matchText);
@@ -340,12 +384,12 @@
             const rows = el("div", "match-rows");
             q.prompts.forEach((promptText) => {
                 const row = el("div", "match-row");
-                row.appendChild(el("strong", "", promptText));
+                row.appendChild(elFormatted("strong", "", promptText));
 
                 const zone = el("div", "drop-zone");
                 if (currentMap[promptText]) {
                     zone.classList.add("filled");
-                    const placed = el(
+                    const placed = elFormatted(
                         "span",
                         "match-placed",
                         currentMap[promptText],
@@ -724,7 +768,9 @@
                     "div",
                     `review-item-body${isOpen ? "" : " hidden"}`,
                 );
-                body.appendChild(el("p", "review-question-text", q.text));
+                body.appendChild(
+                    elFormatted("p", "review-question-text", q.text),
+                );
 
                 // Samlet beholder for brugersvar + korrekt svar
                 const answerBox = el("div", `review-answer-box ${cls}`);
@@ -741,10 +787,9 @@
                     );
                     const userText = el("span");
                     userText.appendChild(el("strong", "", "Dit svar: "));
-                    userText.appendChild(
-                        document.createTextNode(
-                            formatUserAnswer(q, item.userAnswer),
-                        ),
+                    appendFormattedText(
+                        userText,
+                        formatUserAnswer(q, item.userAnswer),
                     );
                     userRow.appendChild(userText);
 
@@ -754,9 +799,7 @@
                     correctRow.appendChild(spacer);
                     const correctText = el("span");
                     correctText.appendChild(el("strong", "", "Korrekt svar: "));
-                    correctText.appendChild(
-                        document.createTextNode(formatCorrectAnswer(q)),
-                    );
+                    appendFormattedText(correctText, formatCorrectAnswer(q));
                     correctRow.appendChild(correctText);
 
                     answerBox.appendChild(userRow);
@@ -771,7 +814,7 @@
                     exp.appendChild(createIconSpan("info", "explanation-icon"));
                     const expText = el("span");
                     expText.appendChild(el("strong", "", "Forklaring: "));
-                    expText.appendChild(document.createTextNode(q.explanation));
+                    appendFormattedText(expText, q.explanation);
                     exp.appendChild(expText);
                     body.appendChild(exp);
                 }
@@ -876,7 +919,7 @@
             card.appendChild(meta);
 
             card.appendChild(el("h3", "", q.title));
-            card.appendChild(el("p", "", q.text));
+            card.appendChild(elFormatted("p", "", q.text));
 
             if (q.code) {
                 const pre = el("pre", "code-block");
@@ -902,7 +945,7 @@
                             ? i === q.correct_option
                             : Array.isArray(q.correct_options) &&
                               q.correct_options.includes(i);
-                    const li = el("li", "", optText);
+                    const li = elFormatted("li", "", optText);
                     if (isCorrect) {
                         li.style.fontWeight = "700";
                         li.appendChild(createCheckIcon("regular"));
@@ -919,21 +962,23 @@
                 q.prompts.forEach((promptText) => {
                     const correctVal = q.correct_mapping[promptText];
                     grid.appendChild(
-                        el("div", "review-match-prompt", promptText),
+                        elFormatted("div", "review-match-prompt", promptText),
                     );
                     grid.appendChild(el("div", "review-match-arrow", "→"));
                     const valueCell = el("div", "review-match-value");
                     valueCell.appendChild(
-                        el("span", "match-result-chip is-correct", correctVal),
+                        elFormatted(
+                            "span",
+                            "match-result-chip is-correct",
+                            correctVal,
+                        ),
                     );
                     grid.appendChild(valueCell);
                 });
                 answerBox.appendChild(grid);
             } else {
                 answerBox.appendChild(el("strong", "", "Svar: "));
-                answerBox.appendChild(
-                    document.createTextNode(formatCorrectAnswer(q)),
-                );
+                appendFormattedText(answerBox, formatCorrectAnswer(q));
             }
             card.appendChild(answerBox);
 
@@ -942,7 +987,7 @@
                 exp.appendChild(createIconSpan("info", "explanation-icon"));
                 const expText = el("span");
                 expText.appendChild(el("strong", "", "Forklaring: "));
-                expText.appendChild(document.createTextNode(q.explanation));
+                appendFormattedText(expText, q.explanation);
                 exp.appendChild(expText);
                 card.appendChild(exp);
             }

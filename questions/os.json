@@ -418,7 +418,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad beskriver følgende definition: 'Processer blokerer for hinanden, fordi alle venter på en ressource, som er allokeret til en anden proces'?",
+        "text": "Hvad beskriver følgende definition: <i>\"Processer blokerer for hinanden, fordi alle venter på en ressource, som er allokeret til en anden proces\"</i>?",
         "options": [
             "Deadlock",
             "Mutual exclusion",
@@ -435,7 +435,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvilket begreb passer på denne definition: 'En sekvens af instruktioner i et program, der tilgår en delt ressource, og som kun må udføres af én proces ad gangen'?",
+        "text": "Hvilket begreb passer på denne definition: <i>\"En sekvens af instruktioner i et program, der tilgår en delt ressource, og som kun må udføres af én proces ad gangen\"</i>?",
         "options": [
             "Semaphore",
             "Critical region (critical section)",

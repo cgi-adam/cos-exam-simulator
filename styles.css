@@ -1272,3 +1272,37 @@ input[type="text"] {
 .setup-watermark a:hover {
     text-decoration: underline;
 }
+
+/* Inline formatering (<code> og <i>) */
+.question-body code,
+.feedback-box code,
+.review-item-body code,
+.handbook-item code,
+.explanation code {
+    font-family:
+        "Lilex", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+    font-size: 0.9em;
+    background: #eef2f6;
+    color: #0f172a;
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+}
+
+/* Sørger for god kontrast på grøn/gul/rød baggrund i feedback, gennemgang og håndbog */
+.feedback-box code,
+.review-answer-box code,
+.handbook-answer code {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: inherit;
+}
+
+.question-body i,
+.feedback-box i,
+.review-item-body i,
+.handbook-item i,
+.explanation i {
+    font-style: italic;
+}
