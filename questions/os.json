@@ -165,7 +165,7 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Udfyld det manglende fagbegreb fra OS-teori.",
-        "code": "En gruppe instruktioner, som kun må udføres af én proces ad gangen (for at undgå race conditions), kaldes en [________________].",
+        "code": "En gruppe instruktioner, som kun må udføres af én proces ad gangen (for at undgå race conditions),\nkaldes en [________________].",
         "boxes": ["Engelsk fagbegreb (2 ord)"],
         "correct_values": ["critical section"],
         "explanation": "En critical section beskyttes typisk med mutual exclusion (mutex) eller semaforer, så to processer ikke ændrer den samme delte variabel samtidig."
