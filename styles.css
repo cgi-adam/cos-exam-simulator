@@ -578,8 +578,11 @@ input[type="text"] {
     font-family: "Lilex", ui-monospace, monospace;
     font-size: 0.9rem;
     line-height: 1.5;
+    font-variant-ligatures: none;
+    font-feature-settings:
+        "liga" 0,
+        "calt" 0;
 }
-
 /* Nulstil evt. inline-styling inde i kodeblokke */
 .code-block code {
     background: transparent;
@@ -1301,6 +1304,10 @@ input[type="text"] {
     padding: 0.12rem 0.35rem;
     border-radius: 4px;
     border: 1px solid #d1d5db;
+    font-variant-ligatures: none;
+    font-feature-settings:
+        "liga" 0,
+        "calt" 0;
 }
 
 /* God kontrast på grøn/gul/rød baggrund i feedback, gennemgang og håndbog */
