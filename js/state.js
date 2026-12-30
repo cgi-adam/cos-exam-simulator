@@ -66,12 +66,18 @@
                 ans.some((v) => typeof v === "string" && v.trim() !== "")
             );
         }
+        if (question.type === "ordering") {
+            return Array.isArray(ans) && ans.length > 0;
+        }
         return false;
     }
 
     function save() {
         try {
-            if (current.status === "exam") {
+            if (
+                current.status === "exam" &&
+                (!current.config || current.config.mode !== "pa")
+            ) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
             } else if (current.status === "setup") {
                 localStorage.removeItem(STORAGE_KEY);

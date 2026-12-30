@@ -155,6 +155,116 @@
                 <form id="setup-form" class="card setup-card">
                     <h2 class="setup-title">Konfiguration</h2>
 
+                    <div
+                        class="mode-switcher"
+                        role="tablist"
+                        aria-label="Vælg simulationstilstand"
+                    >
+                        <button
+                            id="mode-btn-exam"
+                            class="mode-btn active"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            data-mode="exam"
+                        >
+                            Eksamenssimulation
+                        </button>
+                        <button
+                            id="mode-btn-pa"
+                            class="mode-btn"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            data-mode="pa"
+                        >
+                            PA-tilstand (Pointgivende aktiviteter)
+                        </button>
+                    </div>
+
+                    <div id="pa-selector-section" class="pa-section hidden">
+                        <div
+                            class="pa-grid"
+                            role="radiogroup"
+                            aria-label="Vælg PA-aktivitet"
+                        >
+                            <button
+                                type="button"
+                                class="pa-card active"
+                                data-pa-id="pa-1"
+                                aria-pressed="true"
+                            >
+                                <span class="pa-card-title">PA 1</span>
+                                <span class="pa-card-sub"
+                                    >Pointgivende aktivitet 1</span
+                                >
+                            </button>
+                            <button
+                                type="button"
+                                class="pa-card"
+                                data-pa-id="pa-2"
+                                aria-pressed="false"
+                            >
+                                <span class="pa-card-title">PA 2</span>
+                                <span class="pa-card-sub"
+                                    >Pointgivende aktivitet 2</span
+                                >
+                            </button>
+                            <button
+                                type="button"
+                                class="pa-card"
+                                data-pa-id="prev-exam"
+                                aria-pressed="false"
+                            >
+                                <span class="pa-card-title"
+                                    >Tidligere eksamensspørgsmål</span
+                                >
+                                <span class="pa-card-sub"
+                                    >14 vægtede spørgsmål</span
+                                >
+                            </button>
+                        </div>
+
+                        <p id="pa-meta-text" class="pa-meta-text">
+                            Låst struktur: Præcis som de officielle aktiviteter.
+                            Kan tages uendeligt mange gange. 15 spørgsmål · 45
+                            minutter.
+                        </p>
+
+                        <div id="pa-lock-banner" class="pa-lock-banner">
+                            <svg
+                                viewBox="0 0 16 16"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="3"
+                                    y="7"
+                                    width="10"
+                                    height="7"
+                                    rx="1.5"
+                                />
+                                <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+                            </svg>
+                            <span
+                                >Indstillinger er fastlåst for
+                                PA-aktiviteter</span
+                            >
+                        </div>
+
+                        <div
+                            id="pa-error-box"
+                            class="status-box pa-error-box hidden"
+                            role="alert"
+                        ></div>
+                    </div>
+
                     <div class="form-grid setup-top-grid">
                         <div class="form-group">
                             <label for="cfg-time-preset">Tidsramme</label>
@@ -166,6 +276,12 @@
                                 <option value="0">Ubegrænset</option>
                                 <option value="custom">
                                     Brugerdefineret (minutter)
+                                </option>
+                                <option
+                                    value="45"
+                                    class="pa-only-option hidden"
+                                >
+                                    45 min (Fastlåst PA)
                                 </option>
                             </select>
                             <input
@@ -186,6 +302,13 @@
                                     Standard (Tilfældigt 24–30)
                                 </option>
                                 <option value="custom">Brugerdefineret</option>
+                                <option
+                                    id="pa-count-option"
+                                    value="pa-15"
+                                    class="pa-only-option hidden"
+                                >
+                                    15 spørgsmål (Fastlåst PA)
+                                </option>
                             </select>
                             <input
                                 id="cfg-count-custom"
@@ -207,13 +330,46 @@
                                 <option value="easy">Let</option>
                                 <option value="medium">Middel</option>
                                 <option value="hard">Svær</option>
+                                <option
+                                    value="pa-standard"
+                                    class="pa-only-option hidden"
+                                >
+                                    Standard PA (Fastlåst)
+                                </option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group chip-section chip-section-spaced">
                         <div class="chip-section-header">
-                            <label>Inkluder emner</label>
+                            <label class="label-with-lock">
+                                <span>Inkluder emner</span>
+                                <span
+                                    class="lock-icon hidden"
+                                    aria-hidden="true"
+                                    title="Låst i PA-tilstand"
+                                >
+                                    <svg
+                                        viewBox="0 0 16 16"
+                                        width="13"
+                                        height="13"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="7"
+                                            width="10"
+                                            height="7"
+                                            rx="1.5"
+                                        />
+                                        <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+                                    </svg>
+                                </span>
+                            </label>
                             <div class="select-actions">
                                 <button
                                     type="button"
@@ -239,7 +395,34 @@
 
                     <div class="form-group chip-section">
                         <div class="chip-section-header">
-                            <label>Spørgsmålstyper</label>
+                            <label class="label-with-lock">
+                                <span>Spørgsmålstyper</span>
+                                <span
+                                    class="lock-icon hidden"
+                                    aria-hidden="true"
+                                    title="Låst i PA-tilstand"
+                                >
+                                    <svg
+                                        viewBox="0 0 16 16"
+                                        width="13"
+                                        height="13"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="7"
+                                            width="10"
+                                            height="7"
+                                            rx="1.5"
+                                        />
+                                        <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+                                    </svg>
+                                </span>
+                            </label>
                             <div class="select-actions">
                                 <button
                                     type="button"
@@ -264,7 +447,7 @@
                     </div>
 
                     <div class="setup-toggles">
-                        <div class="switch-row">
+                        <div class="switch-row" id="row-bonus-toggle">
                             <label class="switch-label">
                                 <input
                                     id="cfg-bonus-enabled"
@@ -489,15 +672,16 @@
             </p>
         </footer>
         <!-- Scripts indlæst i afhængighedsrækkefølge (virker både på GitHub Pages og file://) -->
-        <script src="js/config.js?v=3" defer></script>
+        <script src="js/config.js?v=5" defer></script>
         <script src="js/sample-data.js?v=3" defer></script>
-        <script src="js/loader.js?v=3" defer></script>
-        <script src="js/state.js?v=3" defer></script>
-        <script src="js/scoring.js?v=3" defer></script>
+        <script src="js/pa-data.js?v=1" defer></script>
+        <script src="js/loader.js?v=4" defer></script>
+        <script src="js/state.js?v=4" defer></script>
+        <script src="js/scoring.js?v=4" defer></script>
         <script src="js/timer.js?v=3" defer></script>
         <script src="js/render.js?v=4" defer></script>
         <script src="js/theme.js?v=1" defer></script>
-        <script src="js/app.js?v=3" defer></script>
+        <script src="js/app.js?v=5" defer></script>
         <script
             data-goatcounter="https://adam02.goatcounter.com/count"
             async

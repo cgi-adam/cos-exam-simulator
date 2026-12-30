@@ -2,6 +2,14 @@
     const COSExam = (global.COSExam = global.COSExam || {});
 
     let questionBank = [];
+    let selectedMode = "exam";
+    let selectedPaId = "pa-1";
+    let savedExamValues = {
+        timePreset: "90",
+        countMode: "default",
+        difficulty: "mixed",
+        bonusEnabled: false,
+    };
 
     function shuffle(arr) {
         const copy = arr.slice();
@@ -80,11 +88,46 @@
         });
     }
 
+    function getSelectedPAMeta() {
+        const activities =
+            (COSExam.CONFIG && COSExam.CONFIG.PA_ACTIVITIES) || [];
+        return (
+            activities.find((a) => a.id === selectedPaId) || {
+                questionCount: 15,
+                timeMinutes: 45,
+            }
+        );
+    }
+
     function updateAvailableHint() {
         const count = getFilteredQuestions().length;
-        document.getElementById("available-count-hint").textContent =
-            `Tilgængelige efter filtre: ${count}`;
-        document.getElementById("btn-start-exam").disabled = count === 0;
+        const hintEl = document.getElementById("available-count-hint");
+        const startBtn = document.getElementById("btn-start-exam");
+
+        if (selectedMode === "pa") {
+            const paMeta = getSelectedPAMeta();
+            const qCount = paMeta.questionCount || 15;
+            const timeMin = paMeta.timeMinutes || 45;
+
+            hintEl.textContent = `Fastlåst til ${qCount} spørgsmål fra PA-fil`;
+
+            const metaTextEl = document.getElementById("pa-meta-text");
+            if (metaTextEl) {
+                metaTextEl.textContent = `Låst struktur: Præcis som de officielle aktiviteter. Kan tages uendeligt mange gange. ${qCount} spørgsmål · ${timeMin} minutter.`;
+            }
+
+            const paCountOpt = document.getElementById("pa-count-option");
+            if (paCountOpt) {
+                paCountOpt.textContent = `${qCount} spørgsmål (Fastlåst PA)`;
+            }
+
+            startBtn.disabled = false;
+            startBtn.textContent = "Start PA-simulation";
+        } else {
+            hintEl.textContent = `Tilgængelige efter filtre: ${count}`;
+            startBtn.disabled = count === 0;
+            startBtn.textContent = "Start simulation";
+        }
     }
 
     function updateHandbookView() {
@@ -93,10 +136,114 @@
         COSExam.render.renderHandbookList(questionBank, category, search);
     }
 
+    function applyModeUI() {
+        const isPA = selectedMode === "pa";
+        const form = document.getElementById("setup-form");
+        form.classList.toggle("is-pa-mode", isPA);
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+            const active = btn.getAttribute("data-mode") === selectedMode;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", String(active));
+        });
+
+        document
+            .getElementById("pa-selector-section")
+            .classList.toggle("hidden", !isPA);
+
+        document.getElementById("pa-error-box").classList.add("hidden");
+
+        document.querySelectorAll(".select-actions").forEach((el) => {
+            el.classList.toggle("hidden", isPA);
+        });
+
+        document.querySelectorAll(".lock-icon").forEach((el) => {
+            el.classList.toggle("hidden", !isPA);
+        });
+
+        const timeSelect = document.getElementById("cfg-time-preset");
+        const timeCustom = document.getElementById("cfg-time-custom");
+        const countSelect = document.getElementById("cfg-count-mode");
+        const countCustom = document.getElementById("cfg-count-custom");
+        const diffSelect = document.getElementById("cfg-difficulty");
+        const bonusCheckbox = document.getElementById("cfg-bonus-enabled");
+        const bonusInput = document.getElementById("cfg-bonus-points");
+        const bonusRow = document.getElementById("row-bonus-toggle");
+
+        if (isPA) {
+            savedExamValues = {
+                timePreset:
+                    timeSelect.value !== "45"
+                        ? timeSelect.value
+                        : savedExamValues.timePreset,
+                countMode:
+                    countSelect.value !== "pa-15"
+                        ? countSelect.value
+                        : savedExamValues.countMode,
+                difficulty:
+                    diffSelect.value !== "pa-standard"
+                        ? diffSelect.value
+                        : savedExamValues.difficulty,
+                bonusEnabled: bonusCheckbox.checked,
+            };
+
+            timeSelect.value = "45";
+            timeSelect.disabled = true;
+            timeCustom.classList.add("hidden");
+
+            countSelect.value = "pa-15";
+            countSelect.disabled = true;
+            countCustom.classList.add("hidden");
+
+            diffSelect.value = "pa-standard";
+            diffSelect.disabled = true;
+
+            bonusCheckbox.checked = false;
+            bonusCheckbox.disabled = true;
+            bonusInput.classList.add("hidden");
+            bonusRow.classList.add("is-disabled");
+        } else {
+            timeSelect.disabled = false;
+            timeSelect.value = savedExamValues.timePreset;
+            timeCustom.classList.toggle(
+                "hidden",
+                timeSelect.value !== "custom",
+            );
+
+            countSelect.disabled = false;
+            countSelect.value = savedExamValues.countMode;
+            countCustom.classList.toggle(
+                "hidden",
+                countSelect.value !== "custom",
+            );
+
+            diffSelect.disabled = false;
+            diffSelect.value = savedExamValues.difficulty;
+
+            bonusCheckbox.disabled = false;
+            bonusCheckbox.checked = savedExamValues.bonusEnabled;
+            bonusInput.classList.toggle("hidden", !bonusCheckbox.checked);
+            bonusRow.classList.remove("is-disabled");
+        }
+
+        document
+            .querySelectorAll('input[name="category"], input[name="qtype"]')
+            .forEach((input) => {
+                input.disabled = isPA;
+                const chip = input.closest(".chip-option");
+                if (chip) chip.classList.toggle("is-locked", isPA);
+            });
+
+        updateAvailableHint();
+    }
+
     function prepareQuestionsForExam(filtered, config) {
-        const pool = shuffle(filtered);
+        const pool =
+            config.mode === "pa" ? filtered.slice() : shuffle(filtered);
         let targetCount;
-        if (config.countMode === "default") {
+        if (config.mode === "pa") {
+            targetCount = Math.min(config.questionCount || 15, pool.length);
+        } else if (config.countMode === "default") {
             const rand =
                 COSExam.CONFIG.DEFAULT_COUNT_MIN +
                 Math.floor(
@@ -139,6 +286,9 @@
             }
             if (q.type === "drag_match") {
                 q.matches = shuffle(q.matches);
+            }
+            if (q.type === "ordering" && Array.isArray(q.items)) {
+                q.items = shuffle(q.items);
             }
             return q;
         });
@@ -205,12 +355,18 @@
         COSExam.state.update({ status: "review", frozen: false });
         COSExam.state.clearSaved();
 
-        const bonus = st.config.bonusEnabled ? st.config.bonusPoints : 0;
-        const results = COSExam.scoring.evaluateExam(
-            st.questions,
-            st.answers,
-            bonus,
-        );
+        let results;
+        if (st.config.mode === "pa" && st.config.scoringMode !== "weighted") {
+            results = COSExam.scoring.evaluatePA(st.questions, st.answers);
+        } else {
+            const bonus = st.config.bonusEnabled ? st.config.bonusPoints : 0;
+            results = COSExam.scoring.evaluateExam(
+                st.questions,
+                st.answers,
+                bonus,
+            );
+        }
+
         COSExam.render.renderReview(results, st.config);
         showView("view-review");
     }
@@ -249,6 +405,26 @@
                     .forEach((input) => {
                         input.checked = checked;
                     });
+                updateAvailableHint();
+            });
+        });
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                selectedMode = btn.getAttribute("data-mode");
+                applyModeUI();
+            });
+        });
+
+        document.querySelectorAll(".pa-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                selectedPaId = card.getAttribute("data-pa-id");
+                document.querySelectorAll(".pa-card").forEach((c) => {
+                    const active = c === card;
+                    c.classList.toggle("active", active);
+                    c.setAttribute("aria-pressed", String(active));
+                });
+                document.getElementById("pa-error-box").classList.add("hidden");
                 updateAvailableHint();
             });
         });
@@ -325,8 +501,72 @@
 
         document
             .getElementById("setup-form")
-            .addEventListener("submit", (e) => {
+            .addEventListener("submit", async (e) => {
                 e.preventDefault();
+
+                if (selectedMode === "pa") {
+                    const errorBox = document.getElementById("pa-error-box");
+                    errorBox.classList.add("hidden");
+
+                    const startBtn = document.getElementById("btn-start-exam");
+                    startBtn.disabled = true;
+                    startBtn.textContent = "Indlæser PA-spørgsmål…";
+
+                    try {
+                        const paMeta = COSExam.CONFIG.PA_ACTIVITIES.find(
+                            (a) => a.id === selectedPaId,
+                        );
+                        const paQuestions =
+                            await COSExam.loader.fetchPAQuestions(selectedPaId);
+
+                        const config = {
+                            mode: "pa",
+                            paId: selectedPaId,
+                            paLabel: paMeta ? paMeta.label : selectedPaId,
+                            scoringMode: (paMeta && paMeta.scoringMode) || "pa",
+                            timeMinutes: (paMeta && paMeta.timeMinutes) || 45,
+                            questionCount:
+                                (paMeta && paMeta.questionCount) || 15,
+                            bonusEnabled: false,
+                            bonusPoints: 0,
+                            practiceMode:
+                                document.getElementById("cfg-practice-mode")
+                                    .checked,
+                            shuffleOptions: document.getElementById(
+                                "cfg-shuffle-options",
+                            ).checked,
+                        };
+
+                        const selectedQuestions = prepareQuestionsForExam(
+                            paQuestions,
+                            config,
+                        );
+
+                        COSExam.state.set({
+                            status: "exam",
+                            config,
+                            questions: selectedQuestions,
+                            answers: {},
+                            flagged: [],
+                            currentIndex: 0,
+                            remainingSeconds: 45 * 60,
+                            frozen: false,
+                            startedAt: Date.now(),
+                        });
+
+                        showView("view-exam");
+                        renderCurrentExamView();
+                        startTimerForState();
+                    } catch (err) {
+                        errorBox.textContent = `Kunne ikke indlæse PA-aktiviteten (${selectedPaId}): ${err.message}`;
+                        errorBox.classList.remove("hidden");
+                    } finally {
+                        startBtn.disabled = false;
+                        startBtn.textContent = "Start PA-simulation";
+                    }
+                    return;
+                }
+
                 const filtered = getFilteredQuestions();
                 if (filtered.length === 0) return;
 
@@ -341,6 +581,7 @@
                 const remainingSeconds = minutes > 0 ? minutes * 60 : null;
 
                 const config = {
+                    mode: "exam",
                     timeMinutes: minutes,
                     countMode: document.getElementById("cfg-count-mode").value,
                     customCount:

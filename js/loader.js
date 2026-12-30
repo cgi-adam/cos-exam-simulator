@@ -1,6 +1,12 @@
 (function (global) {
     const COSExam = (global.COSExam = global.COSExam || {});
-    const VALID_TYPES = ["mcq", "multi_select", "drag_match", "fill_blank"];
+    const VALID_TYPES = [
+        "mcq",
+        "multi_select",
+        "drag_match",
+        "fill_blank",
+        "ordering",
+    ];
 
     function normalizeCategory(category) {
         const labels = (COSExam.CONFIG && COSExam.CONFIG.CATEGORY_LABELS) || {};
@@ -42,6 +48,16 @@
         } else if (q.type === "fill_blank") {
             if (!Array.isArray(q.boxes) || !Array.isArray(q.correct_values)) {
                 return `Udfyld-felter "${q.id}" kræver boxes[] og correct_values[].`;
+            }
+        } else if (q.type === "ordering") {
+            if (!Array.isArray(q.items) || !Array.isArray(q.correct_order)) {
+                return `Sortering "${q.id}" kræver items[] og correct_order[].`;
+            }
+            if (
+                q.items.length === 0 ||
+                q.items.length !== q.correct_order.length
+            ) {
+                return `Sortering "${q.id}" skal have lige mange elementer i items[] og correct_order[].`;
             }
         }
         return null;
@@ -169,6 +185,26 @@
         };
     }
 
+    async function fetchPAQuestions(paId) {
+        const activities =
+            (COSExam.CONFIG && COSExam.CONFIG.PA_ACTIVITIES) || [];
+        const activity = activities.find((a) => a.id === paId);
+        if (!activity) {
+            throw new Error(`Ukendt PA-aktivitet: "${paId}".`);
+        }
+
+        try {
+            const data = await fetchJsonArray(activity.file);
+            return validateBank(data);
+        } catch (err) {
+            const local = COSExam.LOCAL_PA_DATA && COSExam.LOCAL_PA_DATA[paId];
+            if (Array.isArray(local)) {
+                return validateBank(local);
+            }
+            throw err;
+        }
+    }
+
     function readFromFile(file) {
         return readJsonText(file).then((parsed) => validateBank(parsed));
     }
@@ -177,6 +213,7 @@
         validateBank,
         tryFetchManifest,
         tryFetchDefault,
+        fetchPAQuestions,
         readFromFile,
         readFromFiles,
     };

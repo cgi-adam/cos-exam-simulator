@@ -157,6 +157,11 @@
                 .map((b, i) => `${b}: ${ans[i] || "(tom)"}`)
                 .join(" | ");
         }
+        if (q.type === "ordering") {
+            return Array.isArray(ans) && ans.length
+                ? ans.map((item, i) => `${i + 1}. ${item}`).join(" → ")
+                : "Ubesvaret";
+        }
         return String(ans);
     }
 
@@ -173,6 +178,11 @@
             return q.boxes
                 .map((b, i) => `${b}: ${q.correct_values[i]}`)
                 .join(" | ");
+        }
+        if (q.type === "ordering") {
+            return q.correct_order
+                .map((item, i) => `${i + 1}. ${item}`)
+                .join(" → ");
         }
         return "";
     }
@@ -459,6 +469,123 @@
                 line.appendChild(wrap);
             });
             body.appendChild(line);
+        } else if (q.type === "ordering") {
+            const currentOrder =
+                Array.isArray(ans) && ans.length === q.items.length
+                    ? ans.slice()
+                    : q.items.slice();
+
+            const wrapper = el("div", "ordering-container");
+            wrapper.appendChild(
+                el(
+                    "p",
+                    "hint",
+                    "Træk elementerne i den rigtige rækkefølge (øverst til nederst), eller brug pilene.",
+                ),
+            );
+
+            const list = el("div", "ordering-list");
+            let dragIdx = null;
+
+            const moveItem = (fromIdx, toIdx) => {
+                if (
+                    fromIdx === toIdx ||
+                    fromIdx < 0 ||
+                    toIdx < 0 ||
+                    fromIdx >= currentOrder.length ||
+                    toIdx >= currentOrder.length
+                ) {
+                    return;
+                }
+                const updated = currentOrder.slice();
+                const [moved] = updated.splice(fromIdx, 1);
+                updated.splice(toIdx, 0, moved);
+                onAnswerChange(updated);
+            };
+
+            currentOrder.forEach((itemText, idx) => {
+                const row = el("div", "ordering-item");
+                row.draggable = true;
+
+                const handle = el("span", "ordering-handle", "☰");
+                handle.setAttribute("aria-hidden", "true");
+
+                const indexBadge = el(
+                    "span",
+                    "ordering-index",
+                    String(idx + 1),
+                );
+                const textSpan = elFormatted("span", "ordering-text", itemText);
+
+                const controls = el("div", "ordering-controls");
+                const upBtn = el("button", "ordering-btn", "▲");
+                upBtn.type = "button";
+                upBtn.title = "Flyt op";
+                upBtn.disabled = idx === 0;
+                upBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    moveItem(idx, idx - 1);
+                });
+
+                const downBtn = el("button", "ordering-btn", "▼");
+                downBtn.type = "button";
+                downBtn.title = "Flyt ned";
+                downBtn.disabled = idx === currentOrder.length - 1;
+                downBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    moveItem(idx, idx + 1);
+                });
+
+                controls.appendChild(upBtn);
+                controls.appendChild(downBtn);
+
+                row.appendChild(handle);
+                row.appendChild(indexBadge);
+                row.appendChild(textSpan);
+                row.appendChild(controls);
+
+                row.addEventListener("dragstart", (e) => {
+                    dragIdx = idx;
+                    row.classList.add("is-dragging");
+                    e.dataTransfer.effectAllowed = "move";
+                    e.dataTransfer.setData("text/plain", String(idx));
+                });
+
+                row.addEventListener("dragend", () => {
+                    dragIdx = null;
+                    row.classList.remove("is-dragging");
+                    list.querySelectorAll(".drag-over").forEach((n) =>
+                        n.classList.remove("drag-over"),
+                    );
+                });
+
+                row.addEventListener("dragover", (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    row.classList.add("drag-over");
+                });
+
+                row.addEventListener("dragleave", () => {
+                    row.classList.remove("drag-over");
+                });
+
+                row.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    row.classList.remove("drag-over");
+                    const from =
+                        dragIdx !== null
+                            ? dragIdx
+                            : Number(e.dataTransfer.getData("text/plain"));
+                    if (!Number.isNaN(from)) {
+                        moveItem(from, idx);
+                    }
+                });
+
+                list.appendChild(row);
+            });
+
+            wrapper.appendChild(list);
+            body.appendChild(wrapper);
         }
 
         const fb = document.getElementById("q-feedback");
@@ -498,6 +625,22 @@
     }
 
     function renderReview(results, config) {
+        const isWeightedPrevExam =
+            config && config.mode === "pa" && config.scoringMode === "weighted";
+        const isPA = config && config.mode === "pa" && !isWeightedPrevExam;
+        const heading = document.querySelector(
+            "#view-review .review-header h2",
+        );
+        if (heading) {
+            if (isWeightedPrevExam) {
+                heading.textContent = `Resultat og gennemgang (${config.paLabel})`;
+            } else if (isPA) {
+                heading.textContent = `PA-resultat og gennemgang${config.paLabel ? ` (${config.paLabel})` : ""}`;
+            } else {
+                heading.textContent = "Eksamensresultat og gennemgang";
+            }
+        }
+
         const summary = document.getElementById("review-summary");
         summary.innerHTML = "";
 
@@ -508,19 +651,28 @@
             summary.appendChild(card);
         };
 
-        const showBonusAndTotal =
-            config.bonusEnabled && results.bonusPoints > 1;
+        if (isPA) {
+            addStat(
+                "Rigtige svar",
+                `${results.correctCount} / ${results.totalQuestions}`,
+            );
+            addStat("Procent", `${results.percentage}%`);
+            addStat("PA-score", `${results.paPoints} / 5 point`);
+        } else {
+            const showBonusAndTotal =
+                config.bonusEnabled && results.bonusPoints > 1;
 
-        addStat("Eksamensscore (0–100)", String(results.examScore));
-        if (showBonusAndTotal) {
-            addStat("PA-bonus (0–10)", `+${results.bonusPoints}`);
-            addStat("Samlet total", String(results.finalTotal));
+            addStat("Eksamensscore (0–100)", String(results.examScore));
+            if (showBonusAndTotal) {
+                addStat("PA-bonus (0–10)", `+${results.bonusPoints}`);
+                addStat("Samlet total", String(results.finalTotal));
+            }
+            addStat("7-trinskarakter", results.grade);
+            addStat(
+                "Vægtede point",
+                `${results.earnedWeight} / ${results.totalWeight}`,
+            );
         }
-        addStat("7-trinskarakter", results.grade);
-        addStat(
-            "Vægtede point",
-            `${results.earnedWeight} / ${results.totalWeight}`,
-        );
 
         const catDiv = document.getElementById("review-categories");
         catDiv.innerHTML = "";

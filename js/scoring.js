@@ -48,6 +48,17 @@
             return correctBoxes / expected.length;
         }
 
+        if (question.type === "ordering") {
+            if (!Array.isArray(userAnswer)) return 0;
+            const expected = question.correct_order || [];
+            if (expected.length === 0) return 0;
+            let correctPositions = 0;
+            expected.forEach((val, idx) => {
+                if (userAnswer[idx] === val) correctPositions++;
+            });
+            return correctPositions / expected.length;
+        }
+
         return 0;
     }
 
@@ -115,5 +126,68 @@
         };
     }
 
-    COSExam.scoring = { gradeQuestion, lookupGrade, evaluateExam };
+    function lookupPAScore(correctCount) {
+        const rounded = Math.max(0, Math.min(15, Math.round(correctCount)));
+        const scale = COSExam.CONFIG.PA_SCORE_SCALE;
+        for (const row of scale) {
+            if (rounded >= row.min && rounded <= row.max) return row.points;
+        }
+        return 0;
+    }
+
+    function evaluatePA(questions, answers) {
+        let correctSum = 0;
+        const categoryStats = {};
+        const details = [];
+
+        questions.forEach((q) => {
+            const ratio = gradeQuestion(q, answers[q.id]);
+            correctSum += ratio;
+
+            if (!categoryStats[q.category]) {
+                categoryStats[q.category] = {
+                    category: q.category,
+                    earned: 0,
+                    total: 0,
+                    count: 0,
+                };
+            }
+            categoryStats[q.category].earned += ratio;
+            categoryStats[q.category].total += 1;
+            categoryStats[q.category].count += 1;
+
+            details.push({
+                question: q,
+                userAnswer: answers[q.id],
+                ratio,
+                earned: ratio,
+                weight: 1,
+            });
+        });
+
+        const totalQuestions = questions.length;
+        const correctCount = Math.round(correctSum * 100) / 100;
+        const percentage =
+            totalQuestions > 0
+                ? Math.round((correctCount / totalQuestions) * 100)
+                : 0;
+        const paPoints = lookupPAScore(correctCount);
+
+        return {
+            correctCount,
+            totalQuestions,
+            percentage,
+            paPoints,
+            categories: Object.values(categoryStats),
+            details,
+        };
+    }
+
+    COSExam.scoring = {
+        gradeQuestion,
+        lookupGrade,
+        evaluateExam,
+        lookupPAScore,
+        evaluatePA,
+    };
 })(window);

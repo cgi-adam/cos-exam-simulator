@@ -1,0 +1,238 @@
+[
+    {
+        "id": "pa2-1",
+        "title": "Sande udtryk om operativsystemer",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(n) af disse udtryk om operativsystemer er sande? Vælg ét eller flere korrekte svar.",
+        "options": [
+            "Memory manageren administrerer den primære hukommelse",
+            "Operativsystemets kernel er den del som brugeren interagerer direkte med",
+            "Et operativsystems brugerflade kan være både grafisk og tekst-baseret",
+            "Når interrupt-signalet afbryder en proces går dens tilstand tabt"
+        ],
+        "correct_options": [0, 2],
+        "explanation": "Memory manageren administrerer RAM, og brugerfladen kan være GUI eller CLI. Brugeren interagerer med brugerfladen (ikke direkte med kernen), og ved et interrupt gemmes processens tilstand."
+    },
+    {
+        "id": "pa2-2",
+        "title": "Boot loaderens opgave",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er boot loaderens opgave?",
+        "options": [
+            "At kopiere styresystemet ind i den primære hukommelse og give det kontrollen",
+            "At kompilere styresystemet og tjekke det for fejl",
+            "At sørge for at den rigtige hukommelses-chip bliver aktiveret",
+            "At oprette virtuel hukommelse"
+        ],
+        "correct_option": 0,
+        "explanation": "Boot loaderen indlæser operativsystemet fra masselageret til den primære hukommelse (RAM) og overgiver kontrollen til det."
+    },
+    {
+        "id": "pa2-3",
+        "title": "Deadlock mellem samtidige processer",
+        "category": "OS",
+        "difficulty": "hard",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Antag at to processer startes samtidig, på hver deres CPU, og at hver linje af deres program tager lige lang tid om at eksekvere. Antag også at der er følgende ikke-delte ressourcer: <code>user_input</code> og <code>score_table</code>, samt to semaforer: <code>semaphore_0</code> og <code>semaphore_1</code>. Hvilke 2 af de 3 programmer herunder vil ende i en deadlock hvis de startes samtidig?",
+        "code": "Program 1\nwait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nwait for semaphore_1 to be clear and set it\nin score_table add 100 points to user with name user_input\nclear semaphore_0\nclear semaphore_1\n\nProgram 2\nwait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\naverage_score = average of all_scores\nwait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nuser_score = get score for user with name user_input\nif(user_score > average_score)\n    print(\"Your score is above average!\")\nclear semaphore_0\nclear semaphore_1\n\nProgram 3\nprint(\"Welcome to the score system\")\nwait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\nprint(\"These are the current scores:\", all_scores)\nclear semaphore_1",
+        "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
+        "correct_option": 0,
+        "explanation": "Program 1 låser <code>semaphore_0</code> og venter derefter på <code>semaphore_1</code>, mens Program 2 låser <code>semaphore_1</code> og venter på <code>semaphore_0</code>. De blokerer hinanden i et deadlock."
+    },
+    {
+        "id": "pa2-4",
+        "title": "Subnet 10.4.22.0/28",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Betragt følgende subnet: <code>10.4.22.0/28</code>. IP-adressen angiver netværks-ID'et. Hvad er sandt om dette subnet? Vælg ét eller flere korrekte svar.",
+        "options": [
+            "Det har plads til 254 hosts",
+            "Broadcast-IP'en er <code>10.4.22.15</code>",
+            "Subnet masken er <code>255.255.255.240</code>",
+            "<code>10.4.22.7</code> er en IP i subnettet der kan tildeles en host"
+        ],
+        "correct_options": [1, 2, 3],
+        "explanation": "<code>/28</code> giver 4 host-bits (16 adresser i alt, 14 brugbare hosts). Subnet masken er <code>255.255.255.240</code>, netværks-ID er <code>.0</code>, broadcast er <code>.15</code>, og <code>.7</code> ligger imellem som en gyldig host-IP."
+    },
+    {
+        "id": "pa2-5",
+        "title": "Forbinde Wi-Fi og Ethernet",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du ønsker at forbinde et Wi-Fi netværk med et Ethernet netværk. Hvilken enhed skal du bruge?",
+        "options": ["En switch", "En bridge", "En router", "En repeater"],
+        "correct_option": 2,
+        "explanation": "En router bruges til at forbinde to forskellige netværk sammen (her et Wi-Fi netværk og et Ethernet netværk)."
+    },
+    {
+        "id": "pa2-6",
+        "title": "Motivationen bag NAT",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er motivationen bag NAT (Network Address Translation)?",
+        "options": [
+            "IPv4 har ikke adresser nok",
+            "Ved at anvende private adresser kan andre brugere ikke læse dine mails",
+            "Det er nødvendigt med mindst 1 port per IP adresse.",
+            "IPv4 har kun ca. 1 mio. adresser"
+        ],
+        "correct_option": 0,
+        "explanation": "NAT blev indført fordi IPv4-adresserummet ikke har nok offentlige adresser til alle verdens enheder."
+    },
+    {
+        "id": "pa2-7",
+        "title": "Protokoller i TCP/IP-modellen",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilke(n) af disse udtryk om protokoller i TCP/IP modellen er sande?",
+        "options": [
+            "HTTP er stateless (tilstandsfri)",
+            "P2P er en linklags-protokol",
+            "S'et i SMTP står for \"security\"",
+            "Ingen af de andre udtryk er sande"
+        ],
+        "correct_option": 0,
+        "explanation": "HTTP er en stateless protokol på applikationslaget. S'et i SMTP står for Simple (Simple Mail Transfer Protocol)."
+    },
+    {
+        "id": "pa2-8",
+        "title": "Transportlagets underliggende lag",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket lag anvender transportlaget services fra?",
+        "options": [
+            "Netværkslaget",
+            "Linklaget",
+            "Applikationslaget",
+            "Det fysiske lag"
+        ],
+        "correct_option": 0,
+        "explanation": "I TCP/IP-modellen ligger netværkslaget direkte under transportlaget, så transportlaget anvender services fra netværkslaget."
+    },
+    {
+        "id": "pa2-9",
+        "title": "Transportlags-protokol i Python socket-script",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken transportlags-protokol anvender nedenstående Python script?",
+        "code": "from socket import *\nport = 14201\nserver_ip = 'localhost'\nsocket = socket(AF_INET, SOCK_STREAM)\nsocket.connect((server_ip, port))\nmsg = input('Indtast sætning med små bogstaver:')\nsocket.sendto(bytes(msg, \"utf-8\"), (server_ip, port))\nmodified_msg, _ = socket.recvfrom(1024)\nprint(modified_msg.decode())\nsocket.close()",
+        "options": ["TCP", "UDP", "HTTP", "SMTP"],
+        "correct_option": 0,
+        "explanation": "<code>SOCK_STREAM</code> bruges til TCP-sockets (mens <code>SOCK_DGRAM</code> bruges til UDP)."
+    },
+    {
+        "id": "pa2-10",
+        "title": "Præcisionsskala for programmeringssprog",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvor på denne skala skal et programmeringssprog, som f.eks. C# eller Python, placeres?",
+        "code": "Hverdagssprog  --->  Pseudokode  --->  (lav præcision -> høj præcision)",
+        "options": [
+            "Til venstre for \"Hverdagssprog\" (lav præcision)",
+            "Mellem \"Hverdagssprog\" og \"Pseudokode\" (mellem præcision)",
+            "Til højre for \"Pseudokode\" (høj præcision)"
+        ],
+        "correct_option": 2,
+        "explanation": "Formelle programmeringssprog som C# og Python har højere præcision end både hverdagssprog og pseudokode."
+    },
+    {
+        "id": "pa2-11",
+        "title": "Algoritmedefinitionen på Python-programmer",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Den formelle definition på en algoritme er: <i>\"An algorithm is an ordered set of unambiguous, executable steps that defines a terminating process\"</i>. Hvilke(t) af disse Python-programmer overholder definitionen?",
+        "code": "Program 1:\nx = 7\nwhile x != 2:\n    x = x + 1\n\nProgram 2:\nx = 7\nwhile x != 2:\n    x = x - 1\n\nProgram 3:\nx = 7\nwhile x != 2:\n    x = x + x\n\nProgram 4:\nx = 7\nwhile x != 2:\n    x = 2 + x\n\nProgram 5:\nx = x\nwhile x != 2:\n    x = x + 1",
+        "options": [
+            "Program 1",
+            "Program 2",
+            "Program 3",
+            "Program 4",
+            "Program 5"
+        ],
+        "correct_options": [1],
+        "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så processen terminerer. De øvrige enten tæller uendeligt opad eller er udefinerede."
+    },
+    {
+        "id": "pa2-12",
+        "title": "Polyas problemløsningsfaser",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(n) af disse er ikke en af Polyas problemløsningsfaser?",
+        "options": [
+            "Forstå problemet",
+            "Evaluér løsningens nøjagtighed og dets potentiale som værktøj til at løse andre problemer",
+            "Forstå løsningen",
+            "Implementér løsningen i et programmeringssprog"
+        ],
+        "correct_options": [2, 3],
+        "explanation": "Polyas 4 faser er: 1) Forstå problemet, 2) Udtænk en plan, 3) Udfør planen, 4) Evaluér løsningen."
+    },
+    {
+        "id": "pa2-13",
+        "title": "Termination condition for sequential search",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Herunder ses pseudokoden for sequential search. Hvad er algoritmens termination condition?",
+        "code": "1 def Search(List, TargetValue):\n2     if (List is empty):\n3         return \"Search failed\"\n4     else:\n5         Select the first entry in List to be TestEntry\n6         while (TargetValue > TestEntry and entries remain):\n7             Select the next entry in List as TestEntry\n8         if (TargetValue == TestEntry):\n9             return \"Search found TargetValue\"\n10        else:\n11            return \"Reached end of List. TargetValue is not in List.\"",
+        "options": [
+            "<code>TargetValue > TestEntry and entries remain</code>",
+            "<code>TargetValue <= TestEntry or no entries remain</code>",
+            "<code>TargetValue <= TestEntry and entries remain</code>",
+            "<code>TargetValue > TestEntry and no entries remain</code>"
+        ],
+        "correct_option": 1,
+        "explanation": "En <code>while</code>-løkke stopper, når dens betingelse bliver falsk. Negationen af <code>(TargetValue > TestEntry and entries remain)</code> er <code>(TargetValue <= TestEntry or no entries remain)</code>."
+    },
+    {
+        "id": "pa2-14",
+        "title": "Sorteringsalgoritme på sorteret liste",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken sorteringsalgoritme bliver sidst færdig med denne liste: <code>[3, 27, 43, 44, 56, 59, 77, 311, 345, 499, 1024, 20256]</code>?",
+        "options": ["Bubble sort", "Merge sort", "De er lige hurtige"],
+        "correct_option": 1,
+        "explanation": "Listen er allerede sorteret. Bubble sort kan stoppe efter ét gennemløb (best case), mens Merge sort stadig splitter og fletter hele listen."
+    },
+    {
+        "id": "pa2-15",
+        "title": "Ens algoritmer i forskellig repræsentation",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke 2 af disse algoritmer er den samme, blot repræsenteret forskelligt?",
+        "code": "A)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         report that the search failed\n4     else:\n5         TestEntry = \"middle\" entry in List\n6         if (TargetValue == TestEntry):\n7             report that the search succeeded\n8         if (TargetValue < TestEntry):\n9             Sublist = portion of List preceding TestEntry\n10            Search(Sublist, TargetValue)\n11        if (TargetValue > TestEntry):\n12            Sublist = portion of List following TestEntry\n13            Search(Sublist, TargetValue)\n\nB)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         report that the search failed\n4     else:\n5         Sublist = List\n6         TestEntry = \"middle\" entry in Sublist\n7         while (TestEntry != TargetValue and Sublist is not empty):\n8             TestEntry = \"middle\" entry in Sublist\n9             if (TargetValue == TestEntry):\n10                report that the search succeeded\n11            if (TargetValue < TestEntry):\n12                Sublist = portion of Sublist preceding TestEntry\n13            if (TargetValue > TestEntry):\n14                Sublist = portion of Sublist following TestEntry\n\nC)\ndef Sort(List):\n    N = 2\n    while (N <= length of List):\n        Pivot = Nth entry in List\n        Remove Nth entry leaving a hole in List\n        while (there is an Entry above the hole and Entry > Pivot):\n            Move Entry down into the hole leaving a hole above Entry\n        Move Pivot into the hole\n        N = N + 1\n\nD)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         return \"Search failed\"\n4     else:\n5         Select the first entry in List to be TestEntry\n6         while (TargetValue > TestEntry and entries remain):\n7             Select the next entry in List as TestEntry\n8         if (TargetValue == TestEntry):\n9             return \"Search found TargetValue\"\n10        else:\n11            return \"Reached end of List. TargetValue is not in List.\"",
+        "options": ["Algoritme A", "Algoritme B", "Algoritme C", "Algoritme D"],
+        "correct_options": [0, 1],
+        "explanation": "Både A og B er binary search: A er den rekursive version, og B er den iterative version med en <code>while</code>-løkke. C er insertion sort, og D er sequential search."
+    }
+]

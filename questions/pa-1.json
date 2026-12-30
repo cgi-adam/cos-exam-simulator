@@ -1,0 +1,219 @@
+[
+    {
+        "id": "pa1-1",
+        "title": "Match logic gates til sandhedstabeller",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "image": "images/pa/1/logic-gates.png",
+        "text": "Match hver logic gate til den korrekte sandhedstabel.",
+        "prompts": ["Logic gate 1", "Logic gate 2", "Logic gate 3"],
+        "matches": ["Sandhedstabel A", "Sandhedstabel B", "Sandhedstabel C"],
+        "correct_mapping": {
+            "Logic gate 1": "Sandhedstabel A",
+            "Logic gate 2": "Sandhedstabel B",
+            "Logic gate 3": "Sandhedstabel C"
+        },
+        "explanation": "Logic gate 1 er en AND-gate (output 1 kun når A=1 og B=1 → Sandhedstabel A). Logic gate 2 er en XNOR-gate (output 1 når inputs er ens → Sandhedstabel B). Logic gate 3 er en NAND-gate (output 0 kun når A=1 og B=1 → Sandhedstabel C)."
+    },
+    {
+        "id": "pa1-2",
+        "title": "Manglende værdier i binær/hex-ligning",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvilke værdier mangler i ligningen herunder?",
+        "code": "0b0111 [____] = 0x[__]D",
+        "boxes": ["Sidste 4 bits (binær)", "Første hex-ciffer (uden 0x)"],
+        "correct_values": ["1101", "7"],
+        "explanation": "<code>0111₂</code> er <code>7₁₆</code>, og <code>D₁₆</code> er 13₁₀ = <code>1101₂</code>. Derfor er <code>0b0111 1101 = 0x7D</code>."
+    },
+    {
+        "id": "pa1-3",
+        "title": "Boolsk udtryk for logisk kredsløb",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "image": "images/pa/1/logic-circuit.png",
+        "text": "Hvilket boolsk udtryk passer til dette logiske kredsløb?",
+        "options": [
+            "<code>F = !(A · B) + B</code>",
+            "<code>F = A + B · !A</code>",
+            "<code>F = A + !B + B</code>",
+            "<code>F = !(A · B + B)</code>"
+        ],
+        "correct_option": 0,
+        "explanation": "Kredsløbet giver <code>!(A · B)</code> kombineret med <code>B</code> via en OR-gate (+), hvilket svarer til <code>F = !(A · B) + B</code>."
+    },
+    {
+        "id": "pa1-4",
+        "title": "Binær addition",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Bitmønstrene herunder repræsenterer heltal. Hvad er resultatet af det binære regnestykke?",
+        "code": "00101010 + 01111011 = ?",
+        "options": ["165", "256", "-1", "132"],
+        "correct_option": 0,
+        "explanation": "<code>00101010₂</code> = 42 og <code>01111011₂</code> = 123. Summen er 42 + 123 = 165."
+    },
+    {
+        "id": "pa1-5",
+        "title": "-71 i 2's complement",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvordan repræsenteres decimaltallet -71 i 2's complement notation?",
+        "options": ["10111001", "10110110", "01100111", "11011100"],
+        "correct_option": 0,
+        "explanation": "71 i 8-bit binær er <code>01000111</code>. Inverter alle bits (<code>10111000</code>) og læg 1 til for at få -71: <code>10111001</code>."
+    },
+    {
+        "id": "pa1-6",
+        "title": "Floating-point bitmønstre",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket bitmønster repræsenterer tallet 1.375₁₀?",
+        "options": ["01011011", "11011111", "10110010", "01011010"],
+        "correct_option": 0,
+        "explanation": "Med 1 bit sign, 3 bit Excess-4 exponent og 4 bit mantisse: 1.375₁₀ = 1.011₂ = 0.1011₂ × 2¹. Eksponenten er 1 + 4 = 5 (<code>101₂</code>), sign er <code>0</code>, og mantissen er <code>1011</code> → <code>01011011</code>."
+    },
+    {
+        "id": "pa1-7",
+        "title": "Ugyldige variabelnavne i Python",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse er ikke gyldige variabel-navne i Python? Vælg ét eller flere korrekte svar.",
+        "options": [
+            "<code>myFirstVariable</code>",
+            "<code>-list_of_ints</code>",
+            "<code>2nd_var</code>",
+            "<code>count_of_apples</code>"
+        ],
+        "correct_options": [1, 2],
+        "explanation": "Variabelnavne i Python må ikke indeholde bindestreg (<code>-</code>) og må ikke starte med et ciffer (<code>2nd_var</code>)."
+    },
+    {
+        "id": "pa1-8",
+        "title": "Sande udsagn om Python",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse udtryk om Python er sande? Vælg ét eller flere korrekte svar.",
+        "options": [
+            "Det er et fortolket sprog",
+            "Python-kode der ikke overholder PEP 8 kan ikke køre",
+            "Funktioner erklæres med keywordet <code>def</code> og derefter navnet på funktionen",
+            "Det er muligt at printe værdien af flere variabler i samme linje kode"
+        ],
+        "correct_options": [0, 2, 3],
+        "explanation": "PEP 8 er kun en stilguide, så kode kan sagtens køre uden at følge den. Python er fortolket, bruger <code>def</code> til funktioner, og <code>print()</code> kan tage flere variabler."
+    },
+    {
+        "id": "pa1-9",
+        "title": "Værdien af i efter Python-kode",
+        "category": "Python",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er værdien af <code>i</code> når nedenstående Python kode er eksekveret?",
+        "code": "i = 2\nif i % 3 < 1:\n    i = i + 1\nelif i != 2:\n    i = i + 3\nelif i < 3:\n    i = 0\nelif i == 2:\n    i = 10",
+        "options": ["0", "3", "2", "10"],
+        "correct_option": 0,
+        "explanation": "<code>2 % 3</code> er 2 (ikke &lt; 1). <code>2 != 2</code> er falsk. <code>2 &lt; 3</code> er sand, så <code>i</code> sættes til <code>0</code>, og den sidste <code>elif</code> springes over."
+    },
+    {
+        "id": "pa1-10",
+        "title": "Størrelsen på et VOLE-program",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvor mange bytes fylder nedenstående VOLE program?",
+        "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000",
+        "options": ["8", "10", "12", "16"],
+        "correct_option": 1,
+        "explanation": "Hver VOLE-instruktion fylder 16 bits (4 hex-cifre) = 2 bytes. 5 instruktioner × 2 bytes = 10 bytes."
+    },
+    {
+        "id": "pa1-11",
+        "title": "Von Neumann-flaskehalsen",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket af disse udsagn beskriver bedst \"Von Neumann\"-flaskehalsen?",
+        "options": [
+            "Controllere, CPU'en og den primære hukommelse deler den samme bus",
+            "Arkitekturen har en separat bus til program og data",
+            "Illustrationen af en Von Neumann arkitektur ligner en flaske",
+            "Flaskehalsen opstår når adresse-bussen er mindre end data-bussen"
+        ],
+        "correct_option": 0,
+        "explanation": "Von Neumann-flaskehalsen skyldes, at CPU, controllere og main memory deler den samme bus."
+    },
+    {
+        "id": "pa1-12",
+        "title": "Dele af en CPU",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse er en del af en CPU? Vælg ét eller flere korrekte svar.",
+        "options": ["ALU", "Registre", "Control Unit", "Main Memory"],
+        "correct_options": [0, 1, 2],
+        "explanation": "CPU'en består af ALU, registre og Control Unit. Main Memory er en separat enhed."
+    },
+    {
+        "id": "pa1-13",
+        "title": "Sidste adresse i 4 KB hukommelse",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "image": "images/pa/1/memory-4kb.png",
+        "text": "Nedenstående hukommelse kan indeholde 4 KB (1 KB = 1024 B). Hver celle er 1 byte stor. Den første adresse er <code>0x000</code>. Hvad er den sidste adresse?",
+        "options": ["0xFFF", "0x0E1", "0xFF0", "0xA10"],
+        "correct_option": 0,
+        "explanation": "4 KB = 4 × 1024 = 4096 bytes. Når adresseringen starter ved <code>0x000</code> (0), er den sidste adresse 4095 = <code>0xFFF</code>."
+    },
+    {
+        "id": "pa1-14",
+        "title": "Logiske operatorer i Python",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af disse Python-udtryk indeholder logiske operatorer? Vælg ét eller flere korrekte svar.",
+        "options": [
+            "<code>print(0b1011 & 0b0010)</code>",
+            "<code>a = b | c</code>",
+            "<code>a = b + c</code>",
+            "<code>print(\"Value = %.2f\" % val)</code>"
+        ],
+        "correct_options": [0, 1],
+        "explanation": "<code>&</code> (bitwise AND) og <code>|</code> (bitwise OR) er logiske/bitvise operatorer."
+    },
+    {
+        "id": "pa1-15",
+        "title": "Overførselstid for ASCII-tekst",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Teksten til sangen \"I østen stiger solen op\" består af 750 ASCII-karakterer. Hvor lang tid tager det at overføre sangen med en datakommunikationshastighed på 1.5 Kbps (1 Kbps = 1000 bps)?",
+        "options": ["2 sekunder", "0.5 sekunder", "4 sekunder", "1 minut"],
+        "correct_option": 2,
+        "explanation": "750 ASCII-tegn × 8 bits/tegn = 6000 bits. 6000 bits / 1500 bps = 4 sekunder."
+    }
+]

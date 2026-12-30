@@ -1,0 +1,239 @@
+[
+    {
+        "id": "prev-1",
+        "title": "-142 i 16-bit 2's complement",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 4,
+        "type": "mcq",
+        "text": "Hvordan kan tallet -142 repræsenteres i 16-bit 2s complement system?",
+        "options": [
+            "0b 1111 1111 0111 0010",
+            "0b 1101 0010 1111 1011",
+            "0b 0100 0000 1101 0101",
+            "0b 0010 1010 0101"
+        ],
+        "correct_option": 0,
+        "explanation": "142 i 16-bit binær er <code>0000 0000 1000 1110</code>. Inverter alle bits til <code>1111 1111 0111 0001</code> og læg 1 til for at få -142: <code>1111 1111 0111 0010</code>."
+    },
+    {
+        "id": "prev-2",
+        "title": "Prints der aldrig udføres i Python",
+        "category": "Python",
+        "difficulty": "medium",
+        "weight": 4,
+        "type": "multi_select",
+        "text": "Hvilke(n) prints i nedenstående Python script vil aldrig blive udført så længe <code>i</code> er et positivt heltal (større end 0)?",
+        "code": "# Mangler script fra Sune",
+        "options": [
+            "<code>print('i == 1')</code>",
+            "<code>print('i > 1')</code>",
+            "<code>print('i == 2')</code>",
+            "<code>print('i is something else')</code>"
+        ],
+        "correct_options": [2, 3],
+        "explanation": "Når <code>i</code> er et positivt heltal (> 0), vil enten <code>i == 1</code> eller <code>i > 1</code> altid blive ramt først, så <code>print('i == 2')</code> og <code>print('i is something else')</code> bliver aldrig udført."
+    },
+    {
+        "id": "prev-3",
+        "title": "VOLE kontrol-instruktioner",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 3,
+        "type": "multi_select",
+        "text": "Hvilke(n) af disse VOLE instruktioner er kontrol-instruktioner?",
+        "options": [
+            "<code>0xB420</code>",
+            "<code>0x6A3F</code>",
+            "<code>0x38A2</code>",
+            "<code>0xA777</code>"
+        ],
+        "correct_options": [0],
+        "explanation": "Opcode <code>B</code> (JUMP) er en kontrol-instruktion (<code>0xB420</code>). <code>6</code> er floating-point ADD, <code>3</code> er STORE, og <code>A</code> er ROTATE."
+    },
+    {
+        "id": "prev-4",
+        "title": "Beskrivelse af DMA",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 3,
+        "type": "mcq",
+        "text": "Hvilken af disse sætninger beskriver DMA (direct memory access)?",
+        "options": [
+            "I/O controlleren har direkte adgang til hukommelsen over samme busser som CPU'en.",
+            "CPU'en har direkte adgang til I/O controlleren.",
+            "Hukommelsen indeholder I/O controlleren."
+        ],
+        "correct_option": 0,
+        "explanation": "Ved Direct Memory Access (DMA) kan I/O-controlleren læse og skrive direkte til main memory over de samme busser som CPU'en uden at belaste CPU'en med hver enkelt byte."
+    },
+    {
+        "id": "prev-5",
+        "title": "CPU-register efter eksekvering",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 3,
+        "type": "mcq",
+        "text": "En CPU har netop eksekveret en instruktion. Indholdet af hvilket af disse registre bliver først ændret?",
+        "options": [
+            "IR (Instruktionsregisteret)",
+            "PC (Program counteren)",
+            "Register 0xFF"
+        ],
+        "correct_option": 0,
+        "explanation": "Når den næste instruktion hentes fra hukommelsen i fetch-fasen, indlæses selve instruktionen først i IR (Instruktionsregisteret), hvorefter PC opdateres."
+    },
+    {
+        "id": "prev-6",
+        "title": "Sande udsagn om operativsystemer",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 3,
+        "type": "multi_select",
+        "text": "Hvilke(n) af disse udtryk om operativsystemer er sande?",
+        "options": [
+            "Memory manageren administrer den primære hukommelse",
+            "Operativsystemets kernel er den del som brugeren interagerer direkte med.",
+            "Et operativsystems brugerflade kan være både grafisk og tekst-baseret.",
+            "Når interrupt-signalet afbryder en proces går dens tilstand tabt."
+        ],
+        "correct_options": [0, 2],
+        "explanation": "Memory manageren administrerer den primære hukommelse (RAM), og et operativsystems brugerflade kan være både grafisk (GUI) og tekst-baseret (CLI)."
+    },
+    {
+        "id": "prev-7",
+        "title": "Manglende funktion i Python TCP-server",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 5,
+        "type": "mcq",
+        "text": "En server og klient kører følgende Python scripts. Hvilken funktion mangler at blive kaldt i server-scriptet for at serveren og klienten kan kommunikere?",
+        "code": "Klient\nfrom socket import socket, AF_INET, SOCK_STREAM\nserverPort = 12001\nserverName = 'localhost'\n\nclient_socket = socket(AF_INET,SOCK_STREAM)\nclient_socket.connect((serverName, serverPort))\nmessage = input('Indtast sætning med små bogstaver: ')\n\nclient_socket.sendto(bytes(message,\"utf-8\"),(serverName, serverPort))\nmodifiedMessage, serverAddress = client_socket.recvfrom(2048)\nprint(modifiedMessage.decode())\n\nclient_socket.close()\n\nServer\nfrom socket import socket, AF_INET, SOCK_STREAM\nserver_port = 12001\nserver_socket = socket(AF_INET,SOCK_STREAM)\nserver_socket.listen(1)\nprint ('Serveren er klar til at forbinde')\n\nwhile True:\n    connection_socket, addr = server_socket.accept()\n    print('Forbindelse: ' + str(addr))\n    sentence = connection_socket.recv(1024)\n    print(sentence.decode())\n    capitalizedSentence = sentence.upper()\n    connection_socket.send(capitalizedSentence)\n\nconnection_socket.close()",
+        "options": [
+            "<code>bind()</code>",
+            "<code>connect()</code>",
+            "<code>accept()</code>",
+            "<code>init()</code>"
+        ],
+        "correct_option": 0,
+        "explanation": "Serveren kalder <code>listen(1)</code> og <code>accept()</code>, men har glemt at kalde <code>server_socket.bind(('', server_port))</code> for at binde socket'en til port 12001."
+    },
+    {
+        "id": "prev-8",
+        "title": "Algoritme repræsenteret i Python",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 5,
+        "type": "mcq",
+        "text": "Herunder ses en algoritme repræsenteret i alm. tale og forskellige bud på repræsentationer i Python. Algoritmen gælder kun for ikke-negative tal. Hvilken Python repræsentation er den korrekte?\n\nAlm. sprog: <i>\"Print de næste x lige tal der kommer efter y\"</i>",
+        "code": "Python repræsentation 1:\ndef print_lige_tal_1(x, y):\n    next_number = y\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1\n\nPython repræsentation 2:\ndef print_lige_tal_2(x, y):\n    next_number = y + 1\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1\n\nPython repræsentation 3:\ndef print_lige_tal_3(x, y):\n    i = x\n    while x < y:\n        if i // y == 2:\n            print(x+1)\n            i += 1\n        y -= 1",
+        "options": [
+            "Python repræsentation 1",
+            "Python repræsentation 2",
+            "Python repræsentation 3"
+        ],
+        "correct_option": 1,
+        "explanation": "Repræsentation 2 starter på <code>next_number = y + 1</code>, så hvis <code>y</code> selv er et lige tal, bliver <code>y</code> ikke printet med — kun de næste <code>x</code> lige tal efter <code>y</code>."
+    },
+    {
+        "id": "prev-9",
+        "title": "Manglende bits i floating-point notation",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 4,
+        "type": "mcq",
+        "text": "Hvilke bits mangler på de tomme pladser for at nedenstående bitmønster repræsenterer -2.75 i floating-point notation?",
+        "code": "_11010_1",
+        "options": ["0 og 0", "0 og 1", "1 og 0", "1 og 1"],
+        "correct_option": 3,
+        "explanation": "Tallet er negativt, så sign-bitten (første plads) skal være <code>1</code>. 2.75₁₀ = 10.11₂ = 0.1011₂ × 2². Eksponenten er 2 + 4 = 6 (<code>110₂</code>), og mantissen er <code>1011</code>. De manglende bits er derfor <code>1</code> og <code>1</code> → <code>11101011</code>."
+    },
+    {
+        "id": "prev-10",
+        "title": "118 i 2's complement notation",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 3,
+        "type": "mcq",
+        "text": "Hvordan repræsenteres decimaltallet 118 i 2's complement notation?",
+        "options": ["01110110", "11011011", "01101001", "00010110"],
+        "correct_option": 0,
+        "explanation": "118 er positivt: 64 + 32 + 16 + 4 + 2 = 118, hvilket i 8-bit binær (og 2's complement) er <code>01110110</code>."
+    },
+    {
+        "id": "prev-11",
+        "title": "Logiske operatorer i Python-udtryk",
+        "category": "Python",
+        "difficulty": "easy",
+        "weight": 3,
+        "type": "multi_select",
+        "text": "Hvilke(n) af disse Python-udtryk indeholder logiske operatorer?",
+        "options": [
+            "<code>print(0b1101 | 0b1001)</code>",
+            "<code>print(0x47 * 0xA1)</code>",
+            "<code>print(42 & 3)</code>",
+            "<code>a = 0b01111001 ^ 0b10110101</code>"
+        ],
+        "correct_options": [0, 2, 3],
+        "explanation": "<code>|</code> (OR), <code>&</code> (AND) og <code>^</code> (XOR) er bitvise logiske operatorer. <code>*</code> er multiplikation."
+    },
+    {
+        "id": "prev-12",
+        "title": "Placering af boot loaderen",
+        "category": "OS",
+        "difficulty": "easy",
+        "weight": 2,
+        "type": "mcq",
+        "text": "En boot loader er et lille program der overfører operativsystemet til den primære hukommelse ved systemstart. Hvor er boot loaderen lagret?",
+        "options": ["ROM", "Harddisken", "Virtuel hukommelse", "Skyen"],
+        "correct_option": 0,
+        "explanation": "Boot loaderen er lagret i ROM (non-volatile hukommelse), så den er klar med det samme, når computeren tændes."
+    },
+    {
+        "id": "prev-13",
+        "title": "Match subnet til antal host IP-adresser",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 5,
+        "type": "drag_match",
+        "text": "Match hver subnet til hvor mange hosts er der IP-adresser til:",
+        "prompts": [
+            "10.42.0.1/24",
+            "192.168.1.0/16",
+            "123.42.23.4/25",
+            "254.42.42.2/28"
+        ],
+        "matches": ["254", "65534", "126", "14"],
+        "correct_mapping": {
+            "10.42.0.1/24": "254",
+            "192.168.1.0/16": "65534",
+            "123.42.23.4/25": "126",
+            "254.42.42.2/28": "14"
+        },
+        "explanation": "Antal brugbare hosts er <code>2^(32 - prefix) - 2</code>: <code>/24</code> → 2⁸ - 2 = 254, <code>/16</code> → 2¹⁶ - 2 = 65534, <code>/25</code> → 2⁷ - 2 = 126, og <code>/28</code> → 2⁴ - 2 = 14."
+    },
+    {
+        "id": "prev-14",
+        "title": "Sortér lagene i TCP/IP protokol suiten",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 2,
+        "type": "ordering",
+        "text": "Sortér lagene i TCP/IP protokol suiten korrekt:",
+        "items": [
+            "Applikationslaget",
+            "Transportlaget",
+            "Netværkslaget",
+            "Linklaget",
+            "Det fysiske lag"
+        ],
+        "correct_order": [
+            "Applikationslaget",
+            "Transportlaget",
+            "Netværkslaget",
+            "Linklaget",
+            "Det fysiske lag"
+        ],
+        "explanation": "Fra top til bund er rækkefølgen i 5-lags TCP/IP-modellen: 1) Applikationslaget, 2) Transportlaget, 3) Netværkslaget, 4) Linklaget, 5) Det fysiske lag."
+    }
+]
