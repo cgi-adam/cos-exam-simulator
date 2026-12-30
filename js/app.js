@@ -472,6 +472,12 @@
     }
 
     async function init() {
+        if (
+            COSExam.theme &&
+            typeof COSExam.theme.initThemeToggle === "function"
+        ) {
+            COSExam.theme.initThemeToggle();
+        }
         bindEvents();
 
         if (COSExam.state.loadSaved()) {
