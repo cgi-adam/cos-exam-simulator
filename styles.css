@@ -506,11 +506,17 @@ body.dark-theme .match-chip {
 }
 
 .code-block-lang {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--code-border);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--muted);
+    text-transform: capitalize;
+    letter-spacing: normal;
 }
 
 .code-block-card .code-block {
