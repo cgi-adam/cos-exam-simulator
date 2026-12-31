@@ -286,7 +286,7 @@
         "weight": 1,
         "type": "multi_select",
         "text": "Hvilke 2 af disse algoritmer er den samme, blot repræsenteret forskelligt?",
-        "codeLayout": "grid",
+        "codeLayout": "stack",
         "codeBlocks": [
             {
                 "title": "Algoritme A",
