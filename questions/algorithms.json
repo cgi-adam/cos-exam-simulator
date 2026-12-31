@@ -19,7 +19,29 @@
         "weight": 1,
         "type": "multi_select",
         "text": "En algoritme skal definere en terminerende proces. Hvilke(t) af disse Python-programmer terminerer og overholder dermed definitionen?",
-        "code": "Program 1:\nx = 7\nwhile x != 2:\n    x = x + 1\n\nProgram 2:\nx = 7\nwhile x != 2:\n    x = x - 1\n\nProgram 3:\nx = 7\nwhile x != 2:\n    x = x + x\n\nProgram 4:\nx = 7\nwhile x != 2:\n    x = 2 + x",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Program 1",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x + 1"
+            },
+            {
+                "title": "Program 2",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x - 1"
+            },
+            {
+                "title": "Program 3",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x + x"
+            },
+            {
+                "title": "Program 4",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = 2 + x"
+            }
+        ],
         "options": ["Program 1", "Program 2", "Program 3", "Program 4"],
         "correct_options": [1],
         "explanation": "Kun Program 2 tæller ned fra 7 og rammer 2, så <code>while</code>-løkken terminerer. De andre tæller opad i det uendelige."
@@ -49,7 +71,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Herunder ses <code>while</code>-løkken for sequential search. Hvad er løkkens termination condition (betingelse for at stoppe)?",
-        "code": "while(TargetValue > TestEntry and entries remain):\n    Select the next entry in List as TestEntry",
+        "codeBlocks": [
+            {
+                "title": "Pseudokode",
+                "language": "pseudocode",
+                "code": "while(TargetValue > TestEntry and entries remain):\n    Select the next entry in List as TestEntry"
+            }
+        ],
         "options": [
             "TargetValue > TestEntry and entries remain",
             "TargetValue <= TestEntry or no entries remain",
@@ -96,7 +124,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad returnerer følgende implementation af Euklids algoritme, når den kaldes med <code>euclid(48, 18)</code>?",
-        "code": "def euclid(a, b):\n    M = max(a, b)\n    N = min(a, b)\n    while N != 0:\n        R = M % N\n        M = N\n        N = R\n    return M",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "def euclid(a, b):\n    M = max(a, b)\n    N = min(a, b)\n    while N != 0:\n        R = M % N\n        M = N\n        N = R\n    return M"
+            }
+        ],
         "options": ["2", "3", "6", "12"],
         "correct_option": 2,
         "explanation": "48 % 18 = 12 -> M=18, N=12. 18 % 12 = 6 -> M=12, N=6. 12 % 6 = 0 -> M=6, N=0. Løkken stopper og returnerer 6 (største fælles divisor)."
@@ -177,7 +211,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Betragt følgende <code>while</code>-løkke. Hvad er løkkens termination condition (betingelse for at stoppe)?",
-        "code": "while(x < 100 or y != 0):\n    x = x + 10\n    y = y - 1",
+        "codeBlocks": [
+            {
+                "title": "Pseudokode",
+                "language": "pseudocode",
+                "code": "while(x < 100 or y != 0):\n    x = x + 10\n    y = y - 1"
+            }
+        ],
         "options": [
             "x >= 100 and y == 0",
             "x >= 100 or y == 0",
@@ -224,7 +264,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad mangler i nedenstående rekursive potens-funktion for at den ikke ender i uendelig rekursion?",
-        "code": "def power(x, y):\n    # Mangler noget her!\n    return x * power(x, y - 1)",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "def power(x, y):\n    # Mangler noget her!\n    return x * power(x, y - 1)"
+            }
+        ],
         "options": [
             "En <code>while</code>-løkke",
             "Et base case (f.eks. <code>if y <= 0: return 1</code>)",
@@ -360,7 +406,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvilken algoritme er beskrevet af denne pseudokode?",
-        "code": "def Unknown(List):\n    N = 2\n    while (N <= length of List):\n        Pivot = Nth entry in List\n        Remove Nth entry leaving a hole in List\n        while (there is an Entry above the hole and Entry > Pivot):\n            Move Entry down into the hole leaving a hole above Entry\n        Move Pivot into the hole\n        N = N + 1",
+        "codeBlocks": [
+            {
+                "title": "Pseudokode",
+                "language": "pseudocode",
+                "code": "def Unknown(List):\n    N = 2\n    while (N <= length of List):\n        Pivot = Nth entry in List\n        Remove Nth entry leaving a hole in List\n        while (there is an Entry above the hole and Entry > Pivot):\n            Move Entry down into the hole leaving a hole above Entry\n        Move Pivot into the hole\n        N = N + 1"
+            }
+        ],
         "options": [
             "Bubble sort",
             "Merge sort",
