@@ -682,9 +682,8 @@
                 `${results.correctCount} / ${results.totalQuestions}`,
             );
             addStat(
-                "Eksamensscore",
+                `Eksamensscore (${results.examScore} + ${results.bonusPoints} PA-bonus)`,
                 `${results.finalTotal} / ${maxWithBonus}`,
-                `${results.examScore} + ${results.bonusPoints} PA-bonus`,
             );
             addStat("7-trinskarakter", results.grade);
         } else {
