@@ -7,7 +7,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende Python-kode?",
-        "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])"
+            }
+        ],
         "options": [
             "[10, 20, 30]",
             "[20, 30, 40]",
@@ -110,7 +116,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Evaluér de to Python-udtryk herunder.",
-        "code": "a = 17 // 5\nb = 17 % 5",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "a = 17 // 5\nb = 17 % 5"
+            }
+        ],
         "boxes": ["Værdi af a", "Værdi af b"],
         "correct_values": ["3", "2"],
         "explanation": "<code>//</code> er heltalsdivision (floor division): 5 går 3 hele gange op i 17. <code>%</code> er modulo (rest): der er 2 i rest."
@@ -123,7 +135,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende Python-kode?",
-        "code": "print(list(range(2, 10, 3)))",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "print(list(range(2, 10, 3)))"
+            }
+        ],
         "options": ["[2, 5, 8]", "[2, 5, 8, 10]", "[2, 3, 10]", "[3, 6, 9]"],
         "correct_option": 0,
         "explanation": "<code>range(start, stop, step)</code> starter på 2, går op med 3 ad gangen, og stopper før 10 (eksklusiv)."
@@ -136,7 +154,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad sker der, hvis du kører følgende kode?",
-        "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0))",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0))"
+            }
+        ],
         "options": [
             "Den kaster en <code>KeyError</code>",
             "Den printer <code>None</code>",
@@ -154,7 +178,13 @@
         "weight": 2,
         "type": "mcq",
         "text": "Hvad printer følgende kode?",
-        "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)"
+            }
+        ],
         "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "TypeError"],
         "correct_option": 1,
         "explanation": "<code>b = a</code> laver IKKE en kopi af listen, men en reference (alias) til den samme liste i hukommelsen. Ændringer via <code>b</code> ses derfor også på <code>a</code>."
@@ -167,7 +197,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvad printer følgende string-slicing udtryk?",
-        "code": "s = 'python'\nprint(s[-1], s[::-1])",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "s = 'python'\nprint(s[-1], s[::-1])"
+            }
+        ],
         "boxes": ["s[-1]", "s[::-1]"],
         "correct_values": ["n", "nohtyp"],
         "explanation": "<code>s[-1]</code> giver det sidste tegn (<code>'n'</code>). Slicing med step -1 (<code>[::-1]</code>) vender hele strengen om."
@@ -215,7 +251,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad er værdien af <code>res</code> efter følgende kode?",
-        "code": "res = [x * 2 for x in range(5) if x % 2 == 0]",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "res = [x * 2 for x in range(5) if x % 2 == 0]"
+            }
+        ],
         "options": ["[0, 2, 4, 6, 8]", "[0, 4, 8]", "[2, 6]", "[0, 2, 4]"],
         "correct_option": 1,
         "explanation": "<code>range(5)</code> giver 0,1,2,3,4. Filtreringen <code>x % 2 == 0</code> beholder 0, 2, 4. Hvert element ganges med 2 -> <code>[0, 4, 8]</code>."
@@ -245,7 +287,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvad printer følgende kode?",
-        "code": "s = set([1, 2, 2, 3, 3, 3])\nprint(len(s))",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "s = set([1, 2, 2, 3, 3, 3])\nprint(len(s))"
+            }
+        ],
         "boxes": ["Output"],
         "correct_values": ["3"],
         "explanation": "Et set indeholder kun unikke elementer, så duplikater fjernes: <code>{1, 2, 3}</code>, som har længden 3."
@@ -258,7 +306,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende kode?",
-        "code": "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print('Fejl')\nfinally:\n    print('Slut')",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print('Fejl')\nfinally:\n    print('Slut')"
+            }
+        ],
         "options": [
             "Fejl",
             "Slut",
@@ -276,7 +330,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende kode?",
-        "code": "x = 10\ndef foo():\n    x = 5\n    print(x)\nfoo()\nprint(x)",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "x = 10\ndef foo():\n    x = 5\n    print(x)\nfoo()\nprint(x)"
+            }
+        ],
         "options": [
             "5 og derefter 5",
             "10 og derefter 10",
@@ -311,7 +371,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende kode?",
-        "code": "ord_liste = 'a,b,c'.split(',')\nprint('-'.join(ord_liste))",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "ord_liste = 'a,b,c'.split(',')\nprint('-'.join(ord_liste))"
+            }
+        ],
         "options": ["a,b,c", "a-b-c", "['a', 'b', 'c']", "a - b - c"],
         "correct_option": 1,
         "explanation": "<code>.split(',')</code> deler strengen ved komma til <code>['a', 'b', 'c']</code>. <code>'-'.join(...)</code> samler listen igen med bindestreg imellem."
@@ -341,7 +407,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvad printer følgende f-string?",
-        "code": "pi = 3.14159\nprint(f'{pi:.2f}')",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "pi = 3.14159\nprint(f'{pi:.2f}')"
+            }
+        ],
         "boxes": ["Output"],
         "correct_values": ["3.14"],
         "explanation": "Format-specifikationen <code>:.2f</code> afrunder og formaterer et kommatal til præcis 2 decimaler."
@@ -354,7 +426,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad er værdien af <code>a</code> og <code>b</code> efter følgende kode?",
-        "code": "a, b = 1, 2\na, b = b, a",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "a, b = 1, 2\na, b = b, a"
+            }
+        ],
         "options": [
             "<code>a=1, b=2</code>",
             "<code>a=2, b=1</code>",
@@ -372,7 +450,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvad evalueres følgende Python-udtryk til?",
-        "code": "2 + 3 * 2 ** 2",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "2 + 3 * 2 ** 2"
+            }
+        ],
         "boxes": ["Resultat"],
         "correct_values": ["14"],
         "explanation": "Potens (<code>**</code>) har højest prioritet: <code>2 ** 2 = 4</code>. Derefter multiplikation: <code>3 * 4 = 12</code>. Til sidst addition: <code>2 + 12 = 14</code>."
@@ -385,7 +469,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad printer følgende Python-kode?",
-        "code": "nums = [3, 1, 2]\nres = nums.sort()\nprint(res)",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "nums = [3, 1, 2]\nres = nums.sort()\nprint(res)"
+            }
+        ],
         "options": [
             "[1, 2, 3]",
             "[3, 1, 2]",

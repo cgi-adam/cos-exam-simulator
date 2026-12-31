@@ -108,7 +108,19 @@
         "weight": 5,
         "type": "mcq",
         "text": "En server og klient kører følgende Python scripts. Hvilken funktion mangler at blive kaldt i server-scriptet for at serveren og klienten kan kommunikere?",
-        "code": "Klient\nfrom socket import socket, AF_INET, SOCK_STREAM\nserverPort = 12001\nserverName = 'localhost'\n\nclient_socket = socket(AF_INET,SOCK_STREAM)\nclient_socket.connect((serverName, serverPort))\nmessage = input('Indtast sætning med små bogstaver: ')\n\nclient_socket.sendto(bytes(message,\"utf-8\"),(serverName, serverPort))\nmodifiedMessage, serverAddress = client_socket.recvfrom(2048)\nprint(modifiedMessage.decode())\n\nclient_socket.close()\n\nServer\nfrom socket import socket, AF_INET, SOCK_STREAM\nserver_port = 12001\nserver_socket = socket(AF_INET,SOCK_STREAM)\nserver_socket.listen(1)\nprint ('Serveren er klar til at forbinde')\n\nwhile True:\n    connection_socket, addr = server_socket.accept()\n    print('Forbindelse: ' + str(addr))\n    sentence = connection_socket.recv(1024)\n    print(sentence.decode())\n    capitalizedSentence = sentence.upper()\n    connection_socket.send(capitalizedSentence)\n\nconnection_socket.close()",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Klient",
+                "language": "python",
+                "code": "from socket import socket, AF_INET, SOCK_STREAM\nserverPort = 12001\nserverName = 'localhost'\n\nclient_socket = socket(AF_INET,SOCK_STREAM)\nclient_socket.connect((serverName, serverPort))\nmessage = input('Indtast sætning med små bogstaver: ')\n\nclient_socket.sendto(bytes(message,\"utf-8\"),(serverName, serverPort))\nmodifiedMessage, serverAddress = client_socket.recvfrom(2048)\nprint(modifiedMessage.decode())\n\nclient_socket.close()"
+            },
+            {
+                "title": "Server",
+                "language": "python",
+                "code": "from socket import socket, AF_INET, SOCK_STREAM\nserver_port = 12001\nserver_socket = socket(AF_INET,SOCK_STREAM)\nserver_socket.listen(1)\nprint ('Serveren er klar til at forbinde')\n\nwhile True:\n    connection_socket, addr = server_socket.accept()\n    print('Forbindelse: ' + str(addr))\n    sentence = connection_socket.recv(1024)\n    print(sentence.decode())\n    capitalizedSentence = sentence.upper()\n    connection_socket.send(capitalizedSentence)\n\nconnection_socket.close()"
+            }
+        ],
         "options": [
             "<code>bind()</code>",
             "<code>connect()</code>",
@@ -126,7 +138,24 @@
         "weight": 5,
         "type": "mcq",
         "text": "Herunder ses en algoritme repræsenteret i alm. tale og forskellige bud på repræsentationer i Python. Algoritmen gælder kun for ikke-negative tal. Hvilken Python repræsentation er den korrekte?\n\nAlm. sprog: <i>\"Print de næste x lige tal der kommer efter y\"</i>",
-        "code": "Python repræsentation 1:\ndef print_lige_tal_1(x, y):\n    next_number = y\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1\n\nPython repræsentation 2:\ndef print_lige_tal_2(x, y):\n    next_number = y + 1\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1\n\nPython repræsentation 3:\ndef print_lige_tal_3(x, y):\n    i = x\n    while x < y:\n        if i // y == 2:\n            print(x+1)\n            i += 1\n        y -= 1",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Python repræsentation 1",
+                "language": "python",
+                "code": "def print_lige_tal_1(x, y):\n    next_number = y\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1"
+            },
+            {
+                "title": "Python repræsentation 2",
+                "language": "python",
+                "code": "def print_lige_tal_2(x, y):\n    next_number = y + 1\n    i = 0\n    while i < x:\n        if next_number % 2 == 0:\n            print(next_number)\n            i += 1\n        next_number += 1"
+            },
+            {
+                "title": "Python repræsentation 3",
+                "language": "python",
+                "code": "def print_lige_tal_3(x, y):\n    i = x\n    while x < y:\n        if i // y == 2:\n            print(x+1)\n            i += 1\n        y -= 1"
+            }
+        ],
         "options": [
             "Python repræsentation 1",
             "Python repræsentation 2",

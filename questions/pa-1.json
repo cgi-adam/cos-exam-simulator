@@ -127,7 +127,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvad er værdien af <code>i</code> når nedenstående Python kode er eksekveret?",
-        "code": "i = 2\nif i % 3 < 1:\n    i = i + 1\nelif i != 2:\n    i = i + 3\nelif i < 3:\n    i = 0\nelif i == 2:\n    i = 10",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "i = 2\nif i % 3 < 1:\n    i = i + 1\nelif i != 2:\n    i = i + 3\nelif i < 3:\n    i = 0\nelif i == 2:\n    i = 10"
+            }
+        ],
         "options": ["0", "3", "2", "10"],
         "correct_option": 0,
         "explanation": "<code>2 % 3</code> er 2 (ikke &lt; 1). <code>2 != 2</code> er falsk. <code>2 &lt; 3</code> er sand, så <code>i</code> sættes til <code>0</code>, og den sidste <code>elif</code> springes over."
@@ -140,7 +146,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvor mange bytes fylder nedenstående VOLE program?",
-        "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000",
+        "codeBlocks": [
+            {
+                "title": "VOLE",
+                "language": "vole",
+                "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000"
+            }
+        ],
         "options": ["8", "10", "12", "16"],
         "correct_option": 1,
         "explanation": "Hver VOLE-instruktion fylder 16 bits (4 hex-cifre) = 2 bytes. 5 instruktioner × 2 bytes = 10 bytes."

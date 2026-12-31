@@ -60,6 +60,42 @@
                 return `Sortering "${q.id}" skal have lige mange elementer i items[] og correct_order[].`;
             }
         }
+        if (q.code !== undefined && typeof q.code !== "string") {
+            return `Spørgsmål "${q.id}": feltet "code" skal være en string.`;
+        }
+        if (
+            q.codeLayout !== undefined &&
+            q.codeLayout !== "stack" &&
+            q.codeLayout !== "grid"
+        ) {
+            return `Spørgsmål "${q.id}": codeLayout skal være "stack" eller "grid".`;
+        }
+        if (q.codeBlocks !== undefined) {
+            if (!Array.isArray(q.codeBlocks)) {
+                return `Spørgsmål "${q.id}": codeBlocks skal være et array.`;
+            }
+            for (let j = 0; j < q.codeBlocks.length; j++) {
+                const block = q.codeBlocks[j];
+                if (!block || typeof block !== "object") {
+                    return `Spørgsmål "${q.id}": codeBlocks[${j}] er ikke et objekt.`;
+                }
+                if (typeof block.code !== "string") {
+                    return `Spørgsmål "${q.id}": codeBlocks[${j}] mangler påkrævet string-felt "code".`;
+                }
+                if (
+                    block.title !== undefined &&
+                    typeof block.title !== "string"
+                ) {
+                    return `Spørgsmål "${q.id}": codeBlocks[${j}].title skal være en string.`;
+                }
+                if (
+                    block.language !== undefined &&
+                    typeof block.language !== "string"
+                ) {
+                    return `Spørgsmål "${q.id}": codeBlocks[${j}].language skal være en string.`;
+                }
+            }
+        }
         return null;
     }
 

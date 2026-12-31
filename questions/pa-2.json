@@ -41,7 +41,24 @@
         "weight": 1,
         "type": "mcq",
         "text": "Antag at to processer startes samtidig, på hver deres CPU, og at hver linje af deres program tager lige lang tid om at eksekvere. Antag også at der er følgende ikke-delte ressourcer: <code>user_input</code> og <code>score_table</code>, samt to semaforer: <code>semaphore_0</code> og <code>semaphore_1</code>. Hvilke 2 af de 3 programmer herunder vil ende i en deadlock hvis de startes samtidig?",
-        "code": "Program 1\nwait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nwait for semaphore_1 to be clear and set it\nin score_table add 100 points to user with name user_input\nclear semaphore_0\nclear semaphore_1\n\nProgram 2\nwait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\naverage_score = average of all_scores\nwait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nuser_score = get score for user with name user_input\nif(user_score > average_score)\n    print(\"Your score is above average!\")\nclear semaphore_0\nclear semaphore_1\n\nProgram 3\nprint(\"Welcome to the score system\")\nwait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\nprint(\"These are the current scores:\", all_scores)\nclear semaphore_1",
+        "codeLayout": "stack",
+        "codeBlocks": [
+            {
+                "title": "Program 1",
+                "language": "pseudocode",
+                "code": "wait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nwait for semaphore_1 to be clear and set it\nin score_table add 100 points to user with name user_input\nclear semaphore_0\nclear semaphore_1"
+            },
+            {
+                "title": "Program 2",
+                "language": "pseudocode",
+                "code": "wait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\naverage_score = average of all_scores\nwait for semaphore_0 to be clear and set it\nuser_input = ask user to input name\nuser_score = get score for user with name user_input\nif(user_score > average_score)\n    print(\"Your score is above average!\")\nclear semaphore_0\nclear semaphore_1"
+            },
+            {
+                "title": "Program 3",
+                "language": "pseudocode",
+                "code": "print(\"Welcome to the score system\")\nwait for semaphore_1 to be clear and set it\nall_scores = get all scores from score_table\nprint(\"These are the current scores:\", all_scores)\nclear semaphore_1"
+            }
+        ],
         "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
         "correct_option": 0,
         "explanation": "Program 1 låser <code>semaphore_0</code> og venter derefter på <code>semaphore_1</code>, mens Program 2 låser <code>semaphore_1</code> og venter på <code>semaphore_0</code>. De blokerer hinanden i et deadlock."
@@ -134,7 +151,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvilken transportlags-protokol anvender nedenstående Python script?",
-        "code": "from socket import *\nport = 14201\nserver_ip = 'localhost'\nsocket = socket(AF_INET, SOCK_STREAM)\nsocket.connect((server_ip, port))\nmsg = input('Indtast sætning med små bogstaver:')\nsocket.sendto(bytes(msg, \"utf-8\"), (server_ip, port))\nmodified_msg, _ = socket.recvfrom(1024)\nprint(modified_msg.decode())\nsocket.close()",
+        "codeBlocks": [
+            {
+                "title": "Python client",
+                "language": "python",
+                "code": "from socket import *\nport = 14201\nserver_ip = 'localhost'\nsocket = socket(AF_INET, SOCK_STREAM)\nsocket.connect((server_ip, port))\nmsg = input('Indtast sætning med små bogstaver:')\nsocket.sendto(bytes(msg, \"utf-8\"), (server_ip, port))\nmodified_msg, _ = socket.recvfrom(1024)\nprint(modified_msg.decode())\nsocket.close()"
+            }
+        ],
         "options": ["TCP", "UDP", "HTTP", "SMTP"],
         "correct_option": 0,
         "explanation": "<code>SOCK_STREAM</code> bruges til TCP-sockets (mens <code>SOCK_DGRAM</code> bruges til UDP)."
@@ -164,7 +187,34 @@
         "weight": 1,
         "type": "multi_select",
         "text": "Den formelle definition på en algoritme er: <i>\"An algorithm is an ordered set of unambiguous, executable steps that defines a terminating process\"</i>. Hvilke(t) af disse Python-programmer overholder definitionen?",
-        "code": "Program 1:\nx = 7\nwhile x != 2:\n    x = x + 1\n\nProgram 2:\nx = 7\nwhile x != 2:\n    x = x - 1\n\nProgram 3:\nx = 7\nwhile x != 2:\n    x = x + x\n\nProgram 4:\nx = 7\nwhile x != 2:\n    x = 2 + x\n\nProgram 5:\nx = x\nwhile x != 2:\n    x = x + 1",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Program 1",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x + 1"
+            },
+            {
+                "title": "Program 2",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x - 1"
+            },
+            {
+                "title": "Program 3",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = x + x"
+            },
+            {
+                "title": "Program 4",
+                "language": "python",
+                "code": "x = 7\nwhile x != 2:\n    x = 2 + x"
+            },
+            {
+                "title": "Program 5",
+                "language": "python",
+                "code": "x = x\nwhile x != 2:\n    x = x + 1"
+            }
+        ],
         "options": [
             "Program 1",
             "Program 2",
@@ -200,7 +250,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Herunder ses pseudokoden for sequential search. Hvad er algoritmens termination condition?",
-        "code": "1 def Search(List, TargetValue):\n2     if (List is empty):\n3         return \"Search failed\"\n4     else:\n5         Select the first entry in List to be TestEntry\n6         while (TargetValue > TestEntry and entries remain):\n7             Select the next entry in List as TestEntry\n8         if (TargetValue == TestEntry):\n9             return \"Search found TargetValue\"\n10        else:\n11            return \"Reached end of List. TargetValue is not in List.\"",
+        "codeBlocks": [
+            {
+                "title": "Sequential search",
+                "language": "pseudocode",
+                "code": "def Search(List, TargetValue):\n    if (List is empty):\n        return \"Search failed\"\n    else:\n        Select the first entry in List to be TestEntry\n        while (TargetValue > TestEntry and entries remain):\n            Select the next entry in List as TestEntry\n        if (TargetValue == TestEntry):\n            return \"Search found TargetValue\"\n        else:\n            return \"Reached end of List. TargetValue is not in List.\""
+            }
+        ],
         "options": [
             "<code>TargetValue > TestEntry and entries remain</code>",
             "<code>TargetValue <= TestEntry or no entries remain</code>",
@@ -230,7 +286,29 @@
         "weight": 1,
         "type": "multi_select",
         "text": "Hvilke 2 af disse algoritmer er den samme, blot repræsenteret forskelligt?",
-        "code": "A)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         report that the search failed\n4     else:\n5         TestEntry = \"middle\" entry in List\n6         if (TargetValue == TestEntry):\n7             report that the search succeeded\n8         if (TargetValue < TestEntry):\n9             Sublist = portion of List preceding TestEntry\n10            Search(Sublist, TargetValue)\n11        if (TargetValue > TestEntry):\n12            Sublist = portion of List following TestEntry\n13            Search(Sublist, TargetValue)\n\nB)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         report that the search failed\n4     else:\n5         Sublist = List\n6         TestEntry = \"middle\" entry in Sublist\n7         while (TestEntry != TargetValue and Sublist is not empty):\n8             TestEntry = \"middle\" entry in Sublist\n9             if (TargetValue == TestEntry):\n10                report that the search succeeded\n11            if (TargetValue < TestEntry):\n12                Sublist = portion of Sublist preceding TestEntry\n13            if (TargetValue > TestEntry):\n14                Sublist = portion of Sublist following TestEntry\n\nC)\ndef Sort(List):\n    N = 2\n    while (N <= length of List):\n        Pivot = Nth entry in List\n        Remove Nth entry leaving a hole in List\n        while (there is an Entry above the hole and Entry > Pivot):\n            Move Entry down into the hole leaving a hole above Entry\n        Move Pivot into the hole\n        N = N + 1\n\nD)\n1 def Search(List, TargetValue):\n2     if (List is empty):\n3         return \"Search failed\"\n4     else:\n5         Select the first entry in List to be TestEntry\n6         while (TargetValue > TestEntry and entries remain):\n7             Select the next entry in List as TestEntry\n8         if (TargetValue == TestEntry):\n9             return \"Search found TargetValue\"\n10        else:\n11            return \"Reached end of List. TargetValue is not in List.\"",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Algoritme A",
+                "language": "pseudocode",
+                "code": "def Search(List, TargetValue):\n    if (List is empty):\n        report that the search failed\n    else:\n        TestEntry = \"middle\" entry in List\n        if (TargetValue == TestEntry):\n            report that the search succeeded\n        if (TargetValue < TestEntry):\n            Sublist = portion of List preceding TestEntry\n            Search(Sublist, TargetValue)\n        if (TargetValue > TestEntry):\n            Sublist = portion of List following TestEntry\n            Search(Sublist, TargetValue)"
+            },
+            {
+                "title": "Algoritme B",
+                "language": "pseudocode",
+                "code": "def Search(List, TargetValue):\n    if (List is empty):\n        report that the search failed\n    else:\n        Sublist = List\n        TestEntry = \"middle\" entry in Sublist\n        while (TestEntry != TargetValue and Sublist is not empty):\n            TestEntry = \"middle\" entry in Sublist\n            if (TargetValue == TestEntry):\n                report that the search succeeded\n            if (TargetValue < TestEntry):\n                Sublist = portion of Sublist preceding TestEntry\n            if (TargetValue > TestEntry):\n                Sublist = portion of Sublist following TestEntry"
+            },
+            {
+                "title": "Algoritme C",
+                "language": "pseudocode",
+                "code": "def Sort(List):\n    N = 2\n    while (N <= length of List):\n        Pivot = Nth entry in List\n        Remove Nth entry leaving a hole in List\n        while (there is an Entry above the hole and Entry > Pivot):\n            Move Entry down into the hole leaving a hole above Entry\n        Move Pivot into the hole\n        N = N + 1"
+            },
+            {
+                "title": "Algoritme D",
+                "language": "pseudocode",
+                "code": "def Search(List, TargetValue):\n    if (List is empty):\n        return \"Search failed\"\n    else:\n        Select the first entry in List to be TestEntry\n        while (TargetValue > TestEntry and entries remain):\n            Select the next entry in List as TestEntry\n        if (TargetValue == TestEntry):\n            return \"Search found TargetValue\"\n        else:\n            return \"Reached end of List. TargetValue is not in List.\""
+            }
+        ],
         "options": ["Algoritme A", "Algoritme B", "Algoritme C", "Algoritme D"],
         "correct_options": [0, 1],
         "explanation": "Både A og B er binary search: A er den rekursive version, og B er den iterative version med en <code>while</code>-løkke. C er insertion sort, og D er sequential search."

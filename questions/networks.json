@@ -62,7 +62,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvilken transportlags-protokol anvender nedenstående Python script?",
-        "code": "from socket import *\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect(('localhost', 14201))",
+        "codeBlocks": [
+            {
+                "title": "Python client",
+                "language": "python",
+                "code": "from socket import *\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect(('localhost', 14201))"
+            }
+        ],
         "options": ["TCP", "UDP", "HTTP", "SMTP"],
         "correct_option": 0,
         "explanation": "<code>SOCK_STREAM</code> angiver, at der oprettes en TCP-socket (hvorimod <code>SOCK_DGRAM</code> bruges til UDP)."
@@ -109,7 +115,13 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Udfyld den manglende konstant i Python-koden for at oprette en UDP-socket over IPv4.",
-        "code": "from socket import *\nserverSocket = socket(AF_INET, [__________])\nserverSocket.bind(('', 12000))",
+        "codeBlocks": [
+            {
+                "title": "Python server",
+                "language": "python",
+                "code": "from socket import *\nserverSocket = socket(AF_INET, [__________])\nserverSocket.bind(('', 12000))"
+            }
+        ],
         "boxes": ["Socket type"],
         "correct_values": ["SOCK_DGRAM"],
         "explanation": "<code>SOCK_DGRAM</code> (datagram) bruges til forbindelsesløse UDP-sockets, mens <code>SOCK_STREAM</code> bruges til TCP."

@@ -66,6 +66,208 @@
         return appendFormattedText(node, text);
     }
 
+    const HIGHLIGHT_KEYWORDS = {
+        python: new Set([
+            "def",
+            "return",
+            "if",
+            "elif",
+            "else",
+            "while",
+            "for",
+            "in",
+            "and",
+            "or",
+            "not",
+            "True",
+            "False",
+            "None",
+            "break",
+            "continue",
+            "pass",
+            "import",
+            "from",
+            "as",
+            "class",
+        ]),
+        pseudocode: new Set([
+            "def",
+            "function",
+            "procedure",
+            "return",
+            "if",
+            "then",
+            "else",
+            "elseif",
+            "while",
+            "do",
+            "for",
+            "to",
+            "repeat",
+            "until",
+            "and",
+            "or",
+            "not",
+            "true",
+            "false",
+        ]),
+        vole: new Set([
+            "LOAD",
+            "STORE",
+            "MOVE",
+            "ADDI",
+            "ADDF",
+            "OR",
+            "AND",
+            "XOR",
+            "ROT",
+            "JMP",
+            "HALT",
+        ]),
+    };
+
+    const HIGHLIGHT_BUILTINS = {
+        python: new Set([
+            "print",
+            "len",
+            "range",
+            "min",
+            "max",
+            "int",
+            "str",
+            "float",
+            "bool",
+            "list",
+            "dict",
+            "set",
+            "abs",
+            "sum",
+        ]),
+    };
+
+    function appendHighlightedCode(codeEl, codeStr, language) {
+        const lang = String(language || "text").toLowerCase();
+        if (lang === "text" || lang === "plain" || !HIGHLIGHT_KEYWORDS[lang]) {
+            codeEl.textContent = codeStr;
+            return;
+        }
+
+        const keywords = HIGHLIGHT_KEYWORDS[lang];
+        const builtins = HIGHLIGHT_BUILTINS[lang] || new Set();
+
+        // Sikker regex-tokenizer: kommentarer, strenge, tal, hex/VOLE-koder, ord
+        const tokenPattern =
+            lang === "vole"
+                ? /(;[^\n]*|#[^\n]*)|(\b[0-9A-Fa-f]{4}\b)|(\bR[0-9A-Fa-f]\b)|(\b0x[0-9A-Fa-f]+\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g
+                : /(#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = tokenPattern.exec(codeStr)) !== null) {
+            if (match.index > lastIndex) {
+                frag.appendChild(
+                    document.createTextNode(
+                        codeStr.slice(lastIndex, match.index),
+                    ),
+                );
+            }
+
+            const token = match[0];
+            let cls = null;
+
+            if (match[1]) {
+                cls = "tok-comment";
+            } else if (lang === "vole") {
+                if (match[2] || match[4]) cls = "tok-number";
+                else if (match[3]) cls = "tok-builtin";
+                else if (keywords.has(token.toUpperCase())) cls = "tok-keyword";
+            } else {
+                if (match[2]) {
+                    cls = "tok-string";
+                } else if (match[3]) {
+                    cls = "tok-number";
+                } else if (match[4]) {
+                    if (keywords.has(token)) {
+                        cls = "tok-keyword";
+                    } else if (builtins.has(token)) {
+                        cls = "tok-builtin";
+                    }
+                }
+            }
+
+            if (cls) {
+                const span = document.createElement("span");
+                span.className = cls;
+                span.textContent = token;
+                frag.appendChild(span);
+            } else {
+                frag.appendChild(document.createTextNode(token));
+            }
+
+            lastIndex = tokenPattern.lastIndex;
+        }
+
+        if (lastIndex < codeStr.length) {
+            frag.appendChild(document.createTextNode(codeStr.slice(lastIndex)));
+        }
+
+        codeEl.appendChild(frag);
+    }
+
+    function normalizeCodeBlocks(q) {
+        if (Array.isArray(q.codeBlocks) && q.codeBlocks.length > 0) {
+            return q.codeBlocks;
+        }
+        if (typeof q.code === "string" && q.code.length > 0) {
+            return [{ code: q.code }];
+        }
+        return [];
+    }
+
+    function renderCodeSection(q) {
+        const blocks = normalizeCodeBlocks(q);
+        if (blocks.length === 0) return null;
+
+        const layout = q.codeLayout === "grid" ? "grid" : "stack";
+        const wrapper = el("div", `code-blocks-container is-${layout}`);
+
+        blocks.forEach((block) => {
+            const card = el("div", "code-block-card");
+
+            if (block.title || block.language) {
+                const header = el("div", "code-block-header");
+                header.appendChild(
+                    el("span", "code-block-title", block.title || ""),
+                );
+                if (block.language) {
+                    header.appendChild(
+                        el("span", "code-block-lang", block.language),
+                    );
+                }
+                card.appendChild(header);
+            }
+
+            const pre = el("pre", "code-block");
+            const codeEl = document.createElement("code");
+            appendHighlightedCode(codeEl, block.code, block.language);
+            pre.appendChild(codeEl);
+            card.appendChild(pre);
+            wrapper.appendChild(card);
+        });
+
+        return wrapper;
+    }
+
+    function getSearchableCodeText(q) {
+        return normalizeCodeBlocks(q)
+            .map((b) =>
+                [b.title || "", b.language || "", b.code || ""].join(" "),
+            )
+            .join(" ");
+    }
+
     function createCheckIcon(style = "light") {
         const span = document.createElement("span");
         span.className = style === "regular" ? "handbook-check" : "chip-check";
@@ -306,10 +508,9 @@
         body.innerHTML = "";
         body.appendChild(elFormatted("p", "", q.text));
 
-        if (q.code) {
-            const pre = el("pre", "code-block");
-            pre.appendChild(el("code", "", q.code));
-            body.appendChild(pre);
+        const codeSection = renderCodeSection(q);
+        if (codeSection) {
+            body.appendChild(codeSection);
         }
 
         if (q.image) {
@@ -946,6 +1147,11 @@
                     elFormatted("p", "review-question-text", q.text),
                 );
 
+                const codeSection = renderCodeSection(q);
+                if (codeSection) {
+                    body.appendChild(codeSection);
+                }
+
                 // Samlet beholder for brugersvar + korrekt svar
                 const answerBox = el("div", `review-answer-box ${cls}`);
 
@@ -1047,7 +1253,7 @@
                 q.difficulty,
                 q.type,
                 q.text,
-                q.code || "",
+                getSearchableCodeText(q),
                 q.explanation || "",
                 formatCorrectAnswer(q),
             ]
@@ -1095,10 +1301,9 @@
             card.appendChild(el("h3", "", q.title));
             card.appendChild(elFormatted("p", "", q.text));
 
-            if (q.code) {
-                const pre = el("pre", "code-block");
-                pre.appendChild(el("code", "", q.code));
-                card.appendChild(pre);
+            const codeSection = renderCodeSection(q);
+            if (codeSection) {
+                card.appendChild(codeSection);
             }
 
             if (q.image) {

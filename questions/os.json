@@ -53,7 +53,24 @@
         "weight": 2,
         "type": "mcq",
         "text": "Antag at to processer starter samtidig på hver deres CPU. Hvilke 2 programmer vil ende i en deadlock?",
-        "code": "Program 1:\n  wait(sem_0) -> user_input\n  wait(sem_1) -> score_table\n  clear(sem_0), clear(sem_1)\n\nProgram 2:\n  wait(sem_1) -> score_table\n  wait(sem_0) -> user_input\n  clear(sem_0), clear(sem_1)\n\nProgram 3:\n  wait(sem_1) -> score_table\n  clear(sem_1)",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Program 1",
+                "language": "pseudocode",
+                "code": "wait(sem_0) -> user_input\nwait(sem_1) -> score_table\nclear(sem_0), clear(sem_1)"
+            },
+            {
+                "title": "Program 2",
+                "language": "pseudocode",
+                "code": "wait(sem_1) -> score_table\nwait(sem_0) -> user_input\nclear(sem_0), clear(sem_1)"
+            },
+            {
+                "title": "Program 3",
+                "language": "pseudocode",
+                "code": "wait(sem_1) -> score_table\nclear(sem_1)"
+            }
+        ],
         "options": ["Program 1 og 2", "Program 1 og 3", "Program 2 og 3"],
         "correct_option": 0,
         "explanation": "Program 1 låser <code>sem_0</code> og venter på <code>sem_1</code>, mens Program 2 låser <code>sem_1</code> og venter på <code>sem_0</code>. De blokerer hinanden i et deadlock."

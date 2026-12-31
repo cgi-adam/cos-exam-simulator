@@ -30,7 +30,13 @@
         "weight": 1,
         "type": "mcq",
         "text": "Hvor mange bytes fylder nedenstående VOLE-program i main memory?",
-        "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000",
+        "codeBlocks": [
+            {
+                "title": "VOLE",
+                "language": "vole",
+                "code": "0x211A\n0x2236\n0xA203\n0x5712\n0xC000"
+            }
+        ],
         "options": ["8", "10", "12", "16"],
         "correct_option": 1,
         "explanation": "Hver VOLE-instruktion er på 16 bits (4 hex-cifre), hvilket svarer til 2 bytes. 5 instruktioner * 2 bytes = 10 bytes."
@@ -189,7 +195,13 @@
         "weight": 2,
         "type": "fill_blank",
         "text": "Hvad er indholdet af register 3 (i hex), når nedenstående VOLE-program stopper (rammer <code>C000</code>)?",
-        "code": "0x2105\n0x220A\n0x5312\n0xC000",
+        "codeBlocks": [
+            {
+                "title": "VOLE",
+                "language": "vole",
+                "code": "0x2105\n0x220A\n0x5312\n0xC000"
+            }
+        ],
         "boxes": ["Register 3 (2 hex-cifre, uden 0x)"],
         "correct_values": ["0F"],
         "explanation": "<code>2105</code> sætter R1 = <code>0x05</code>. <code>220A</code> sætter R2 = <code>0x0A</code> (10). <code>5312</code> lægger R1 og R2 sammen (5 + 10 = 15 = <code>0x0F</code>) og gemmer resultatet i R3."

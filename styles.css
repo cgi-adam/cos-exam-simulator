@@ -60,6 +60,13 @@
     --code-border: #cbd5e1;
     --link-color: #2563eb;
 
+    --code-header-bg: #e2e8f0;
+    --tok-keyword: #7c3aed;
+    --tok-string: #15803d;
+    --tok-number: #b45309;
+    --tok-comment: #64748b;
+    --tok-builtin: #0369a1;
+
     /* Layout & Form */
     --radius: 8px;
     --radius-sm: 6px;
@@ -120,6 +127,14 @@ body.dark-theme {
     --code-text: #e2e8f0;
     --code-border: var(--border);
     --link-color: #60a5fa;
+
+    /* Tilføj i body.dark-theme */
+    --code-header-bg: #0f172a;
+    --tok-keyword: #c4b5fd;
+    --tok-string: #86efac;
+    --tok-number: #fcd34d;
+    --tok-comment: #94a3b8;
+    --tok-builtin: #7dd3fc;
 }
 
 /* ==========================================================================
@@ -439,6 +454,89 @@ body.dark-theme .match-chip {
     padding: 0;
     border-radius: 0;
     font-size: inherit;
+}
+
+.code-blocks-container {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.85rem 0;
+}
+
+.code-blocks-container.is-stack {
+    grid-template-columns: 1fr;
+}
+
+.code-blocks-container.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+    .code-blocks-container.is-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.code-block-card {
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--code-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.code-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid var(--code-border);
+    font-size: 0.78rem;
+}
+
+.code-block-title {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.code-block-lang {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.code-block-card .code-block {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    flex: 1;
+}
+
+/* Syntax highlighting tokens */
+.tok-keyword {
+    color: var(--tok-keyword);
+    font-weight: 600;
+}
+
+.tok-string {
+    color: var(--tok-string);
+}
+
+.tok-number {
+    color: var(--tok-number);
+}
+
+.tok-comment {
+    color: var(--tok-comment);
+    font-style: italic;
+}
+
+.tok-builtin {
+    color: var(--tok-builtin);
 }
 
 .question-body :not(pre) > code,

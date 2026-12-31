@@ -109,7 +109,29 @@
         "weight": 1,
         "type": "multi_select",
         "text": "En algoritme skal definere en terminerende proces. Hvilke(t) af disse Python-programmer terminerer IKKE og overholder dermed ikke definitionen?",
-        "code": "Program 1:\nx = 10\nwhile x != 0:\n    x = x - 2\n\nProgram 2:\nx = 10\nwhile x != 0:\n    x = x - 3\n\nProgram 3:\nx = 5\nwhile x != 1:\n    x = x + 2\n\nProgram 4:\nx = 1\nwhile x != 8:\n    x = x * 2",
+        "codeLayout": "grid",
+        "codeBlocks": [
+            {
+                "title": "Program 1",
+                "language": "python",
+                "code": "x = 10\nwhile x != 0:\n    x = x - 2"
+            },
+            {
+                "title": "Program 2",
+                "language": "python",
+                "code": "x = 10\nwhile x != 0:\n    x = x - 3"
+            },
+            {
+                "title": "Program 3",
+                "language": "python",
+                "code": "x = 5\nwhile x != 1:\n    x = x + 2"
+            },
+            {
+                "title": "Program 4",
+                "language": "python",
+                "code": "x = 1\nwhile x != 8:\n    x = x * 2"
+            }
+        ],
         "options": ["Program 1", "Program 2", "Program 3", "Program 4"],
         "correct_options": [1, 2],
         "explanation": "Program 1 rammer 0 (10,8,6,4,2,0) og Program 4 rammer 8 (1,2,4,8). Program 2 springer over 0 (10,7,4,1,-2...) og Program 3 tæller kun opad fra 5, så begge kører uendeligt."
