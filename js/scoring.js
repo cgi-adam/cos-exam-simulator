@@ -74,6 +74,7 @@
     function evaluateExam(questions, answers, bonusPoints) {
         let totalWeight = 0;
         let earnedWeight = 0;
+        let correctSum = 0;
         const categoryStats = {};
         const details = [];
 
@@ -84,6 +85,7 @@
 
             totalWeight += w;
             earnedWeight += earned;
+            correctSum += ratio;
 
             if (!categoryStats[q.category]) {
                 categoryStats[q.category] = {
@@ -106,6 +108,12 @@
             });
         });
 
+        const totalQuestions = questions.length;
+        const correctCount = Math.round(correctSum * 100) / 100;
+        const percentage =
+            totalWeight > 0
+                ? Math.round((earnedWeight / totalWeight) * 100)
+                : 0;
         const examScore =
             totalWeight > 0
                 ? Math.round((earnedWeight / totalWeight) * 1000) / 10
@@ -115,6 +123,9 @@
         const grade = lookupGrade(finalTotal);
 
         return {
+            correctCount,
+            totalQuestions,
+            percentage,
             examScore,
             bonusPoints: bonus,
             finalTotal,

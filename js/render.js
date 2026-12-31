@@ -633,7 +633,8 @@
         );
         if (heading) {
             if (isWeightedPrevExam) {
-                heading.textContent = `Resultat og gennemgang (${config.paLabel})`;
+                heading.textContent =
+                    "Resultat og gennemgang — Tidligere eksamenssæt";
             } else if (isPA) {
                 heading.textContent = `PA-resultat og gennemgang${config.paLabel ? ` (${config.paLabel})` : ""}`;
             } else {
@@ -644,34 +645,56 @@
         const summary = document.getElementById("review-summary");
         summary.innerHTML = "";
 
-        const addStat = (label, value) => {
+        const addStat = (label, value, subtext) => {
             const card = el("div", "stat-card");
             card.appendChild(el("div", "stat-value", value));
             card.appendChild(el("div", "stat-label", label));
+            if (subtext) {
+                card.appendChild(el("div", "stat-subtext", subtext));
+            }
             summary.appendChild(card);
         };
 
-        if (isPA) {
+        if (isWeightedPrevExam) {
+            // 4. Tidligere eksamenssæt (prev-exam)
+            addStat(
+                "Rigtige svar",
+                `${results.correctCount} / ${results.totalQuestions}`,
+            );
+            addStat("Procent", `${results.percentage}%`);
+            addStat(
+                "Vægtede point",
+                `${results.earnedWeight} / ${results.totalWeight}`,
+            );
+        } else if (isPA) {
+            // 3. PA 1 / PA 2
             addStat(
                 "Rigtige svar",
                 `${results.correctCount} / ${results.totalQuestions}`,
             );
             addStat("Procent", `${results.percentage}%`);
             addStat("PA-score", `${results.paPoints} / 5 point`);
-        } else {
-            const showBonusAndTotal =
-                config.bonusEnabled && results.bonusPoints > 1;
-
-            addStat("Eksamensscore (0–100)", String(results.examScore));
-            if (showBonusAndTotal) {
-                addStat("PA-bonus (0–10)", `+${results.bonusPoints}`);
-                addStat("Samlet total", String(results.finalTotal));
-            }
-            addStat("7-trinskarakter", results.grade);
+        } else if (config && config.bonusEnabled && results.bonusPoints > 0) {
+            // 2. Eksamen (med PA-bonus)
+            const maxWithBonus = 100 + results.bonusPoints;
             addStat(
-                "Vægtede point",
-                `${results.earnedWeight} / ${results.totalWeight}`,
+                "Rigtige svar",
+                `${results.correctCount} / ${results.totalQuestions}`,
             );
+            addStat(
+                "Eksamensscore",
+                `${results.finalTotal} / ${maxWithBonus}`,
+                `${results.examScore} + ${results.bonusPoints} PA-bonus`,
+            );
+            addStat("7-trinskarakter", results.grade);
+        } else {
+            // 1. Eksamen (uden PA-bonus)
+            addStat(
+                "Rigtige svar",
+                `${results.correctCount} / ${results.totalQuestions}`,
+            );
+            addStat("Eksamensscore", `${results.examScore} / 100`);
+            addStat("7-trinskarakter", results.grade);
         }
 
         const catDiv = document.getElementById("review-categories");
