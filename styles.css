@@ -1775,6 +1775,12 @@ select:disabled {
     cursor: not-allowed;
 }
 
+/* Skjul tidsramme, antal, sværhedsgrad, emner og spørgsmålstyper i PA-tilstand */
+#setup-form:has(#mode-btn-pa.active) .setup-top-grid,
+#setup-form:has(#mode-btn-pa.active) .chip-section {
+    display: none;
+}
+
 @media (max-width: 720px) {
     .mode-switcher {
         grid-template-columns: 1fr;
