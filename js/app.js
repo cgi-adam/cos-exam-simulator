@@ -24,6 +24,18 @@
         return copy;
     }
 
+    function updateFreezeButton(isFrozen) {
+        const btn = document.getElementById("btn-freeze");
+        const pauseIcon = document.getElementById("freeze-icon-pause");
+        const playIcon = document.getElementById("freeze-icon-play");
+        const label = document.getElementById("freeze-label");
+
+        if (pauseIcon) pauseIcon.classList.toggle("hidden", isFrozen);
+        if (playIcon) playIcon.classList.toggle("hidden", !isFrozen);
+        if (label) label.textContent = isFrozen ? "Fortsæt" : "Frys";
+        if (btn) btn.setAttribute("aria-pressed", String(isFrozen));
+    }
+
     function showView(viewId) {
         ["view-setup", "view-exam", "view-review", "view-handbook"].forEach(
             (id) => {
@@ -35,6 +47,7 @@
 
         const inExam = viewId === "view-exam";
         const inReview = viewId === "view-review";
+        const showTopNav = !inExam && !inReview;
 
         document
             .getElementById("exam-header-controls")
@@ -42,7 +55,16 @@
         document
             .getElementById("btn-new-exam")
             .classList.toggle("hidden", !inReview);
-        document.getElementById("top-nav").classList.toggle("hidden", inExam);
+        document
+            .getElementById("header-right-divider")
+            .classList.toggle("hidden", !(inExam || inReview));
+
+        document
+            .getElementById("top-nav")
+            .classList.toggle("hidden", !showTopNav);
+        document
+            .getElementById("header-left-divider")
+            .classList.toggle("hidden", !showTopNav);
 
         document
             .getElementById("btn-nav-home")
@@ -359,9 +381,9 @@
         );
         if (st.frozen) {
             COSExam.timer.pause();
-            document
-                .getElementById("freeze-overlay")
-                .classList.remove("hidden");
+            updateFreezeButton(true);
+        } else {
+            updateFreezeButton(false);
         }
     }
 
@@ -399,7 +421,7 @@
 
     function finishExam() {
         COSExam.timer.stop();
-        document.getElementById("freeze-overlay").classList.add("hidden");
+        updateFreezeButton(false);
         const st = COSExam.state.get();
         COSExam.state.update({ status: "review", frozen: false });
         COSExam.state.clearSaved();
@@ -776,22 +798,16 @@
         });
 
         document.getElementById("btn-freeze").addEventListener("click", () => {
-            COSExam.timer.pause();
-            COSExam.state.update({ frozen: true });
-            document
-                .getElementById("freeze-overlay")
-                .classList.remove("hidden");
-        });
-
-        document
-            .getElementById("btn-unfreeze")
-            .addEventListener("click", () => {
-                COSExam.state.update({ frozen: false });
-                document
-                    .getElementById("freeze-overlay")
-                    .classList.add("hidden");
+            const st = COSExam.state.get();
+            const nextFrozen = !st.frozen;
+            if (nextFrozen) {
+                COSExam.timer.pause();
+            } else {
                 COSExam.timer.resume();
-            });
+            }
+            COSExam.state.update({ frozen: nextFrozen });
+            updateFreezeButton(nextFrozen);
+        });
 
         document
             .getElementById("btn-end-exam")
