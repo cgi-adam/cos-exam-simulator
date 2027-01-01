@@ -59,6 +59,28 @@
                     </div>
 
                     <button
+                        id="btn-new-exam"
+                        class="btn btn-secondary action-btn-inline hidden"
+                        type="button"
+                    >
+                        <svg
+                            viewBox="0 0 16 16"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M10 3.5 5.5 8 10 12.5" />
+                            <path d="M5.5 8h7" />
+                        </svg>
+                        <span>Tilbage</span>
+                    </button>
+
+                    <button
                         id="theme-toggle"
                         class="nav-btn theme-toggle-btn"
                         type="button"
@@ -596,27 +618,77 @@
 
             <!-- ==================== VISNING 3: GENNEMGANG ==================== -->
             <section id="view-review" class="view hidden">
-                <div class="card">
+                <div class="card results-section">
                     <div class="review-header">
-                        <h2>Eksamensresultat og gennemgang</h2>
-                        <button
-                            id="btn-new-exam"
-                            class="btn btn-primary"
-                            type="button"
-                        >
-                            Tilbage til opsætning
-                        </button>
+                        <div>
+                            <h2>Eksamensresultat og gennemgang</h2>
+                            <p class="hint">
+                                Oversigt over din score, fordeling pr. emne og
+                                detaljeret gennemgang af alle spørgsmål.
+                            </p>
+                        </div>
+                        <div class="review-header-actions">
+                            <button
+                                id="btn-review-pdf"
+                                class="btn btn-secondary action-btn-inline"
+                                type="button"
+                            >
+                                <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    />
+                                </svg>
+                                <span>Download som PDF</span>
+                            </button>
+                            <button
+                                id="btn-review-html"
+                                class="btn btn-primary action-btn-inline"
+                                type="button"
+                            >
+                                <svg
+                                    viewBox="0 0 16 16"
+                                    width="15"
+                                    height="15"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M8 2v8.5M4.5 7 8 10.5 11.5 7" />
+                                    <path
+                                        d="M2.5 12.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"
+                                    />
+                                </svg>
+                                <span>Download som HTML</span>
+                            </button>
+                        </div>
                     </div>
                     <div id="review-summary" class="summary-grid"></div>
                 </div>
 
-                <div class="card">
+                <div class="card results-section">
                     <h3>Fordeling pr. emne</h3>
                     <div id="review-categories"></div>
                 </div>
 
-                <div class="card">
+                <div class="card results-section">
                     <h3>Gennemgang af hvert spørgsmål</h3>
+                    <p class="hint section-subtitle">
+                        Klik på et spørgsmål for at folde dit svar, facit og
+                        forklaring ud.
+                    </p>
                     <div id="review-controls" class="review-controls"></div>
                     <div id="review-questions" class="review-list"></div>
                 </div>
@@ -638,18 +710,31 @@
                                 <code>Ctrl+F</code>.
                             </p>
                         </div>
-                        <div
-                            style="display: flex; gap: 0.5rem; flex-wrap: wrap"
-                        >
+                        <div class="review-header-actions">
                             <button
-                                id="btn-handbook-html"
+                                id="btn-handbook-pdf"
                                 class="btn btn-secondary handbook-pdf-btn"
                                 type="button"
                             >
-                                <span>Download som HTML</span>
+                                <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    />
+                                </svg>
+                                <span>Download som PDF</span>
                             </button>
                             <button
-                                id="btn-handbook-pdf"
+                                id="btn-handbook-html"
                                 class="btn btn-primary handbook-pdf-btn"
                                 type="button"
                             >
@@ -669,7 +754,7 @@
                                         d="M2.5 12.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"
                                     />
                                 </svg>
-                                <span>Download som PDF</span>
+                                <span>Download som HTML</span>
                             </button>
                         </div>
                     </div>

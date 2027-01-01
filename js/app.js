@@ -34,9 +34,14 @@
         );
 
         const inExam = viewId === "view-exam";
+        const inReview = viewId === "view-review";
+
         document
             .getElementById("exam-header-controls")
             .classList.toggle("hidden", !inExam);
+        document
+            .getElementById("btn-new-exam")
+            .classList.toggle("hidden", !inReview);
         document.getElementById("top-nav").classList.toggle("hidden", inExam);
 
         document
@@ -814,6 +819,22 @@
                 showView("view-setup");
                 updateAvailableHint();
             });
+
+        const reviewPdfBtn = document.getElementById("btn-review-pdf");
+        if (reviewPdfBtn) {
+            reviewPdfBtn.addEventListener("click", () => {
+                window.print();
+            });
+        }
+
+        const reviewHtmlBtn = document.getElementById("btn-review-html");
+        if (reviewHtmlBtn) {
+            reviewHtmlBtn.addEventListener("click", () => {
+                console.info(
+                    "HTML-eksport af eksamensresultat kan implementeres her.",
+                );
+            });
+        }
     }
 
     async function init() {

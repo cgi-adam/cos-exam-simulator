@@ -711,7 +711,7 @@ body.dark-theme .handbook-answer :not(pre) > code {
 .review-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     flex-wrap: wrap;
 }
@@ -2313,4 +2313,186 @@ body.dark-theme .ordering-item {
         max-height: 220pt;
         object-fit: contain;
     }
+}
+/* ==========================================================================
+   RESULTATMENU & KNAPPER (OPDATERET DESIGN)
+   ========================================================================== */
+.results-section {
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+}
+
+.results-section h3 {
+    margin: 0 0 0.2rem;
+}
+
+.section-subtitle {
+    margin: 0 0 0.5rem;
+}
+
+.review-header .hint {
+    margin: 0.25rem 0 0;
+}
+
+.review-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.action-btn-inline,
+.handbook-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    min-height: 38px;
+    flex-shrink: 0;
+}
+
+/* KPI-kort */
+.stat-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+
+/* Tabel: Fordeling pr. emne */
+.review-table th,
+.review-table td {
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.review-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.score-mono {
+    font-family: "Lilex", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.precision-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.precision-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    overflow: hidden;
+}
+
+.precision-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+}
+
+.precision-pct {
+    min-width: 2.75rem;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Filter-bjælke på én linje */
+.review-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.review-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 1.25rem;
+    background: var(--border-subtle);
+}
+
+.review-category-select {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.86rem;
+}
+
+/* Opdaterede spørgsmålskort */
+.review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.q-num-pill {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    color: var(--primary-text);
+}
+
+.review-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 1rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.review-question-text {
+    margin: 0.75rem 0 0;
+    font-size: 0.94rem;
+}
+
+.explanation {
+    margin-top: 0;
+}
+
+/* Placering af header-knapper i Resultatmenuen */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Kolonnebredder i "Fordeling pr. emne"-tabellen */
+.review-table th:nth-child(1),
+.review-table td:nth-child(1) {
+    width: 28%;
+}
+
+.review-table th:nth-child(2),
+.review-table td:nth-child(2),
+.review-table th:nth-child(3),
+.review-table td:nth-child(3) {
+    width: 15%;
+    white-space: nowrap;
+}
+
+.review-table th:nth-child(4),
+.review-table td:nth-child(4) {
+    width: 42%;
 }

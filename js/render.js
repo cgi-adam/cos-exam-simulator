@@ -857,7 +857,6 @@
         };
 
         if (isWeightedPrevExam) {
-            // 4. Tidligere eksamenssæt (prev-exam)
             addStat(
                 "Rigtige svar",
                 `${results.correctCount} / ${results.totalQuestions}`,
@@ -868,7 +867,6 @@
                 `${results.earnedWeight} / ${results.totalWeight}`,
             );
         } else if (isPA) {
-            // 3. PA 1 / PA 2
             addStat(
                 "Rigtige svar",
                 `${results.correctCount} / ${results.totalQuestions}`,
@@ -876,7 +874,6 @@
             addStat("Procent", `${results.percentage}%`);
             addStat("PA-score", `${results.paPoints} / 5 point`);
         } else if (config && config.bonusEnabled && results.bonusPoints > 0) {
-            // 2. Eksamen (med PA-bonus)
             const maxWithBonus = 100 + results.bonusPoints;
             addStat(
                 "Rigtige svar",
@@ -888,7 +885,6 @@
             );
             addStat("7-trinskarakter", results.grade);
         } else {
-            // 1. Eksamen (uden PA-bonus)
             addStat(
                 "Rigtige svar",
                 `${results.correctCount} / ${results.totalQuestions}`,
@@ -930,11 +926,22 @@
             tr.appendChild(
                 el(
                     "td",
-                    "",
+                    "score-mono",
                     `${Math.round(c.earned * 100) / 100} / ${c.total}`,
                 ),
             );
-            tr.appendChild(el("td", "", `${pct}%`));
+            const precisionTd = el("td");
+            const barWrap = el("div", "precision-bar-wrap");
+            const track = el("div", "precision-track");
+            const fill = el("div", "precision-fill");
+            fill.style.width = `${pct}%`;
+            track.appendChild(fill);
+            barWrap.appendChild(track);
+            barWrap.appendChild(
+                el("span", "precision-pct score-mono", `${pct}%`),
+            );
+            precisionTd.appendChild(barWrap);
+            tr.appendChild(precisionTd);
             tbody.appendChild(tr);
         });
         table.appendChild(tbody);
@@ -943,14 +950,13 @@
         const controls = document.getElementById("review-controls");
         const list = document.getElementById("review-questions");
 
-        // Delvist korrekte (ratio > 0) hører under "Kun rigtige"
         const correctCount = results.details.filter((d) => d.ratio > 0).length;
         const incorrectCount = results.details.length - correctCount;
 
         const filterState = {
-            status: "all", // "all" | "correct" | "incorrect"
+            status: "all",
             category: "all",
-            expanded: new Set(), // Kollapset som standard
+            expanded: new Set(),
         };
 
         const reviewCategories = sortCategories(
@@ -980,7 +986,8 @@
             if (!controls) return;
             controls.innerHTML = "";
 
-            const topRow = el("div", "review-toolbar-top");
+            const toolbar = el("div", "review-toolbar");
+            const leftGroup = el("div", "review-toolbar-left");
             const chipGroup = el("div", "review-filter-chips");
 
             const filterDefs = [
@@ -1020,6 +1027,32 @@
                 chipGroup.appendChild(btn);
             });
 
+            const divider = el("span", "toolbar-divider");
+            divider.setAttribute("aria-hidden", "true");
+
+            const select = document.createElement("select");
+            select.id = "review-category-filter";
+            select.className = "review-category-select";
+            select.setAttribute("aria-label", "Filtrér efter emne");
+
+            const allOpt = el("option", "", "Alle emner");
+            allOpt.value = "all";
+            select.appendChild(allOpt);
+            reviewCategories.forEach((cat) => {
+                const opt = el("option", "", getCategoryLabel(cat));
+                opt.value = cat;
+                select.appendChild(opt);
+            });
+            select.value = filterState.category;
+            select.addEventListener("change", (e) => {
+                filterState.category = e.target.value;
+                renderReviewList();
+            });
+
+            leftGroup.appendChild(chipGroup);
+            leftGroup.appendChild(divider);
+            leftGroup.appendChild(select);
+
             const expandActions = el("div", "review-expand-actions");
             const btnExpandAll = el("button", "filter-chip", "+ Udvid alle");
             btnExpandAll.type = "button";
@@ -1044,33 +1077,9 @@
             expandActions.appendChild(btnExpandAll);
             expandActions.appendChild(btnCollapseAll);
 
-            topRow.appendChild(chipGroup);
-            topRow.appendChild(expandActions);
-            controls.appendChild(topRow);
-
-            const bottomRow = el("div", "review-toolbar-bottom");
-            const label = el("label", "", "Filtrér efter emne:");
-            label.setAttribute("for", "review-category-filter");
-            const select = document.createElement("select");
-            select.id = "review-category-filter";
-
-            const allOpt = el("option", "", "Alle emner");
-            allOpt.value = "all";
-            select.appendChild(allOpt);
-            reviewCategories.forEach((cat) => {
-                const opt = el("option", "", getCategoryLabel(cat));
-                opt.value = cat;
-                select.appendChild(opt);
-            });
-            select.value = filterState.category;
-            select.addEventListener("change", (e) => {
-                filterState.category = e.target.value;
-                renderReviewList();
-            });
-
-            bottomRow.appendChild(label);
-            bottomRow.appendChild(select);
-            controls.appendChild(bottomRow);
+            toolbar.appendChild(leftGroup);
+            toolbar.appendChild(expandActions);
+            controls.appendChild(toolbar);
         }
 
         function renderReviewList() {
@@ -1104,20 +1113,22 @@
                     `review-item ${cls}${isOpen ? " open" : ""}`,
                 );
 
-                // Kollapsbar header
                 const header = el("button", "review-item-header");
                 header.type = "button";
                 header.setAttribute("aria-expanded", String(isOpen));
 
                 const titleRow = el("div", "review-item-title-row");
-                titleRow.appendChild(
-                    el("span", "review-item-title", `Q${idx + 1}: ${q.title}`),
-                );
+                titleRow.appendChild(el("span", "q-num-pill", `Q${idx + 1}`));
+                titleRow.appendChild(el("span", "review-item-title", q.title));
 
+                const scoreIcon =
+                    cls === "incorrect"
+                        ? "cross"
+                        : cls === "partial"
+                          ? "warning"
+                          : "check";
                 const scorePill = el("span", `review-pill review-pill-${cls}`);
-                scorePill.appendChild(
-                    createIconSpan(cls === "incorrect" ? "cross" : "check"),
-                );
+                scorePill.appendChild(createIconSpan(scoreIcon));
                 scorePill.appendChild(
                     document.createTextNode(
                         `${earnedRounded} / ${item.weight} point`,
@@ -1138,7 +1149,6 @@
                     createIconSpan("chevronDown", "review-chevron"),
                 );
 
-                // Indhold (kollapset som standard)
                 const body = el(
                     "div",
                     `review-item-body${isOpen ? "" : " hidden"}`,
@@ -1152,7 +1162,6 @@
                     body.appendChild(codeSection);
                 }
 
-                // Samlet beholder for brugersvar + korrekt svar
                 const answerBox = el("div", `review-answer-box ${cls}`);
 
                 if (q.type === "drag_match") {
@@ -1188,7 +1197,6 @@
 
                 body.appendChild(answerBox);
 
-                // Forklaring med (i)-ikon
                 if (q.explanation) {
                     const exp = el("div", "explanation explanation-row");
                     exp.appendChild(createIconSpan("info", "explanation-icon"));
