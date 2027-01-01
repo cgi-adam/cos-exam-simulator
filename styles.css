@@ -2496,3 +2496,8 @@ body.dark-theme .ordering-item {
 .review-table td:nth-child(4) {
     width: 42%;
 }
+
+.setup-watermark {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1rem 3.5rem;
+}
