@@ -1975,6 +1975,10 @@ body.dark-theme .review-item {
     font-style: italic;
 }
 
+.handbook-item .explanation {
+    margin-top: 0.75rem;
+}
+
 /* Kompakt visning */
 #handbook-list.is-compact .handbook-item {
     padding: 1rem;
