@@ -2495,3 +2495,28 @@ body.dark-theme .ordering-item {
         object-fit: contain;
     }
 }
+
+@media (hover: hover) and (pointer: fine) {
+    #q-body .option-list {
+        counter-reset: opt-key;
+    }
+
+    #q-body .option-item {
+        counter-increment: opt-key;
+    }
+
+    #q-body .option-item::after {
+        content: counter(opt-key);
+        margin-left: auto;
+        padding: 0.05rem 0.4rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface-alt);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.4;
+        flex-shrink: 0;
+    }
+}

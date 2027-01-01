@@ -865,6 +865,10 @@
         }
         bindEvents();
 
+        if (COSExam.shortcuts && typeof COSExam.shortcuts.init === "function") {
+            COSExam.shortcuts.init();
+        }
+
         if (COSExam.state.loadSaved()) {
             document.getElementById("resume-banner").classList.remove("hidden");
         }
