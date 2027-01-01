@@ -21,6 +21,15 @@
         return `${countText} · Emne: ${catText} · Sværhedsgrad: ${diffText} · Eksporteret ${dateStr}`;
     }
 
+    function getReviewMetaText() {
+        const dateStr = new Date().toLocaleDateString("da-DK", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+        });
+        return `Eksporteret ${dateStr}`;
+    }
+
     function exportHandbookToPDF() {
         const originalTitle = document.title;
         const subtitle = document.getElementById("handbook-print-meta");
@@ -30,6 +39,16 @@
         }
 
         document.title = "SDU-COS-Spoergsmaalshaandbog";
+        window.print();
+
+        setTimeout(() => {
+            document.title = originalTitle;
+        }, 200);
+    }
+
+    function exportReviewToPDF() {
+        const originalTitle = document.title;
+        document.title = "SDU-COS-Eksamensresultat";
         window.print();
 
         setTimeout(() => {
@@ -109,35 +128,14 @@
         return "";
     }
 
-    async function exportHandbookToHTML() {
-        const listEl = document.getElementById("handbook-list");
-        if (!listEl) return;
-
-        // Klon nuværende spørgsmålsliste, så vi ikke rører den aktive side
-        const clone = listEl.cloneNode(true);
-
-        // Konvertér alle billeder til Base64, så filen er 100% standalone
-        const liveImgs = Array.from(listEl.querySelectorAll("img"));
-        const clonedImgs = Array.from(clone.querySelectorAll("img"));
-        await Promise.all(
-            liveImgs.map(async (liveImg, idx) => {
-                const dataUrl = await imageElementToDataUrl(liveImg);
-                if (dataUrl && clonedImgs[idx]) {
-                    clonedImgs[idx].setAttribute("src", dataUrl);
-                }
-            }),
-        );
-
-        const cssText = await collectStylesCss();
+    function downloadHtmlFile(filename, title, metaText, contentHtml, cssText) {
         const isDark = document.body.classList.contains("dark-theme");
-        const metaText = getHandbookMetaText();
-
         const html = `<!doctype html>
 <html lang="da">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SDU COS — Spørgsmålshåndbog</title>
+    <title>${title}</title>
     <style>
 ${cssText}
 /* Ekstra standalone-justering */
@@ -160,11 +158,11 @@ ${cssText}
 </head>
 <body class="${isDark ? "dark-theme" : ""}">
     <header class="export-header">
-        <h1>SDU COS — Spørgsmålshåndbog</h1>
+        <h1>${title}</h1>
         <p>${metaText}</p>
     </header>
     <main class="container" style="margin-top: 0;">
-        ${clone.outerHTML}
+        ${contentHtml}
     </main>
 </body>
 </html>`;
@@ -173,12 +171,93 @@ ${cssText}
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "SDU-COS-Spoergsmaalshaandbog.html";
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    COSExam.pdf = { exportHandbookToPDF, exportHandbookToHTML };
+    async function exportHandbookToHTML() {
+        const listEl = document.getElementById("handbook-list");
+        if (!listEl) return;
+
+        const clone = listEl.cloneNode(true);
+
+        const liveImgs = Array.from(listEl.querySelectorAll("img"));
+        const clonedImgs = Array.from(clone.querySelectorAll("img"));
+        await Promise.all(
+            liveImgs.map(async (liveImg, idx) => {
+                const dataUrl = await imageElementToDataUrl(liveImg);
+                if (dataUrl && clonedImgs[idx]) {
+                    clonedImgs[idx].setAttribute("src", dataUrl);
+                }
+            }),
+        );
+
+        const cssText = await collectStylesCss();
+        downloadHtmlFile(
+            "SDU-COS-Spoergsmaalshaandbog.html",
+            "SDU COS — Spørgsmålshåndbog",
+            getHandbookMetaText(),
+            clone.outerHTML,
+            cssText,
+        );
+    }
+
+    async function exportReviewToHTML() {
+        const reviewEl = document.getElementById("view-review");
+        if (!reviewEl) return;
+
+        const clone = reviewEl.cloneNode(true);
+        clone.classList.remove("hidden");
+
+        // Fjern interaktive knapper og filtre i den eksporterede fil
+        clone
+            .querySelectorAll(".review-header-actions, #review-controls")
+            .forEach((el) => el.remove());
+
+        // Fold alle spørgsmål ud i den eksporterede HTML, så alt kan læses offline
+        clone.querySelectorAll(".review-item").forEach((item) => {
+            item.classList.add("open");
+        });
+        clone.querySelectorAll(".review-item-body").forEach((body) => {
+            body.classList.remove("hidden");
+        });
+        clone.querySelectorAll(".review-chevron").forEach((chev) => {
+            chev.remove();
+        });
+
+        const liveImgs = Array.from(reviewEl.querySelectorAll("img"));
+        const clonedImgs = Array.from(clone.querySelectorAll("img"));
+        await Promise.all(
+            liveImgs.map(async (liveImg, idx) => {
+                const dataUrl = await imageElementToDataUrl(liveImg);
+                if (dataUrl && clonedImgs[idx]) {
+                    clonedImgs[idx].setAttribute("src", dataUrl);
+                }
+            }),
+        );
+
+        const headingEl = reviewEl.querySelector(".review-header h2");
+        const title = headingEl
+            ? headingEl.textContent.trim()
+            : "SDU COS — Eksamensresultat";
+
+        const cssText = await collectStylesCss();
+        downloadHtmlFile(
+            "SDU-COS-Eksamensresultat.html",
+            title,
+            getReviewMetaText(),
+            clone.innerHTML,
+            cssText,
+        );
+    }
+
+    COSExam.pdf = {
+        exportHandbookToPDF,
+        exportHandbookToHTML,
+        exportReviewToPDF,
+        exportReviewToHTML,
+    };
 })(window);

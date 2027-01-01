@@ -530,17 +530,9 @@
                 updateHandbookView();
             });
 
-        document
-            .getElementById("btn-handbook-pdf")
-            .addEventListener("click", () => {
-                console.info(
-                    "PDF-eksport af spørgsmålshåndbogen er planlagt til en senere opdatering.",
-                );
-            });
-
-        document
-            .getElementById("btn-handbook-pdf")
-            .addEventListener("click", () => {
+        const handbookPdfBtn = document.getElementById("btn-handbook-pdf");
+        if (handbookPdfBtn) {
+            handbookPdfBtn.addEventListener("click", () => {
                 if (
                     COSExam.pdf &&
                     typeof COSExam.pdf.exportHandbookToPDF === "function"
@@ -550,6 +542,7 @@
                     window.print();
                 }
             });
+        }
 
         const htmlExportBtn = document.getElementById("btn-handbook-html");
         if (htmlExportBtn) {
@@ -823,16 +816,26 @@
         const reviewPdfBtn = document.getElementById("btn-review-pdf");
         if (reviewPdfBtn) {
             reviewPdfBtn.addEventListener("click", () => {
-                window.print();
+                if (
+                    COSExam.pdf &&
+                    typeof COSExam.pdf.exportReviewToPDF === "function"
+                ) {
+                    COSExam.pdf.exportReviewToPDF();
+                } else {
+                    window.print();
+                }
             });
         }
 
         const reviewHtmlBtn = document.getElementById("btn-review-html");
         if (reviewHtmlBtn) {
             reviewHtmlBtn.addEventListener("click", () => {
-                console.info(
-                    "HTML-eksport af eksamensresultat kan implementeres her.",
-                );
+                if (
+                    COSExam.pdf &&
+                    typeof COSExam.pdf.exportReviewToHTML === "function"
+                ) {
+                    COSExam.pdf.exportReviewToHTML();
+                }
             });
         }
     }
