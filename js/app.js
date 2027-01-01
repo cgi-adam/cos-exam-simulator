@@ -546,6 +546,18 @@
                 }
             });
 
+        const htmlExportBtn = document.getElementById("btn-handbook-html");
+        if (htmlExportBtn) {
+            htmlExportBtn.addEventListener("click", () => {
+                if (
+                    COSExam.pdf &&
+                    typeof COSExam.pdf.exportHandbookToHTML === "function"
+                ) {
+                    COSExam.pdf.exportHandbookToHTML();
+                }
+            });
+        }
+
         async function handleFileSelection(e) {
             const files = e.target.files;
             if (!files || files.length === 0) return;
