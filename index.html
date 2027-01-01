@@ -8,86 +8,102 @@
     </head>
     <body>
         <header class="app-header">
-            <div class="header-left">
-                <h1>SDU COS Eksamenssimulator</h1>
-                <nav id="top-nav" class="top-nav" aria-label="Hovednavigation">
-                    <button
-                        id="btn-nav-home"
-                        class="nav-btn active"
-                        type="button"
+            <div class="header-inner">
+                <div class="header-left">
+                    <h1>SDU COS Eksamenssimulator</h1>
+                    <span class="header-divider" aria-hidden="true"></span>
+                    <nav
+                        id="top-nav"
+                        class="top-nav"
+                        aria-label="Hovednavigation"
                     >
-                        Hovedmenu
-                    </button>
-                    <button id="btn-nav-handbook" class="nav-btn" type="button">
-                        Håndbog
-                    </button>
-                </nav>
-            </div>
-
-            <div class="header-right">
-                <div id="exam-header-controls" class="header-controls hidden">
-                    <div id="timer-display" class="timer-display">90:00</div>
-                    <button
-                        id="btn-freeze"
-                        class="btn btn-secondary"
-                        type="button"
-                    >
-                        Frys
-                    </button>
-                    <button
-                        id="btn-end-exam"
-                        class="btn btn-danger"
-                        type="button"
-                    >
-                        Afslut eksamen
-                    </button>
+                        <button
+                            id="btn-nav-home"
+                            class="nav-btn active"
+                            type="button"
+                        >
+                            Hovedmenu
+                        </button>
+                        <button
+                            id="btn-nav-handbook"
+                            class="nav-btn"
+                            type="button"
+                        >
+                            Håndbog
+                        </button>
+                    </nav>
                 </div>
 
-                <button
-                    id="theme-toggle"
-                    class="nav-btn theme-toggle-btn"
-                    type="button"
-                    aria-label="Skift mellem lys og mørk tilstand"
-                    title="Skift tema"
-                >
-                    <svg
-                        id="moon-icon"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                <div class="header-right">
+                    <div
+                        id="exam-header-controls"
+                        class="header-controls hidden"
                     >
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                    </svg>
-                    <svg
-                        id="sun-icon"
-                        style="display: none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        <div id="timer-display" class="timer-display">
+                            90:00
+                        </div>
+                        <button
+                            id="btn-freeze"
+                            class="btn btn-secondary"
+                            type="button"
+                        >
+                            Frys
+                        </button>
+                        <button
+                            id="btn-end-exam"
+                            class="btn btn-danger"
+                            type="button"
+                        >
+                            Afslut eksamen
+                        </button>
+                    </div>
+
+                    <button
+                        id="theme-toggle"
+                        class="nav-btn theme-toggle-btn"
+                        type="button"
+                        aria-label="Skift mellem lys og mørk tilstand"
+                        title="Skift tema"
                     >
-                        <circle cx="12" cy="12" r="4" />
-                        <path d="M12 2v2" />
-                        <path d="M12 20v2" />
-                        <path d="m4.93 4.93 1.41 1.41" />
-                        <path d="m17.66 17.66 1.41 1.41" />
-                        <path d="M2 12h2" />
-                        <path d="M20 12h2" />
-                        <path d="m6.34 17.66-1.41 1.41" />
-                        <path d="m19.07 4.93-1.41 1.41" />
-                    </svg>
-                </button>
+                        <svg
+                            id="moon-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                        <svg
+                            id="sun-icon"
+                            style="display: none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.41 1.41" />
+                            <path d="m17.66 17.66 1.41 1.41" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="m6.34 17.66-1.41 1.41" />
+                            <path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -608,22 +624,46 @@
 
             <!-- ==================== VISNING 4: HÅNDBOG ==================== -->
             <section id="view-handbook" class="view hidden">
-                <div class="card">
-                    <h2>Spørgsmålshåndbog</h2>
-                    <p class="hint">
-                        Alle svar og forklaringer er udfoldet herunder til
-                        hurtig offline-opslag og søgning med
-                        <code>Ctrl+F</code>.
-                    </p>
-                    <div class="handbook-controls">
-                        <div class="form-group">
-                            <label for="handbook-category"
-                                >Filtrér efter emne</label
-                            >
-                            <select id="handbook-category">
-                                <option value="all">Alle emner</option>
-                            </select>
+                <div class="print-only-header">
+                    <h1>SDU COS — Spørgsmålshåndbog</h1>
+                    <p id="handbook-print-meta"></p>
+                </div>
+                <div class="card handbook-top-card">
+                    <div class="handbook-header-row">
+                        <div>
+                            <h2>Spørgsmålshåndbog</h2>
+                            <p class="hint">
+                                Alle svar og forklaringer er udfoldet herunder
+                                til hurtig offline-opslag og søgning med
+                                <code>Ctrl+F</code>.
+                            </p>
                         </div>
+                        <button
+                            id="btn-handbook-pdf"
+                            class="btn btn-primary handbook-pdf-btn"
+                            type="button"
+                        >
+                            <svg
+                                viewBox="0 0 16 16"
+                                width="15"
+                                height="15"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M8 2v8.5M4.5 7 8 10.5 11.5 7" />
+                                <path
+                                    d="M2.5 12.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"
+                                />
+                            </svg>
+                            <span>Download som PDF</span>
+                        </button>
+                    </div>
+
+                    <div class="handbook-controls">
                         <div class="form-group">
                             <label for="handbook-search">Hurtig søgning</label>
                             <input
@@ -632,8 +672,55 @@
                                 placeholder="Filtrér efter nøgleord, titel, kode..."
                             />
                         </div>
+                        <div class="form-group">
+                            <label for="handbook-category">Emne</label>
+                            <select id="handbook-category">
+                                <option value="all">Alle emner</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="handbook-difficulty"
+                                >Sværhedsgrad</label
+                            >
+                            <select id="handbook-difficulty">
+                                <option value="all">Alle niveauer</option>
+                                <option value="easy">Let</option>
+                                <option value="medium">Middel</option>
+                                <option value="hard">Svær</option>
+                            </select>
+                        </div>
                     </div>
-                    <div id="handbook-count" class="hint"></div>
+
+                    <div class="handbook-footer-bar">
+                        <div class="handbook-footer-left">
+                            <span id="handbook-count" class="hint"></span>
+                            <button
+                                id="btn-handbook-reset-filters"
+                                class="link-btn hidden"
+                                type="button"
+                            >
+                                Nulstil filtre
+                            </button>
+                        </div>
+                        <div class="handbook-footer-right">
+                            <button
+                                id="btn-handbook-toggle-answers"
+                                class="btn btn-secondary handbook-toggle-btn"
+                                type="button"
+                                aria-pressed="false"
+                            >
+                                Skjul svar (Selvtjek)
+                            </button>
+                            <button
+                                id="btn-handbook-toggle-compact"
+                                class="btn btn-secondary handbook-toggle-btn"
+                                type="button"
+                                aria-pressed="false"
+                            >
+                                Kompakt visning
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="handbook-list" class="handbook-list"></div>
@@ -681,7 +768,8 @@
         <script src="js/timer.js?v=5" defer></script>
         <script src="js/render.js?v=5" defer></script>
         <script src="js/theme.js?v=1" defer></script>
-        <script src="js/app.js?v=6" defer></script>
+        <script src="js/pdf.js?v=1" defer></script>
+        <script src="js/app.js?v=7" defer></script>
         <script
             data-goatcounter="https://adam02.goatcounter.com/count"
             async

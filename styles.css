@@ -14,11 +14,20 @@
     --border-subtle: #e5e7eb;
 
     /* Header */
-    --header-bg: #0f172a;
-    --header-surface: #1e293b;
-    --header-border: transparent;
-    --header-text: #cbd5e1;
-    --theme-icon-color: #e2e8f0;
+    --header-bg: #ffffff;
+    --header-surface: #f3f4f6;
+    --header-border: #e5e7eb;
+    --header-text: #4b5563;
+    --header-title: #18181b;
+    --header-divider: #e5e7eb;
+    --header-hover-bg: #f3f4f6;
+    --header-active-bg: #f3f4f6;
+    --header-active-border: #e5e7eb;
+    --header-active-text: #18181b;
+    --theme-btn-bg: #f9fafb;
+    --theme-btn-border: #e5e7eb;
+    --theme-btn-hover: #f3f4f6;
+    --theme-icon-color: #4b5563;
 
     /* Brand & Status */
     --primary: #2563eb;
@@ -68,8 +77,8 @@
     --tok-builtin: #0369a1;
 
     /* Layout & Form */
-    --radius: 8px;
-    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-sm: 8px;
     --font-sans:
         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono:
@@ -78,20 +87,33 @@
 }
 
 body.dark-theme {
-    /* Grundfarver */
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-alt: #0f172a;
-    --surface-muted: #0f172a;
-    --text: #f1f5f9;
-    --text-secondary: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #334155;
-    --border-subtle: #334155;
+    color-scheme: dark;
+
+    /* Grundfarver (Neutral Grafit / Zinc) */
+    --bg: #0f0f11;
+    --surface: #18181b;
+    --surface-alt: #121215;
+    --surface-muted: #1e1e22;
+    --text: #f4f4f5;
+    --text-secondary: #e4e4e7;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --border-subtle: #27272a;
 
     /* Header */
-    --header-bg: #020617;
-    --header-border: var(--border);
+    --header-bg: #09090b;
+    --header-surface: #1e1e22;
+    --header-text: #d4d4d8;
+    --header-title: #ffffff;
+    --header-border: rgba(255, 255, 255, 0.08);
+    --header-divider: rgba(255, 255, 255, 0.18);
+    --header-hover-bg: rgba(255, 255, 255, 0.08);
+    --header-active-bg: rgba(255, 255, 255, 0.14);
+    --header-active-border: rgba(255, 255, 255, 0.1);
+    --header-active-text: #ffffff;
+    --theme-btn-bg: rgba(255, 255, 255, 0.06);
+    --theme-btn-border: rgba(255, 255, 255, 0.1);
+    --theme-btn-hover: rgba(255, 255, 255, 0.14);
     --theme-icon-color: #facc15;
 
     /* Brand & Status */
@@ -99,37 +121,36 @@ body.dark-theme {
     --primary-hover: #2563eb;
     --primary-bg: rgba(59, 130, 246, 0.14);
     --primary-bg-strong: rgba(59, 130, 246, 0.22);
-    --primary-border: #60a5fa;
-    --primary-border-subtle: var(--border);
-    --primary-text: #bfdbfe;
+    --primary-border: rgba(96, 165, 250, 0.4);
+    --primary-border-subtle: #3f3f46;
+    --primary-text: #93c5fd;
 
     --error-bg: rgba(220, 38, 38, 0.18);
-    --error-bg-soft: rgba(220, 38, 38, 0.18);
-    --error-border: #dc2626;
+    --error-bg-soft: rgba(220, 38, 38, 0.14);
+    --error-border: rgba(248, 113, 113, 0.38);
     --error-text: #fca5a5;
 
-    --success-bg: rgba(22, 163, 74, 0.18);
-    --success-bg-soft: rgba(22, 163, 74, 0.18);
-    --success-border: #16a34a;
-    --success-border-soft: #16a34a;
-    --success-text: #86efac;
+    --success-bg: rgba(16, 185, 129, 0.12);
+    --success-bg-soft: rgba(16, 185, 129, 0.12);
+    --success-border: rgba(16, 185, 129, 0.35);
+    --success-border-soft: rgba(16, 185, 129, 0.35);
+    --success-text: #6ee7b7;
 
-    --warning-bg: rgba(217, 119, 6, 0.18);
-    --warning-bg-soft: rgba(217, 119, 6, 0.18);
-    --warning-border: #d97706;
+    --warning-bg: rgba(217, 119, 6, 0.16);
+    --warning-bg-soft: rgba(217, 119, 6, 0.14);
+    --warning-border: rgba(251, 191, 36, 0.35);
     --warning-text: #fde68a;
 
-    /* Komponenter */
-    --switch-track: #475569;
-    --focus-outline: #f8fafc;
-    --code-bg: #020617;
-    --code-inline-bg: #020617;
-    --code-text: #e2e8f0;
-    --code-border: var(--border);
+    /* Komponenter & Kode */
+    --switch-track: #3f3f46;
+    --focus-outline: #f4f4f5;
+    --code-bg: #0c0c0e;
+    --code-inline-bg: #1e1e22;
+    --code-text: #e4e4e7;
+    --code-border: #27272a;
+    --code-header-bg: #1e1e22;
     --link-color: #60a5fa;
 
-    /* Tilføj i body.dark-theme */
-    --code-header-bg: #0f172a;
     --tok-keyword: #c4b5fd;
     --tok-string: #86efac;
     --tok-number: #fcd34d;
@@ -238,15 +259,20 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    color: var(--header-title);
+}
+
+.header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.65rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
-    padding: 0.75rem 1.5rem;
-    background: var(--header-bg);
-    border-bottom: 1px solid var(--header-border);
-    color: #fff;
 }
 
 .header-left,
@@ -259,12 +285,21 @@ body {
 }
 
 .header-left {
-    gap: 1.25rem;
+    gap: 0.9rem;
+}
+
+.header-divider {
+    width: 1px;
+    height: 1.25rem;
+    background: var(--header-divider);
 }
 
 .app-header h1 {
     margin: 0;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--header-title);
 }
 
 .top-nav {
@@ -277,30 +312,44 @@ body {
     background: transparent;
     color: var(--header-text);
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    padding: 0.38rem 0.8rem;
+    border-radius: 6px;
+    padding: 0.38rem 0.75rem;
     font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 500;
     cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
-.nav-btn:hover {
-    color: #fff;
-    background: var(--header-surface);
+.nav-btn:hover:not(.active) {
+    color: var(--header-title);
+    background: var(--header-hover-bg);
 }
 
 .nav-btn.active {
-    color: #fff;
-    background: var(--primary);
+    color: var(--header-active-text);
+    background: var(--header-active-bg);
+    border-color: var(--header-active-border);
+    font-weight: 600;
 }
 
 .theme-toggle-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.45rem;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 6px;
+    background: var(--theme-btn-bg);
+    border: 1px solid var(--theme-btn-border);
     color: var(--theme-icon-color);
+}
+
+.theme-toggle-btn:hover {
+    background: var(--theme-btn-hover);
 }
 
 .timer-display {
@@ -308,6 +357,7 @@ body {
     font-size: 1.1rem;
     font-weight: 700;
     background: var(--header-surface);
+    color: var(--header-title);
     padding: 0.35rem 0.75rem;
     border-radius: var(--radius);
 }
@@ -909,10 +959,81 @@ body.dark-theme .chip-option {
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .option-item:hover {
     background: var(--surface-alt);
+}
+
+.option-item input[type="checkbox"] {
+    accent-color: var(--primary);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.option-item input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0.2rem 0 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    background-color: transparent;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.option-item input[type="radio"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    transform: scale(0);
+    transition: transform 0.15s ease;
+}
+
+.option-item input[type="radio"]:checked {
+    border-color: var(--primary);
+}
+
+.option-item input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.option-item input[type="radio"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.option-item:has(input:checked) {
+    background: var(--primary-bg);
+    border-color: var(--primary-border);
+    color: var(--text);
+}
+
+body.dark-theme .option-item:has(input:checked) {
+    background: var(--primary-bg);
+    border-color: var(--primary);
+}
+
+body.dark-theme .option-item input[type="radio"] {
+    border-color: #71717a;
+    background-color: var(--surface-alt);
+}
+
+body.dark-theme .option-item input[type="radio"]:checked {
+    border-color: var(--primary);
+    background-color: var(--surface-alt);
 }
 
 /* Drag & Match */
@@ -1523,15 +1644,146 @@ body.dark-theme .review-item {
 /* ==========================================================================
    8. VISNING 4: HÅNDBOG
    ========================================================================== */
-.handbook-controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+.handbook-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     gap: 1rem;
-    margin-top: 0.75rem;
+    flex-wrap: wrap;
 }
 
+.handbook-header-row h2 {
+    margin: 0;
+}
+
+.handbook-header-row .hint {
+    margin: 0.25rem 0 0;
+}
+
+.handbook-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.handbook-controls {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.85fr;
+    gap: 0.9rem;
+    margin-top: 1rem;
+}
+
+.handbook-controls .form-group {
+    margin-bottom: 0;
+}
+
+.handbook-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.85rem;
+    margin-top: 0.95rem;
+}
+
+.handbook-footer-left,
+.handbook-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.handbook-toggle-btn {
+    font-size: 0.86rem;
+    padding: 0.4rem 0.78rem;
+}
+
+.handbook-toggle-btn.is-active {
+    background: var(--primary-bg);
+    border-color: var(--primary-border);
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+/* Spørgsmålskort i Håndbogen */
+.handbook-item .question-meta {
+    margin-bottom: 0.65rem;
+}
+
+.handbook-item .badge-num {
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    color: var(--primary-text);
+}
+
+.handbook-item .badge-category {
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+}
+
+.handbook-item .badge-difficulty {
+    background: var(--surface-muted);
+    color: var(--muted);
+}
+
+.handbook-item h3 {
+    margin: 0 0 0.25rem;
+}
+
+.handbook-item > p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Bulletliste med svarmuligheder */
+.handbook-options {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.handbook-options li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.handbook-option-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--muted);
+    flex-shrink: 0;
+}
+
+.handbook-options li.is-correct {
+    font-weight: 700;
+    color: var(--success-text);
+}
+
+.handbook-options li.is-correct .handbook-option-dot {
+    background: var(--success-text);
+}
+
+.handbook-check {
+    display: inline-flex;
+    align-items: center;
+    color: var(--success-text);
+    margin-left: 0.2rem;
+    flex-shrink: 0;
+}
+
+/* Svarboks & Selvtjek-boks */
 .handbook-answer {
-    margin-top: 0.5rem;
+    margin-top: 0.65rem;
     padding: 0.6rem 0.8rem;
     background: var(--success-bg);
     border: 1px solid var(--success-border);
@@ -1547,6 +1799,40 @@ body.dark-theme .review-item {
     background: var(--success-bg);
     border-color: var(--success-border);
     color: var(--success-text);
+}
+
+.handbook-hidden-notice {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+/* Kompakt visning */
+#handbook-list.is-compact .handbook-item {
+    padding: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+#handbook-list.is-compact .handbook-item h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.15rem;
+}
+
+#handbook-list.is-compact .handbook-item > p,
+#handbook-list.is-compact .handbook-options li,
+#handbook-list.is-compact .handbook-answer,
+#handbook-list.is-compact .explanation {
+    font-size: 0.88rem;
+}
+
+#handbook-list.is-compact .handbook-options {
+    margin: 0.5rem 0;
+    gap: 0.22rem;
 }
 
 /* ==========================================================================
@@ -1620,6 +1906,14 @@ body.dark-theme .review-item {
 
     .review-match-value {
         margin-bottom: 0.5rem;
+    }
+
+    .header-divider {
+        display: none;
+    }
+
+    .handbook-controls {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1902,4 +2196,121 @@ body.dark-theme .ordering-item {
 .ordering-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+}
+
+/* ==========================================================================
+   13. PRINT / PDF-EKSPORT
+   ========================================================================== */
+.print-only-header {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+    }
+
+    /* Tving Light Mode-farver, selv hvis Dark Mode er slået til */
+    body,
+    body.dark-theme {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #f9fafb;
+        --surface-muted: #f3f4f6;
+        --text: #111827;
+        --text-secondary: #374151;
+        --muted: #6b7280;
+        --border: #d1d5db;
+        --border-subtle: #e5e7eb;
+
+        --primary-bg: #eff6ff;
+        --primary-border: #93c5fd;
+        --primary-text: #1e40af;
+
+        --success-bg: #dcfce7;
+        --success-border: #86efac;
+        --success-text: #166534;
+
+        --code-bg: #f1f5f9;
+        --code-inline-bg: #eef2f6;
+        --code-text: #0f172a;
+        --code-border: #cbd5e1;
+        --code-header-bg: #e2e8f0;
+
+        --tok-keyword: #7c3aed;
+        --tok-string: #15803d;
+        --tok-number: #b45309;
+        --tok-comment: #64748b;
+        --tok-builtin: #0369a1;
+
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Skjul alt UI, der ikke skal med i PDF'en */
+    .app-header,
+    .handbook-top-card,
+    .freeze-overlay,
+    .setup-watermark {
+        display: none !important;
+    }
+
+    .container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Vis print-titlen i toppen af PDF'en */
+    .print-only-header {
+        display: block !important;
+        margin-bottom: 14pt;
+        padding-bottom: 8pt;
+        border-bottom: 1.5pt solid #18181b;
+    }
+
+    .print-only-header h1 {
+        margin: 0 0 3pt;
+        font-size: 16pt;
+        color: #18181b;
+    }
+
+    .print-only-header p {
+        margin: 0;
+        font-size: 9pt;
+        color: #4b5563;
+    }
+
+    /* Sørg for at kort og kodeblokke ikke bliver klippet midt over */
+    .handbook-item,
+    .code-block-card,
+    .handbook-answer,
+    .explanation {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .handbook-item {
+        margin-bottom: 10pt;
+        padding: 10pt 12pt;
+        box-shadow: none !important;
+    }
+
+    /* Undgå vandret scrollbar i kodeblokke på print */
+    .code-block {
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow: visible;
+        font-size: 8.5pt;
+    }
+
+    .q-image {
+        max-height: 220pt;
+        object-fit: contain;
+    }
 }

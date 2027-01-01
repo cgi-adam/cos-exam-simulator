@@ -1234,13 +1234,28 @@
         });
     }
 
-    function renderHandbookList(questions, categoryFilter, searchQuery) {
+    function renderHandbookList(
+        questions,
+        categoryFilter,
+        searchQuery,
+        options = {},
+    ) {
+        const difficultyFilter = options.difficulty || "all";
+        const hideAnswers = Boolean(options.hideAnswers);
+        const compact = Boolean(options.compact);
+
         const query = (searchQuery || "").trim().toLowerCase();
         const filtered = questions.filter((q) => {
             if (
                 categoryFilter &&
                 categoryFilter !== "all" &&
                 q.category !== categoryFilter
+            ) {
+                return false;
+            }
+            if (
+                difficultyFilter !== "all" &&
+                q.difficulty !== difficultyFilter
             ) {
                 return false;
             }
@@ -1263,10 +1278,11 @@
         });
 
         document.getElementById("handbook-count").textContent =
-            `Viser ${filtered.length} ud af ${questions.length} spørgsmål.`;
+            `Viser ${filtered.length} ud af ${questions.length} spørgsmål`;
 
         const list = document.getElementById("handbook-list");
         list.innerHTML = "";
+        list.classList.toggle("is-compact", compact);
 
         if (filtered.length === 0) {
             const empty = el("div", "card");
@@ -1285,14 +1301,18 @@
             const card = el("article", "card handbook-item");
 
             const meta = el("div", "question-meta");
-            meta.appendChild(el("span", "badge", `#${idx + 1}`));
+            meta.appendChild(el("span", "badge badge-num", `#${idx + 1}`));
             meta.appendChild(
-                el("span", "badge badge-muted", getCategoryLabel(q.category)),
+                el(
+                    "span",
+                    "badge badge-category",
+                    getCategoryLabel(q.category),
+                ),
             );
             meta.appendChild(
                 el(
                     "span",
-                    "badge badge-muted",
+                    "badge badge-difficulty",
                     DIFFICULTY_LABELS[q.difficulty] || q.difficulty,
                 ),
             );
@@ -1324,9 +1344,14 @@
                             ? i === q.correct_option
                             : Array.isArray(q.correct_options) &&
                               q.correct_options.includes(i);
-                    const li = elFormatted("li", "", optText);
-                    if (isCorrect) {
-                        li.style.fontWeight = "700";
+                    const li = el("li");
+                    li.appendChild(el("span", "handbook-option-dot"));
+
+                    const textSpan = elFormatted("span", "", optText);
+                    li.appendChild(textSpan);
+
+                    if (isCorrect && !hideAnswers) {
+                        li.classList.add("is-correct");
                         li.appendChild(createCheckIcon("regular"));
                     }
                     ul.appendChild(li);
@@ -1334,41 +1359,55 @@
                 card.appendChild(ul);
             }
 
-            const answerBox = el("div", "handbook-answer");
-            if (q.type === "drag_match") {
-                answerBox.appendChild(el("strong", "", "Svar:"));
-                const grid = el("div", "review-match-list");
-                q.prompts.forEach((promptText) => {
-                    const correctVal = q.correct_mapping[promptText];
-                    grid.appendChild(
-                        elFormatted("div", "review-match-prompt", promptText),
-                    );
-                    grid.appendChild(el("div", "review-match-arrow", "→"));
-                    const valueCell = el("div", "review-match-value");
-                    valueCell.appendChild(
-                        elFormatted(
-                            "span",
-                            "match-result-chip is-correct",
-                            correctVal,
-                        ),
-                    );
-                    grid.appendChild(valueCell);
-                });
-                answerBox.appendChild(grid);
+            if (hideAnswers) {
+                card.appendChild(
+                    el(
+                        "div",
+                        "handbook-hidden-notice",
+                        "Svar og forklaring er skjult.",
+                    ),
+                );
             } else {
-                answerBox.appendChild(el("strong", "", "Svar: "));
-                appendFormattedText(answerBox, formatCorrectAnswer(q));
-            }
-            card.appendChild(answerBox);
+                const answerBox = el("div", "handbook-answer");
+                if (q.type === "drag_match") {
+                    answerBox.appendChild(el("strong", "", "Svar:"));
+                    const grid = el("div", "review-match-list");
+                    q.prompts.forEach((promptText) => {
+                        const correctVal = q.correct_mapping[promptText];
+                        grid.appendChild(
+                            elFormatted(
+                                "div",
+                                "review-match-prompt",
+                                promptText,
+                            ),
+                        );
+                        grid.appendChild(el("div", "review-match-arrow", "→"));
+                        const valueCell = el("div", "review-match-value");
+                        valueCell.appendChild(
+                            elFormatted(
+                                "span",
+                                "match-result-chip is-correct",
+                                correctVal,
+                            ),
+                        );
+                        grid.appendChild(valueCell);
+                    });
+                    answerBox.appendChild(grid);
+                } else {
+                    answerBox.appendChild(el("strong", "", "Svar: "));
+                    appendFormattedText(answerBox, formatCorrectAnswer(q));
+                }
+                card.appendChild(answerBox);
 
-            if (q.explanation) {
-                const exp = el("div", "explanation explanation-row");
-                exp.appendChild(createIconSpan("info", "explanation-icon"));
-                const expText = el("span");
-                expText.appendChild(el("strong", "", "Forklaring: "));
-                appendFormattedText(expText, q.explanation);
-                exp.appendChild(expText);
-                card.appendChild(exp);
+                if (q.explanation) {
+                    const exp = el("div", "explanation explanation-row");
+                    exp.appendChild(createIconSpan("info", "explanation-icon"));
+                    const expText = el("span");
+                    expText.appendChild(el("strong", "", "Forklaring: "));
+                    appendFormattedText(expText, q.explanation);
+                    exp.appendChild(expText);
+                    card.appendChild(exp);
+                }
             }
 
             list.appendChild(card);

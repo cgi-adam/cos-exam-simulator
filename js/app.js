@@ -10,6 +10,10 @@
         difficulty: "mixed",
         bonusEnabled: false,
     };
+    let handbookState = {
+        hideAnswers: false,
+        compact: false,
+    };
 
     function shuffle(arr) {
         const copy = arr.slice();
@@ -132,8 +136,48 @@
 
     function updateHandbookView() {
         const category = document.getElementById("handbook-category").value;
+        const difficulty = document.getElementById("handbook-difficulty").value;
         const search = document.getElementById("handbook-search").value;
-        COSExam.render.renderHandbookList(questionBank, category, search);
+
+        const hasActiveFilters =
+            category !== "all" ||
+            difficulty !== "all" ||
+            search.trim().length > 0;
+        const resetBtn = document.getElementById("btn-handbook-reset-filters");
+        if (resetBtn) {
+            resetBtn.classList.toggle("hidden", !hasActiveFilters);
+        }
+
+        const answersBtn = document.getElementById(
+            "btn-handbook-toggle-answers",
+        );
+        if (answersBtn) {
+            answersBtn.classList.toggle("is-active", handbookState.hideAnswers);
+            answersBtn.setAttribute(
+                "aria-pressed",
+                String(handbookState.hideAnswers),
+            );
+            answersBtn.textContent = handbookState.hideAnswers
+                ? "Vis alle svar"
+                : "Skjul svar";
+        }
+
+        const compactBtn = document.getElementById(
+            "btn-handbook-toggle-compact",
+        );
+        if (compactBtn) {
+            compactBtn.classList.toggle("is-active", handbookState.compact);
+            compactBtn.setAttribute(
+                "aria-pressed",
+                String(handbookState.compact),
+            );
+        }
+
+        COSExam.render.renderHandbookList(questionBank, category, search, {
+            difficulty,
+            hideAnswers: handbookState.hideAnswers,
+            compact: handbookState.compact,
+        });
     }
 
     function applyModeUI() {
@@ -453,6 +497,54 @@
         document
             .getElementById("handbook-search")
             .addEventListener("input", updateHandbookView);
+
+        document
+            .getElementById("handbook-difficulty")
+            .addEventListener("change", updateHandbookView);
+
+        document
+            .getElementById("btn-handbook-reset-filters")
+            .addEventListener("click", () => {
+                document.getElementById("handbook-category").value = "all";
+                document.getElementById("handbook-difficulty").value = "all";
+                document.getElementById("handbook-search").value = "";
+                updateHandbookView();
+            });
+
+        document
+            .getElementById("btn-handbook-toggle-answers")
+            .addEventListener("click", () => {
+                handbookState.hideAnswers = !handbookState.hideAnswers;
+                updateHandbookView();
+            });
+
+        document
+            .getElementById("btn-handbook-toggle-compact")
+            .addEventListener("click", () => {
+                handbookState.compact = !handbookState.compact;
+                updateHandbookView();
+            });
+
+        document
+            .getElementById("btn-handbook-pdf")
+            .addEventListener("click", () => {
+                console.info(
+                    "PDF-eksport af spørgsmålshåndbogen er planlagt til en senere opdatering.",
+                );
+            });
+
+        document
+            .getElementById("btn-handbook-pdf")
+            .addEventListener("click", () => {
+                if (
+                    COSExam.pdf &&
+                    typeof COSExam.pdf.exportHandbookToPDF === "function"
+                ) {
+                    COSExam.pdf.exportHandbookToPDF();
+                } else {
+                    window.print();
+                }
+            });
 
         async function handleFileSelection(e) {
             const files = e.target.files;
