@@ -427,7 +427,7 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "fill_blank",
-        "text": "En host har IP-adressen <code>192.168.5.75/26</code>. Find <b>netværks-ID'et</b> og <b>broadcast-adressen</b> for det subnet, hosten tilhører.",
+        "text": "En host har IP-adressen <code>192.168.5.75/26</code>. Find netværks-ID'et og broadcast-adressen for det subnet, hosten tilhører.",
         "boxes": [
             "Netværks-ID (f.eks. 192.168.5.X)",
             "Broadcast-adresse (f.eks. 192.168.5.Y)"
@@ -445,7 +445,7 @@
         "text": "Hvor mange brugbare host-IP-adresser er der i alt i et <code>/22</code> IPv4-subnet?",
         "options": ["254 hosts", "510 hosts", "1.022 hosts", "2.046 hosts"],
         "correct_option": 2,
-        "explanation": "Et <code>/22</code> netværk har $32 - 22 = 10$ host-bits. Det giver $2^{10} = 1.024$ adresser i alt. Når netværks-ID og broadcast trækkes fra, er der <b>1.022</b> brugbare host-adresser."
+        "explanation": "Et <code>/22</code> netværk har $32 - 22 = 10$ host-bits. Det giver $2^{10} = 1.024$ adresser i alt. Når netværks-ID og broadcast trækkes fra, er der 1.022 brugbare host-adresser."
     },
     {
         "id": "net-26",
@@ -473,7 +473,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvornår sender din computer en IP-pakke til sin <b>default gateway</b> (lokal router)?",
+        "text": "Hvornår sender din computer en IP-pakke til sin default gateway (lokal router)?",
         "options": [
             "Altid ved hver eneste netværksforespørgsel – også til en printer på samme LAN",
             "Når destinations-IP-adressen ligger på et <i>andet</i> subnet end computerens eget",

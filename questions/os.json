@@ -531,7 +531,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "mcq",
-        "text": "En proces har fået tildelt <b>Base Register = 3000</b> og <b>Limit Register = 1200</b> (dvs. gyldigt område er [3000, 4200[ ). Hvilken af følgende fysiske adresser vil udløse en <i>memory protection fault</i> (trap til OS'et)?",
+        "text": "En proces har fået tildelt Base Register = 3000 og Limit Register = 1200 (dvs. gyldigt område er [3000, 4200[ ). Hvilken af følgende fysiske adresser vil udløse en <i>memory protection fault</i> (trap til OS'et)?",
         "options": ["3000", "3550", "4199", "4205"],
         "correct_option": 3,
         "explanation": "En gyldig adresse skal opfylde: Base ≤ adresse < Base + Limit. Her er grænserne 3000 til og med 4199. Adressen 4205 ligger uden for processens tildelte område og stoppes af hardware/OS."
@@ -543,7 +543,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "multi_select",
-        "text": "Hvilke af følgende strategier kan <b>forhindre</b> en deadlock ved at bryde én af de tre klassiske betingelser for deadlock?",
+        "text": "Hvilke af følgende strategier kan forhindre en deadlock ved at bryde én af de tre klassiske betingelser for deadlock?",
         "options": [
             "Krav om, at alle processer anmoder om ressourcer i den samme globale rækkefølge (f.eks. altid sem_0 før sem_1)",
             "Krav om, at en proces skal anmode om alle sine nødvendige ressourcer på én gang før den starter (no partial allocation)",
@@ -560,7 +560,7 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "multi_select",
-        "text": "To tråde kører samtidig uden mutex/semafor og udfører kode mod den delte variabel <code>balance</code>, som starter på <b>100</b>. Hvilke af følgende slutværdier for <code>balance</code> er <b>mulige</b> efter begge tråde er færdige?",
+        "text": "To tråde kører samtidig uden mutex/semafor og udfører kode mod den delte variabel <code>balance</code>, som starter på 100. Hvilke af følgende slutværdier for <code>balance</code> er mulige efter begge tråde er færdige?",
         "codeLayout": "grid",
         "codeBlocks": [
             {
@@ -585,7 +585,7 @@
         "difficulty": "hard",
         "weight": 2,
         "type": "mcq",
-        "text": "Tre programmer bruger semaforerne <code>sem_A</code> og <code>sem_B</code>. Hvilken konklusion er korrekt, hvis <b>alle tre</b> programmer startes samtidig?",
+        "text": "Tre programmer bruger semaforerne <code>sem_A</code> og <code>sem_B</code>. Hvilken konklusion er korrekt, hvis alle tre programmer startes samtidig?",
         "codeLayout": "grid",
         "codeBlocks": [
             {
@@ -620,7 +620,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "drag_match",
-        "text": "Match egenskaberne med henholdsvis en <b>Process</b> og en <b>Thread (tråd)</b>.",
+        "text": "Match egenskaberne med henholdsvis en Process og en Thread (tråd).",
         "prompts": [
             "Process",
             "Thread (tråd)",
@@ -648,7 +648,7 @@
         "difficulty": "easy",
         "weight": 1,
         "type": "mcq",
-        "text": "Hvad er den præcise forskel på, om en proces er i tilstanden <b>Ready</b> eller <b>Waiting / Blocked</b>?",
+        "text": "Hvad er den præcise forskel på, om en proces er i tilstanden Ready eller Waiting / Blocked?",
         "options": [
             "En Ready-proces har alt, den skal bruge for at køre, og venter kun på CPU-tid; en Waiting-proces venter på en ekstern hændelse (f.eks. I/O eller en semafor)",
             "En Waiting-proces kører på CPU'en, mens en Ready-proces er færdig",
@@ -656,7 +656,7 @@
             "Der er ingen forskel på de to tilstande"
         ],
         "correct_option": 0,
-        "explanation": "Dispatcheren vælger kun mellem processer i <b>Ready</b>-køen. Når en <b>Waiting</b>-proces' I/O-operation er færdig, flyttes den først til <b>Ready</b>, ikke direkte til Running."
+        "explanation": "Dispatcheren vælger kun mellem processer i Ready-køen. Når en Waiting-proces' I/O-operation er færdig, flyttes den først til Ready, ikke direkte til Running."
     },
     {
         "id": "os-37",
@@ -665,7 +665,7 @@
         "difficulty": "medium",
         "weight": 1,
         "type": "fill_blank",
-        "text": "En binær semafor <code>sem</code> starter på værdien <b>1</b> (ledig). Udfyld de to klassiske operationer omkring den kritiske sektion (brug <code>wait</code> og <code>signal</code>).",
+        "text": "En binær semafor <code>sem</code> starter på værdien 1 (ledig). Udfyld de to klassiske operationer omkring den kritiske sektion (brug <code>wait</code> og <code>signal</code>).",
         "code": "[____](sem);          // Tjek & lås (sætter sem = 0)\n// --- Critical Region (delt variabel) ---\n[____](sem);          // Frigiv låsen (sætter sem = 1)",
         "boxes": ["Operation før region", "Operation efter region"],
         "correct_values": ["wait", "signal"],
