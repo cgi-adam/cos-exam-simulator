@@ -536,7 +536,7 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Hvilket decimaltal repræsenterer følgende 8-bit 2's complement bitmønster?",
-        "code": "10001110 (2's comp.) = ?₁₀",
+        "code": "10001110 = ?",
         "boxes": ["Decimal"],
         "correct_values": ["-114"],
         "explanation": "I 8-bit 2's complement har MSB værdien -128. Dermed fås: -128 + 8 + 4 + 2 = <code>-114</code>."
@@ -549,7 +549,7 @@
         "weight": 1,
         "type": "fill_blank",
         "text": "Omregn det binære tal i 4.4 fixed-point format til decimal (brug punktum).",
-        "code": "0101.1010₂ = ?₁₀",
+        "code": "0101.1010₂ = ?",
         "boxes": ["Decimal (brug punktum)"],
         "correct_values": ["5.625"],
         "explanation": "Heltalsdel: 0101₂ = 4 + 1 = 5. Brøkdel: .1010₂ = 2⁻¹ + 2⁻³ = 0.5 + 0.125 = 0.625. Samlet: <code>5.625</code>."
@@ -562,7 +562,7 @@
         "weight": 2,
         "type": "fill_blank",
         "text": "Omregn følgende normaliserede 8-bit floating-point bitmønster (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse) til decimal (brug punktum).",
-        "code": "01101011 = ?₁₀",
+        "code": "01101011 = ?",
         "boxes": ["Decimal (brug punktum)"],
         "correct_values": ["2.75"],
         "explanation": "Sign = 0 (positiv). Eksponent = 110₂ (6), i Excess-4 er det 6 - 4 = 2. Mantisse = .1011₂. Flyt kommaet 2 pladser til højre: 10.11₂ = 2 + 0.5 + 0.25 = <code>2.75</code>."
