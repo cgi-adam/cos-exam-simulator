@@ -448,5 +448,267 @@
         ],
         "correct_option": 0,
         "explanation": "DNS-hierarkiet går fra toppen: først Root-serveren, som peger på Top-Level Domain (TLD, f.eks. .dk), som peger på domænets Authoritative DNS-server."
+    },
+    {
+        "id": "net-26",
+        "title": "Transmission Delay (Udregning)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "En pakke på <b>1.500 bytes</b> (12.000 bits) skal sendes ud på et link med en båndbredde (transmission rate) på <b>10 Mbps</b> (10.000.000 bits/s). Beregn <i>transmission delay</i> i millisekunder (ms).",
+        "codeBlocks": [
+            {
+                "title": "Formel",
+                "language": "pseudocode",
+                "code": "d_trans = L / R\nL = 12.000 bits\nR = 10.000.000 bits/s"
+            }
+        ],
+        "boxes": ["Transmission delay (i ms)"],
+        "correct_values": ["1.2"],
+        "explanation": "Transmission delay er $L / R = 12.000 / 10.000.000 = 0{,}0012$ sekunder = <b>1,2 ms</b>."
+    },
+    {
+        "id": "net-27",
+        "title": "Propagation Delay (Udregning)",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Et signal rejser gennem et fiberoptisk kabel over en distance på <b>200 km</b> (200.000 m) med en udbredelseshastighed på <b>2 × 10⁸ m/s</b>. Beregn <i>propagation delay</i> i millisekunder (ms).",
+        "codeBlocks": [
+            {
+                "title": "Formel",
+                "language": "pseudocode",
+                "code": "d_prop = d / s\nd = 200.000 m\ns = 200.000.000 m/s"
+            }
+        ],
+        "boxes": ["Propagation delay (i ms)"],
+        "correct_values": ["1"],
+        "explanation": "Propagation delay er $d / s = 200.000 / 200.000.000 = 0{,}001$ sekunder = <b>1 ms</b>."
+    },
+    {
+        "id": "net-28",
+        "title": "De 4 typer af pakke-forsinkelse",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver af de fire klassiske forsinkelsestyper (nodal delay) i en router med den korrekte beskrivelse.",
+        "prompts": [
+            "Processing delay",
+            "Queuing delay",
+            "Transmission delay",
+            "Propagation delay"
+        ],
+        "matches": [
+            "Tiden det tager routeren at tjekke pakkens header og bestemme udgangsporten",
+            "Tiden pakken venter i routerens buffer/kø på at blive sendt ud på linket",
+            "Tiden det tager at skubbe alle pakkens bits ud på linket (L / R)",
+            "Tiden det tager for et signal/bit at rejse fysisk fra én router til den næste (d / s)"
+        ],
+        "correct_mapping": {
+            "Processing delay": "Tiden det tager routeren at tjekke pakkens header og bestemme udgangsporten",
+            "Queuing delay": "Tiden pakken venter i routerens buffer/kø på at blive sendt ud på linket",
+            "Transmission delay": "Tiden det tager at skubbe alle pakkens bits ud på linket (L / R)",
+            "Propagation delay": "Tiden det tager for et signal/bit at rejse fysisk fra én router til den næste (d / s)"
+        },
+        "explanation": "Den samlede nodal delay er summen af alle fire forsinkelser: $d_{nodal} = d_{proc} + d_{queue} + d_{trans} + d_{prop}$."
+    },
+    {
+        "id": "net-29",
+        "title": "Subnetting: Find Netværks-ID og Broadcast",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "En host har IP-adressen <code>192.168.5.75/26</code>. Find <b>netværks-ID'et</b> og <b>broadcast-adressen</b> for det subnet, hosten tilhører.",
+        "boxes": [
+            "Netværks-ID (f.eks. 192.168.5.X)",
+            "Broadcast-adresse (f.eks. 192.168.5.Y)"
+        ],
+        "correct_values": ["192.168.5.64", "192.168.5.127"],
+        "explanation": "<code>/26</code> giver blokstørrelse på 64 adresser (<code>.0–.63</code>, <code>.64–.127</code>, <code>.128–.191</code>, <code>.192–.255</code>). Da <code>.75</code> ligger i det andet subnet, er netværks-ID'et <code>192.168.5.64</code> og broadcast er <code>192.168.5.127</code>."
+    },
+    {
+        "id": "net-30",
+        "title": "Subnetting: Supernetting (/22)",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvor mange brugbare host-IP-adresser er der i alt i et <code>/22</code> IPv4-subnet?",
+        "options": ["254 hosts", "510 hosts", "1.022 hosts", "2.046 hosts"],
+        "correct_option": 2,
+        "explanation": "Et <code>/22</code> netværk har $32 - 22 = 10$ host-bits. Det giver $2^{10} = 1.024$ adresser i alt. Når netværks-ID og broadcast trækkes fra, er der <b>1.022</b> brugbare host-adresser."
+    },
+    {
+        "id": "net-31",
+        "title": "TCP Flow Control vs. Congestion Control",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match de to kontrolmekanismer i TCP med det problem, de løser.",
+        "prompts": ["Flow control", "Congestion control"],
+        "matches": [
+            "Forhindrer en hurtig afsender i at overfylde modtagerens modtagebuffer (styres af receiver window)",
+            "Forhindrer afsendere i at overbelaste selve netværket og dets routere (styres af congestion window)"
+        ],
+        "correct_mapping": {
+            "Flow control": "Forhindrer en hurtig afsender i at overfylde modtagerens modtagebuffer (styres af receiver window)",
+            "Congestion control": "Forhindrer afsendere i at overbelaste selve netværket og dets routere (styres af congestion window)"
+        },
+        "explanation": "Flow control handler om modtagerens kapacitet, mens congestion control handler om kapaciteten i det mellemliggende netværk."
+    },
+    {
+        "id": "net-32",
+        "title": "TCP Sequence & ACK Numbers",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "En klient sender et TCP-segment med <b>Seq = 500</b> og en payload på <b>300 bytes</b>. Hvis serveren modtager hele segmentet uden fejl, hvilket <b>ACK-nummer</b> sender den tilbage?",
+        "boxes": ["ACK-nummer"],
+        "correct_values": ["800"],
+        "explanation": "I TCP angiver ACK-nummeret den <i>næste</i> byte, modtageren forventer at få. Da bytes 500 til 799 blev modtaget (300 bytes i alt), svarer serveren med <code>ACK = 500 + 300 = 800</code>."
+    },
+    {
+        "id": "net-33",
+        "title": "DHCP DORA-processen",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den korrekte rækkefølge af de 4 beskeder i DHCP-processen, når en ny enhed beder om en IP-adresse på et lokalt netværk?",
+        "options": [
+            "Discover -> Offer -> Request -> ACK",
+            "Request -> Offer -> Discover -> ACK",
+            "SYN -> Offer -> Request -> FIN",
+            "Discover -> ACK -> Request -> Offer"
+        ],
+        "correct_option": 0,
+        "explanation": "DHCP følger huskeordet <b>DORA</b>: klienten sender <i>Discover</i> (broadcast), serveren svarer <i>Offer</i>, klienten beder om adressen med <i>Request</i>, og serveren bekræfter med <i>ACK</i>."
+    },
+    {
+        "id": "net-34",
+        "title": "Forwarding vs. Routing",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match begreberne <b>Forwarding</b> og <b>Routing</b> i netværkslaget.",
+        "prompts": ["Forwarding (data plane)", "Routing (control plane)"],
+        "matches": [
+            "Den lokale handling i en router, hvor en pakke flyttes fra en indgangsport til den rette udgangsport ud fra forwarding-tabellen",
+            "Den netværksdækkende proces, der beregner de bedste stier mellem afsender og modtager på tværs af routere"
+        ],
+        "correct_mapping": {
+            "Forwarding (data plane)": "Den lokale handling i en router, hvor en pakke flyttes fra en indgangsport til den rette udgangsport ud fra forwarding-tabellen",
+            "Routing (control plane)": "Den netværksdækkende proces, der beregner de bedste stier mellem afsender og modtager på tværs af routere"
+        },
+        "explanation": "Routing svarer til at planlægge hele køreruten på et kort; forwarding svarer til at dreje til højre i et enkelt vejkryds."
+    },
+    {
+        "id": "net-35",
+        "title": "Longest Prefix Match (Routing-tabel)",
+        "category": "Networks",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "En router modtager en pakke med destinations-IP <code>10.1.5.20</code>. Forwarding-tabellen har tre matchende ruter:\n• Rute A: <code>10.1.0.0/16</code> -> Port 1\n• Rute B: <code>10.1.4.0/22</code> -> Port 2\n• Rute C: <code>0.0.0.0/0</code> -> Port 3\nHvilken port sendes pakken ud af?",
+        "options": [
+            "Port 1 (Rute A)",
+            "Port 2 (Rute B)",
+            "Port 3 (Rute C)",
+            "Pakken droppes, fordi den matcher flere ruter"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved <i>longest prefix match</i> vælger routeren altid den rute, der har det længste (mest specifikke) netværkspræfiks. Her er <code>/22</code> mere specifikt end <code>/16</code> og <code>/0</code>, så pakken sendes ud af <b>Port 2</b>."
+    },
+    {
+        "id": "net-36",
+        "title": "Default Gateway",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvornår sender din computer en IP-pakke til sin <b>default gateway</b> (lokal router)?",
+        "options": [
+            "Altid ved hver eneste netværksforespørgsel – også til en printer på samme LAN",
+            "Når destinations-IP-adressen ligger på et <i>andet</i> subnet end computerens eget",
+            "Kun når DNS-serveren ikke svarer",
+            "Kun når der bruges TCP i stedet for UDP"
+        ],
+        "correct_option": 1,
+        "explanation": "Hvis destinations-IP'en er på samme subnet, sender enheden pakken direkte (via ARP og switch). Hvis den er på et andet netværk, sendes pakken til default gateway'ens MAC-adresse, så routeren kan videresende den."
+    },
+    {
+        "id": "net-37",
+        "title": "Persistent vs. Non-persistent HTTP",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "En webside består af 1 HTML-fil og 3 billeder på samme server. Hvad er hovedfordelen ved at bruge <b>persistent HTTP</b> (HTTP/1.1 keep-alive) frem for <b>non-persistent HTTP</b>?",
+        "options": [
+            "Alle 4 objekter kan hentes over den <i>samme</i> TCP-forbindelse, så man slipper for at lave et nyt 3-way handshake for hvert billede",
+            "Persistent HTTP bruger UDP i stedet for TCP",
+            "Non-persistent HTTP krypterer billederne automatisk",
+            "Persistent HTTP kræver ingen IP-adresser"
+        ],
+        "correct_option": 0,
+        "explanation": "Ved non-persistent HTTP åbnes og lukkes en ny TCP-forbindelse for hvert enkelt objekt (hvilket koster ekstra RTT'er). Persistent HTTP genbruger forbindelsen til alle objekterne."
+    },
+    {
+        "id": "net-38",
+        "title": "Rekursiv vs. Iterativ DNS",
+        "category": "Networks",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad kendetegner en <b>iterativ</b> DNS-forespørgsel (typisk mellem din lokale DNS-resolver og Root/TLD-servere)?",
+        "options": [
+            "Den adspurgte server slår selv svaret helt op for dig og sender kun den færdige IP tilbage",
+            "Den adspurgte server svarer med adressen på den <i>næste</i> server, man selv skal spørge videre hos",
+            "Forespørgslen sendes altid via HTTP på port 80",
+            "Den kan kun bruges til lokale hostnames som <code>localhost</code>"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved iterativ DNS svarer hver server 'jeg kender ikke hele svaret, men spørg den næste server her'. Ved rekursiv DNS påtager serveren sig ansvaret for at hente svaret hele vejen hjem."
+    },
+    {
+        "id": "net-39",
+        "title": "TCP-forbindelseslukning (Teardown)",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilket flag i TCP-headeren bruges til at lukke en TCP-forbindelse pænt og kontrolleret, når en host ikke har flere data at sende?",
+        "options": [
+            "<code>SYN</code>",
+            "<code>FIN</code>",
+            "<code>ACK</code>",
+            "<code>TTL</code>"
+        ],
+        "correct_option": 1,
+        "explanation": "<code>FIN</code> (Finish) signalerer, at afsenderen er færdig med at sende data og ønsker at lukke sin halvdel af TCP-forbindelsen."
+    },
+    {
+        "id": "net-40",
+        "title": "HTTPS og TLS",
+        "category": "Networks",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke(t) af følgende udsagn om <b>HTTPS</b> (HTTP over TLS/SSL) er SANDE?",
+        "options": [
+            "Data mellem browser og webserver krypteres, så mellemliggende routere ikke kan læse indholdet i klartekst",
+            "Serverens identitet kan verificeres ved hjælp af digitale certifikater",
+            "TLS beskytter dataintegritet, så ændringer undervejs kan opdages",
+            "HTTPS erstatter IP-adresser med MAC-adresser på hele internettet"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "HTTPS bruger TLS til at levere fortrolighed (kryptering), autenticitet (certifikater) og integritet. Det påvirker ikke, hvordan IP-routing fungerer."
     }
 ]

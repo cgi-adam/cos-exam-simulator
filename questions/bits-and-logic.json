@@ -380,5 +380,346 @@
             "Logic gate 3": "Sandhedstabel C"
         },
         "explanation": "Logic gate 1 er en AND-gate (kun output 1 når både A og B er 1 -> Sandhedstabel A). Logic gate 2 er en XNOR-gate (output 1 når inputs er ens, dvs. 0,0 og 1,1 -> Sandhedstabel B). Logic gate 3 er en NAND-gate (omvendt AND: output 1 medmindre begge er 1 -> Sandhedstabel C)."
+    },
+    {
+        "id": "bits-27",
+        "title": "Decimal til 8-bit Binær",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn decimaltallet 163 til et 8-bit binært tal (unsigned).",
+        "code": "163₁₀ = ?₂",
+        "boxes": ["8-bit Binær"],
+        "correct_values": ["10100011"],
+        "explanation": "163 = 128 + 32 + 2 + 1 = 2⁷ + 2⁵ + 2¹ + 2⁰, hvilket giver <code>10100011</code> i 8-bit binær."
+    },
+    {
+        "id": "bits-28",
+        "title": "Binær til Decimal (Unsigned)",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvilket decimaltal svarer følgende 8-bit unsigned binære tal til?",
+        "code": "11010011₂ = ?₁₀",
+        "boxes": ["Decimal"],
+        "correct_values": ["211"],
+        "explanation": "128 + 64 + 16 + 2 + 1 = 211."
+    },
+    {
+        "id": "bits-29",
+        "title": "Hexadecimal til Decimal (3 cifre)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn følgende 3-cifrede hexadecimale tal til decimal.",
+        "code": "0x1E4 = ?₁₀",
+        "boxes": ["Decimal"],
+        "correct_values": ["484"],
+        "explanation": "1 × 16² + 14 (E) × 16¹ + 4 × 16⁰ = 256 + 224 + 4 = 484."
+    },
+    {
+        "id": "bits-30",
+        "title": "Hexadecimal til Binær",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den binære repræsentation af det hexadecimale tal <code>0xB5</code>?",
+        "options": ["10110101", "10100101", "11000101", "10111010"],
+        "correct_option": 0,
+        "explanation": "B₁₆ = 11₁₀ = <code>1011</code>₂ og 5₁₆ = 5₁₀ = <code>0101</code>₂. Sammensat giver det <code>10110101</code>."
+    },
+    {
+        "id": "bits-31",
+        "title": "Decimal til Hexadecimal",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn decimaltallet 106 til hexadecimal notation (skriv uden <code>0x</code>-præfiks).",
+        "code": "106₁₀ = 0x[__]",
+        "boxes": ["Hexadecimal (uden 0x)"],
+        "correct_values": ["6A"],
+        "explanation": "106 ÷ 16 = 6 med rest 10. 10 svarer til <code>A</code> i hexadecimal, så 106₁₀ = <code>0x6A</code> (6 × 16 + 10 = 106)."
+    },
+    {
+        "id": "bits-32",
+        "title": "Bitwise AND (8-bit)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Evaluér følgende 8-bit bitwise AND-operation.",
+        "code": "10011010 & 11001001 = ?",
+        "boxes": ["8-bit Binær"],
+        "correct_values": ["10001000"],
+        "explanation": "AND giver kun 1 på de bit-positioner, hvor begge tal har 1. Sammenlignes bit for bit fra venstre fås <code>10001000</code>."
+    },
+    {
+        "id": "bits-33",
+        "title": "Bitwise OR (8-bit)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Evaluér følgende 8-bit bitwise OR-operation.",
+        "code": "10011010 | 11001001 = ?",
+        "boxes": ["8-bit Binær"],
+        "correct_values": ["11011011"],
+        "explanation": "OR giver 1, hvis mindst én af de to bits på en given position er 1. Resultatet bliver <code>11011011</code>."
+    },
+    {
+        "id": "bits-34",
+        "title": "Bitwise XOR (8-bit)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er resultatet af <code>01010101 ^ 11110000</code> (bitwise XOR)?",
+        "options": ["01010000", "11110101", "10100101", "10101010"],
+        "correct_option": 2,
+        "explanation": "XOR giver 1, når de to bits er forskellige. De 4 første bits inverteres (0101 -> 1010), mens de 4 sidste forbliver uændrede (0101 -> 0101): <code>10100101</code>."
+    },
+    {
+        "id": "bits-35",
+        "title": "Bitmasking (Set en specifik bit)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Du ønsker at tænde (sætte til 1) bit 2 (hvor bit 0 er helt til højre) i byte-værdien <code>10101010</code> uden at ændre de øvrige bits.",
+        "code": "10101010 [op] 00000100 = [res]",
+        "boxes": ["Operator (&, | eller ^)", "8-bit Resultat"],
+        "correct_values": ["|", "10101110"],
+        "explanation": "For at sætte en bit til 1 uden at påvirke andre bits bruger man bitwise OR (<code>|</code>) med en maske, der har 1 på den ønskede position: <code>10101010 | 00000100 = 10101110</code>."
+    },
+    {
+        "id": "bits-36",
+        "title": "Bitmasking (Test af bit)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du vil teste om bit 2 (talt fra bit 0 længst til højre) er lig med 1 i en ukendt byte <code>X</code>. Hvilket udtryk returnerer et tal forskelligt fra 0, hvis og kun hvis bit 2 er sat?",
+        "options": [
+            "<code>X & 00000100</code>",
+            "<code>X | 00000100</code>",
+            "<code>X & 11111011</code>",
+            "<code>X ^ 00000100</code>"
+        ],
+        "correct_option": 0,
+        "explanation": "Ved at udføre bitwise AND (<code>&</code>) med masken <code>00000100</code> nulstilles alle andre bits. Hvis bit 2 er 0, bliver resultatet <code>00000000</code> (0). Hvis bit 2 er 1, bliver resultatet <code>00000100</code> (≠ 0)."
+    },
+    {
+        "id": "bits-37",
+        "title": "Circular Rotate Right",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Udfør en cirkulær højre-rotation (rotate right) med 1 bit på bitmønsteret <code>01100101</code> (0x65).",
+        "code": "ROR(01100101, 1) = ?",
+        "boxes": ["8-bit Binær", "Hexadecimal (uden 0x)"],
+        "correct_values": ["10110010", "B2"],
+        "explanation": "Alle bits rykkes én plads mod højre, og den bit der falder ud til højre (bit 0 = 1) indsættes helt til venstre (bit 7). Det giver <code>10110010</code>₂ = <code>0xB2</code>."
+    },
+    {
+        "id": "bits-38",
+        "title": "Right Shift Operation",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Evaluér følgende logiske right-shift operation (indsæt 0'er fra venstre) og angiv resultatet i 8-bit binær og decimal.",
+        "code": "00111100 >> 2 = ?",
+        "boxes": ["8-bit Binær", "Decimal"],
+        "correct_values": ["00001111", "15"],
+        "explanation": "Et shift på 2 pladser til højre svarer til heltalsdivision med 2² = 4. 60 // 4 = 15, hvilket er <code>00001111</code> i 8-bit binær."
+    },
+    {
+        "id": "bits-39",
+        "title": "Binær Addition (8-bit)",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Læg de to 8-bit binære tal sammen.",
+        "code": "00110100 + 00101110 = ?",
+        "boxes": ["8-bit Binær", "Decimal"],
+        "correct_values": ["01100010", "98"],
+        "explanation": "<code>00110100</code>₂ = 52₁₀ og <code>00101110</code>₂ = 46₁₀. 52 + 46 = 98₁₀ = <code>01100010</code>₂."
+    },
+    {
+        "id": "bits-40",
+        "title": "2's Complement til Decimal",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvilket decimaltal repræsenterer følgende 8-bit 2's complement bitmønster?",
+        "code": "10001110 (2's comp.) = ?₁₀",
+        "boxes": ["Decimal"],
+        "correct_values": ["-114"],
+        "explanation": "I 8-bit 2's complement har MSB værdien -128. Dermed fås: -128 + 8 + 4 + 2 = <code>-114</code>."
+    },
+    {
+        "id": "bits-41",
+        "title": "Fixed-point Brøker (4.4 format)",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Omregn det binære tal i 4.4 fixed-point format til decimal (brug punktum).",
+        "code": "0101.1010₂ = ?₁₀",
+        "boxes": ["Decimal (brug punktum)"],
+        "correct_values": ["5.625"],
+        "explanation": "Heltalsdel: 0101₂ = 4 + 1 = 5. Brøkdel: .1010₂ = 2⁻¹ + 2⁻³ = 0.5 + 0.125 = 0.625. Samlet: <code>5.625</code>."
+    },
+    {
+        "id": "bits-42",
+        "title": "Floating-point til Decimal (Positiv)",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Omregn følgende normaliserede 8-bit floating-point bitmønster (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse) til decimal (brug punktum).",
+        "code": "01101011 = ?₁₀",
+        "boxes": ["Decimal (brug punktum)"],
+        "correct_values": ["2.75"],
+        "explanation": "Sign = 0 (positiv). Eksponent = 110₂ (6), i Excess-4 er det 6 - 4 = 2. Mantisse = .1011₂. Flyt kommaet 2 pladser til højre: 10.11₂ = 2 + 0.5 + 0.25 = <code>2.75</code>."
+    },
+    {
+        "id": "bits-43",
+        "title": "Decimal til Floating-point (Negativ)",
+        "category": "Bits & Logic",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvilket 8-bit floating-point bitmønster (1 bit sign, 3 bit Excess-4 exponent, 4 bit mantisse) repræsenterer decimaltallet <code>-1.5</code> på normaliseret form?",
+        "options": ["11011100", "01011100", "11001100", "11101100"],
+        "correct_option": 0,
+        "explanation": "1.5₁₀ = 1.1₂ = 0.1100₂ × 2¹. Eksponenten er 1, som i 3-bit Excess-4 bliver 1 + 4 = 5 (<code>101</code>₂). Mantissen er <code>1100</code>, og sign-bitten er <code>1</code> (negativ). Resultat: <code>11011100</code>."
+    },
+    {
+        "id": "bits-44",
+        "title": "MSB, LSB & Nibble (Fagbegreber)",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hvert fagbegreb med den korrekte definition.",
+        "prompts": [
+            "Nibble",
+            "MSB (Most Significant Bit)",
+            "LSB (Least Significant Bit)"
+        ],
+        "matches": [
+            "En gruppe på 4 bits (en halv byte), der kan skrives med ét hex-ciffer",
+            "Den bit længst til venstre (f.eks. bit 7 i en byte), der har den højeste vægt/værdi",
+            "Den bit længst til højre (bit 0), der har vægten 2⁰ = 1"
+        ],
+        "correct_mapping": {
+            "Nibble": "En gruppe på 4 bits (en halv byte), der kan skrives med ét hex-ciffer",
+            "MSB (Most Significant Bit)": "Den bit længst til venstre (f.eks. bit 7 i en byte), der har den højeste vægt/værdi",
+            "LSB (Least Significant Bit)": "Den bit længst til højre (bit 0), der har vægten 2⁰ = 1"
+        },
+        "explanation": "1 byte består af 2 nibbles (4 bits hver). MSB er den mest betydende bit længst til venstre, mens LSB er den mindst betydende bit længst til højre."
+    },
+    {
+        "id": "bits-45",
+        "title": "Kombinatorisk vs. Sekventielt Netværk",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den afgørende forskel på et kombinatorisk kredsløb og et sekventielt kredsløb?",
+        "options": [
+            "Et kombinatorisk kredsløbs output afhænger kun af det nuværende input, mens et sekventielt kredsløbs output afhænger af både input og nuværende tilstand (hukommelse)",
+            "Et sekventielt kredsløb kan kun bruge AND- og OR-gates",
+            "Et kombinatorisk kredsløb bruger feedback, mens et sekventielt kredsløb ikke gør",
+            "Et sekventielt kredsløb kan kun behandle 1 bit ad gangen"
+        ],
+        "correct_option": 0,
+        "explanation": "I et kombinatorisk netværk er Output = f(in). I et sekventielt netværk (f.eks. flip-flops) indgår feedback, så Output = f(in, tilstand)."
+    },
+    {
+        "id": "bits-46",
+        "title": "D-flip-flop & SR-flip-flop",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke udsagn er SANDE om D-flip-flop og SR-flip-flop?",
+        "options": [
+            "En D-flip-flop opdaterer kun sit output Q til værdien af D på en stigende clock-flanke (↑)",
+            "En SR-flip-flop har en udefineret (undefined) tilstand, når både S=1 og R=1",
+            "Man skal bruge 8 D-flip-flops for at gemme 1 byte (8 bits)",
+            "En D-flip-flop sletter automatisk sin værdi til 0, når CLK er 0"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "Når CLK er 0 eller 1 (konstant), fastholder D-flip-floppen sin gamle værdi (Last Q). Den opdaterer kun på clock-pulsen (↑). En SR-flip-flop er udefineret ved (S=1, R=1)."
+    },
+    {
+        "id": "bits-47",
+        "title": "Full Adder Sandhedstabel",
+        "category": "Bits & Logic",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "En 1-bit Full Adder modtager inputs A = 1, B = 1 og Carry-in (Cin) = 1. Hvad bliver summen F og Carry-out (Cout)?",
+        "code": "A=1, B=1, Cin=1 -> F=?, Cout=?",
+        "boxes": ["Sum (F)", "Carry-out (Cout)"],
+        "correct_values": ["1", "1"],
+        "explanation": "1 + 1 + 1 = 3₁₀ = <code>11</code>₂. Derfor er både sum-bitten F = <code>1</code> og mente-bitten Cout = <code>1</code>."
+    },
+    {
+        "id": "bits-48",
+        "title": "Ripple Adder",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med at koble 8 Full Adders sammen i serie som en \"Ripple Adder\"?",
+        "options": [
+            "At kunne lægge to 8-bit binære tal sammen, hvor carry-out fra hver bit sendes videre som carry-in til den næste",
+            "At konvertere et 8-bit tal til hexadecimal notation",
+            "At gemme 8 bits af data permanent uden strøm",
+            "At udføre cirkulær bit-rotation mod højre"
+        ],
+        "correct_option": 0,
+        "explanation": "I en 8-bit Ripple Adder kobles Cout fra én Full Adder til Cin på den næste, så man kan addere to 8-bit tal inklusiv mente (carry)."
+    },
+    {
+        "id": "bits-49",
+        "title": "Normaliseret form i Floating-point",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvorfor kræves det, at mantissen i et floating-point tal skrives på \"normaliseret form\" (starter med et 1-tal længst til venstre)?",
+        "options": [
+            "For at udelukke, at det samme decimaltal kan repræsenteres af flere forskellige bitmønstre, og for at udnytte mantissens præcision bedst muligt",
+            "For at forhindre at negative tal kan gemmes",
+            "Fordi CPU'en ikke kan læse foranstillede 0'er",
+            "For at gøre eksponenten så stor som mulig"
+        ],
+        "correct_option": 0,
+        "explanation": "Uden normalisering kunne det samme tal skrives på flere måder (f.eks. 0.01 × 2¹ = 0.10 × 2⁰). Normalisering sikrer entydig repræsentation og maksimal præcision."
+    },
+    {
+        "id": "bits-50",
+        "title": "Hukommelsesceller & Adresser",
+        "category": "Bits & Logic",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvor mange unikke hukommelsesceller kan man maksimalt adressere, hvis en computer har en 8-bit adressebus?",
+        "code": "Antal celler = 2^8 = ?",
+        "boxes": ["Antal celler"],
+        "correct_values": ["256"],
+        "explanation": "Med 8 adressebits kan man danne 2⁸ = <code>256</code> unikke adresser (fra <code>0x00</code> til <code>0xFF</code>)."
     }
 ]

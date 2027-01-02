@@ -146,7 +146,7 @@
                 options: ["0", "3", "2", "10"],
                 correct_option: 0,
                 explanation:
-                    "<code>2 % 3</code> er 2 (ikke &lt; 1). <code>2 != 2</code> er falsk. <code>2 &lt; 3</code> er sand, så <code>i</code> sættes til <code>0</code>, og den sidste <code>elif</code> springes over.",
+                    "<code>2 % 3</code> er 2 (ikke < 1). <code>2 != 2</code> er falsk. <code>2 < 3</code> er sand, så <code>i</code> sættes til <code>0</code>, og den sidste <code>elif</code> springes over.",
             },
             {
                 id: "pa1-10",

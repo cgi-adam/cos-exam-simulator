@@ -472,5 +472,262 @@
         ],
         "correct_options": [0, 1, 3],
         "explanation": "Merge sort er en rekursiv divide-and-conquer algoritme, der splitter og fletter. Dens tidskompleksitet er altid Θ(n log n) — også i best case."
+    },
+    {
+        "id": "algo-26",
+        "title": "Big-O / Big-Theta Forenkling",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "En algoritmes præcise antal operationer er $T(n) = 4n^2 + 10n \\log n + 25$. Hvad er dens tidskompleksitet i Big-O notation?",
+        "code": "T(n) = 4n² + 10n log(n) + 25\nBig-O = O([____])",
+        "boxes": ["Dominerende led (f.eks. n^2)"],
+        "correct_values": ["n^2"],
+        "explanation": "I asymptotisk notation ser man bort fra konstanter (4, 10, 25) og beholder kun det hurtigst voksende led for store $n$. Her dominerer $n^2$ over $n \\log n$."
+    },
+    {
+        "id": "algo-27",
+        "title": "Rangering af Tidskompleksiteter",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvilken af følgende rækkefølger sorterer tidskompleksiteterne fra <b>hurtigst</b> (mindst vækst) til <b>langsomst</b> (størst vækst) for store $n$?",
+        "options": [
+            "Θ(1) < Θ(log n) < Θ(n) < Θ(n log n) < Θ(n²) < Θ(2ⁿ)",
+            "Θ(1) < Θ(n) < Θ(log n) < Θ(n log n) < Θ(2ⁿ) < Θ(n²)",
+            "Θ(log n) < Θ(1) < Θ(n) < Θ(n²) < Θ(n log n) < Θ(2ⁿ)",
+            "Θ(1) < Θ(log n) < Θ(n log n) < Θ(n) < Θ(n²) < Θ(2ⁿ)"
+        ],
+        "correct_option": 0,
+        "explanation": "Konstant tid Θ(1) er hurtigst, fulgt af logaritmisk Θ(log n), lineær Θ(n), linearitmisk Θ(n log n), kvadratisk Θ(n²) og eksponentiel Θ(2ⁿ)."
+    },
+    {
+        "id": "algo-28",
+        "title": "Binary Search: Maks. antal sammenligninger",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "Du har en sorteret liste med <b>1.024</b> elementer og udfører Binary Search. Hvor mange sammenligninger kræves der <i>maksimalt</i> (worst case), da søgeområdet halveres i hvert trin?",
+        "boxes": ["Antal sammenligninger (heltal)"],
+        "correct_values": ["10"],
+        "explanation": "Binary Search halverer listen hver gang. $\\log_2(1024) = 10$, fordi $2^{10} = 1024$."
+    },
+    {
+        "id": "algo-29",
+        "title": "Tidskompleksitet i Praksis (Skalering)",
+        "category": "Algorithms",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "En algoritme med tidskompleksitet <b>Θ(n²)</b> tager <b>2 sekunder</b> om at sortere <b>1.000</b> elementer. Hvor lang tid vil den <i>ca.</i> tage om at sortere <b>3.000</b> elementer (3 gange så stort input)?",
+        "options": ["6 sekunder", "9 sekunder", "18 sekunder", "27 sekunder"],
+        "correct_option": 2,
+        "explanation": "Fordi algoritmen vokser kvadratisk ($n^2$), vil en 3-dobling af inputstørrelsen øge køretiden med en faktor $3^2 = 9$. Derfor: $2\\text{ sek} \\times 9 = 18\\text{ sek}$."
+    },
+    {
+        "id": "algo-30",
+        "title": "Tidskompleksitet på indlejret løkke",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er tidskompleksiteten af nedenstående pseudokode?",
+        "codeBlocks": [
+            {
+                "title": "Pseudokode",
+                "language": "pseudocode",
+                "code": "for i = 0 to n - 1:\n    for j = i + 1 to n - 1:\n        if A[i] == A[j]:\n            return True\nreturn False"
+            }
+        ],
+        "options": ["Θ(n)", "Θ(n log n)", "Θ(n²)", "Θ(2ⁿ)"],
+        "correct_option": 2,
+        "explanation": "Den indre løkke udfører $(n-1) + (n-2) + \\dots + 1 = \\frac{n(n-1)}{2}$ sammenligninger, hvilket udvider sig til $\\frac{1}{2}n^2 - \\frac{1}{2}n = \\Theta(n^2)$."
+    },
+    {
+        "id": "algo-31",
+        "title": "Tidskompleksitet med halvering",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er tidskompleksiteten af følgende Python-løkke?",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "i = n\nwhile i > 1:\n    print(i)\n    i = i // 2"
+            }
+        ],
+        "options": ["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n log n)"],
+        "correct_option": 1,
+        "explanation": "Fordi <code>i</code> halveres i hver iteration, kører løkken ca. $\\log_2(n)$ gange, hvilket giver Θ(log n)."
+    },
+    {
+        "id": "algo-32",
+        "title": "Loop Invariant (Programverifikation)",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er en <b>loop invariant</b> i forbindelse med bevis for en algoritmes korrekthed?",
+        "options": [
+            "En variabel, der aldrig må ændres inde i en løkke",
+            "En påstand/egenskab, der er sand før løkken starter og forbliver sand efter hver eneste iteration af løkken",
+            "En fejlbesked der opstår, hvis løkken kører uendeligt",
+            "En kommentar, som fortæller hvor mange CPU-kerner løkken må bruge"
+        ],
+        "correct_option": 1,
+        "explanation": "Sammen med preconditions og postconditions bruges loop invariants til at bevise korrekthed: hvis invarianten er sand før start, bevares gennem hvert gennemløb, og løkken terminerer, så er postconditionen opfyldt."
+    },
+    {
+        "id": "algo-33",
+        "title": "Rekursion: Sporing af returværdi",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Hvad returnerer kaldet <code>f(4)</code> i nedenstående rekursive funktion?",
+        "codeBlocks": [
+            {
+                "title": "Python",
+                "language": "python",
+                "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n + f(n - 1)"
+            }
+        ],
+        "boxes": ["Returværdi"],
+        "correct_values": ["10"],
+        "explanation": "<code>f(4) = 4 + f(3) = 4 + 3 + f(2) = 4 + 3 + 2 + f(1) = 4 + 3 + 2 + 1 = 10</code>."
+    },
+    {
+        "id": "algo-34",
+        "title": "Insertion Sort: Sporing efter ét skridt",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Vi udfører <b>Insertion Sort</b> på listen <code>[3, 8, 12, 5, 1]</code>. Den første del <code>[3, 8, 12]</code> er allerede sorteret, og algoritmen skal nu indsætte <code>5</code>. Hvordan ser listen ud lige efter <code>5</code> er sat ind?",
+        "options": [
+            "[3, 5, 8, 12, 1]",
+            "[1, 3, 5, 8, 12]",
+            "[3, 8, 5, 12, 1]",
+            "[5, 3, 8, 12, 1]"
+        ],
+        "correct_option": 0,
+        "explanation": "Insertion Sort rykker elementerne større end 5 (nemlig 12 og 8) én plads til højre og placerer 5 mellem 3 og 8: <code>[3, 5, 8, 12, 1]</code>."
+    },
+    {
+        "id": "algo-35",
+        "title": "Merge-trinnet i Merge Sort",
+        "category": "Algorithms",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "I <b>Merge Sort</b> skal de to sorterede dellister <code>[2, 7, 9]</code> og <code>[1, 4, 10]</code> flettes (merges) til én sorteret liste. Hvad er tidskompleksiteten for selve <i>merge</i>-operationen af i alt $n$ elementer?",
+        "options": ["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n²)"],
+        "correct_option": 2,
+        "explanation": "Ved merge sammenligner man blot de forreste elementer i de to lister og flytter det mindste over i resultatet. Hvert element flyttes præcis én gang, så det tager Θ(n) tid."
+    },
+    {
+        "id": "algo-36",
+        "title": "Sorteringsbegreber: Stabil & In-place",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match de centrale sorterings- og algoritmebegreber med deres korrekte definition.",
+        "prompts": [
+            "Stabil sortering (stable)",
+            "In-place algoritme",
+            "Space complexity",
+            "Time complexity"
+        ],
+        "matches": [
+            "To elementer med samme værdi bevarer deres oprindelige indbyrdes rækkefølge efter sorteringen",
+            "Sorterer listen direkte i den oprindelige hukommelse med kun Θ(1) ekstra plads",
+            "Mængden af ekstra hukommelse (RAM) en algoritme bruger som funktion af inputstørrelsen n",
+            "Antallet af basale operationer/trin en algoritme udfører som funktion af inputstørrelsen n"
+        ],
+        "correct_mapping": {
+            "Stabil sortering (stable)": "To elementer med samme værdi bevarer deres oprindelige indbyrdes rækkefølge efter sorteringen",
+            "In-place algoritme": "Sorterer listen direkte i den oprindelige hukommelse med kun Θ(1) ekstra plads",
+            "Space complexity": "Mængden af ekstra hukommelse (RAM) en algoritme bruger som funktion af inputstørrelsen n",
+            "Time complexity": "Antallet af basale operationer/trin en algoritme udfører som funktion af inputstørrelsen n"
+        },
+        "explanation": "Bemærk f.eks. at Bubble Sort og Insertion Sort er in-place (Θ(1) ekstra plads), mens standard Merge Sort kræver ekstra hukommelse (Θ(n)) til flettelisterne."
+    },
+    {
+        "id": "algo-37",
+        "title": "Match Algoritmer & Kompleksitet",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match hver algoritme med dens worst-case tidskompleksitet.",
+        "prompts": [
+            "Binary Search",
+            "Sequential (Linear) Search",
+            "Merge Sort",
+            "Bubble Sort"
+        ],
+        "matches": ["Θ(log n)", "Θ(n)", "Θ(n log n)", "Θ(n²)"],
+        "correct_mapping": {
+            "Binary Search": "Θ(log n)",
+            "Sequential (Linear) Search": "Θ(n)",
+            "Merge Sort": "Θ(n log n)",
+            "Bubble Sort": "Θ(n²)"
+        },
+        "explanation": "Binary Search halverer i hvert skridt (Θ(log n)), Sequential Search gennemløber alt (Θ(n)), Merge Sort deler og fletter altid i Θ(n log n), og Bubble Sort sammenligner i dobbelt løkke i worst case (Θ(n²))."
+    },
+    {
+        "id": "algo-38",
+        "title": "Euklids Algoritme (Håndregning 2)",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Brug Euklids algoritme til at finde største fælles divisor (GCD) for <b>105</b> og <b>45</b>.",
+        "code": "105 % 45 = 15\n45 % 15  = 0\n\nGCD(105, 45) = [____]",
+        "boxes": ["GCD (heltal)"],
+        "correct_values": ["15"],
+        "explanation": "Når resten bliver 0, er den seneste divisor (15) den største fælles divisor."
+    },
+    {
+        "id": "algo-39",
+        "title": "The Halting Problem (Uafgørlighed)",
+        "category": "Algorithms",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "I forlængelse af at algoritmer skal terminere, hvad fastslår det berømte <b>Halting Problem</b>?",
+        "options": [
+            "At ingen Python-programmer kan indeholde <code>while</code>-løkker",
+            "At der ikke findes en generel algoritme, som for ethvert program og input kan afgøre, om programmet vil terminere eller køre uendeligt",
+            "At alle programmer skal terminere på under 10 sekunder",
+            "At rekursive funktioner altid terminerer hurtigere end iterative"
+        ],
+        "correct_option": 1,
+        "explanation": "Alan Turing beviste, at Halting Problem er <i>undecidable</i> (uafgørligt): man kan ikke skrive ét universelt program, der altid korrekt forudsiger, om et vilkårligt andet program stopper."
+    },
+    {
+        "id": "algo-40",
+        "title": "Asymptotisk Notation (Big-O vs. Big-Theta)",
+        "category": "Algorithms",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match de to asymptotiske notationer med deres præcise betydning.",
+        "prompts": ["Big-O (O)", "Big-Theta (Θ)"],
+        "matches": [
+            "Asymptotisk øvre grænse – algoritmen vokser højst så hurtigt (typisk brugt til worst case)",
+            "Asymptotisk stram (både øvre og nedre) grænse – algoritmen vokser præcis i denne størrelsesorden"
+        ],
+        "correct_mapping": {
+            "Big-O (O)": "Asymptotisk øvre grænse – algoritmen vokser højst så hurtigt (typisk brugt til worst case)",
+            "Big-Theta (Θ)": "Asymptotisk stram (både øvre og nedre) grænse – algoritmen vokser præcis i denne størrelsesorden"
+        },
+        "explanation": "En algoritme i Θ(n) er automatisk også i O(n), men Big-Theta er mere præcis, fordi den både angiver øvre og nedre vækstgrænse."
     }
 ]

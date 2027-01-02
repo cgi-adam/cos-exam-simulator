@@ -430,5 +430,423 @@
         ],
         "correct_option": 0,
         "explanation": "I Big Endian ligger \"den store ende\" (MSB, <code>0x12</code>) først på den laveste adresse. I Little Endian ligger LSB (<code>0x34</code>) først."
+    },
+    {
+        "id": "vole-26",
+        "title": "Adresserum med 16-bit adressebus",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Et mikroprocessorsystem har en 16-bit adressebus og er byte-adresserbart (1 byte pr. adresse). Hvad er det maksimale antal adresserbare bytes (det totale adresserum)?",
+        "options": [
+            "16 KB (16.384 bytes)",
+            "32 KB (32.768 bytes)",
+            "64 KB (65.536 bytes)",
+            "128 KB (131.072 bytes)"
+        ],
+        "correct_option": 2,
+        "explanation": "Med $b = 16$ adressebits er der $2^{16} = 65.536$ unikke adresser. Da hver adresse peger på 1 byte, giver det et adresserum på præcis $65.536\\text{ bytes} = 64\\text{ KB}$ (fra <code>0x0000</code> til <code>0xFFFF</code>)."
+    },
+    {
+        "id": "vole-27",
+        "title": "Nødvendige adressebits til 4 KB chip",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "En chip med hukommelsesplads til 4 KB (4.096 bytes) skal forbindes til et system. Hvor mange adressebits kræves der for at kunne adressere hver eneste byte i denne hukommelseschip?",
+        "boxes": ["Antal adressebits"],
+        "correct_values": ["12"],
+        "explanation": "Antallet af nødvendige adressebits findes ved at løse $2^b = 4096$. Da $2^{10} = 1024$ (1 KB), er $2^{12} = 4 \\times 1024 = 4096$, hvilket giver præcis 12 adressebits (A0–A11)."
+    },
+    {
+        "id": "vole-28",
+        "title": "Address Decoding (A15 og A14)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "I et system med en 16-bit adressebus (A15–A0) bruges adressebitsene A15 og A14 til address decoding for at vælge mellem 4 lige store hukommelsesområder (hvert på 16 KB). Hvilket adresseområde svarer til, at <code>A15 = 1</code> og <code>A14 = 0</code>?",
+        "options": [
+            "<code>0x0000 – 0x3FFF</code>",
+            "<code>0x4000 – 0x7FFF</code>",
+            "<code>0x8000 – 0xBFFF</code>",
+            "<code>0xC000 – 0xFFFF</code>"
+        ],
+        "correct_option": 2,
+        "explanation": "Når de to øverste bits er <code>10</code> i binær, kan de øvrige 14 bits variere fra alle 0'er til alle 1'ere: <code>1000 0000 0000 0000</code> = <code>0x8000</code> til <code>1011 1111 1111 1111</code> = <code>0xBFFF</code>."
+    },
+    {
+        "id": "vole-29",
+        "title": "Microprocessor vs. Microcontroller",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den væsentligste forskel på en <i>microprocessor</i> og en <i>microcontroller</i>?",
+        "options": [
+            "En microprocessor kan kun køre 8-bit kode, mens en microcontroller altid er 64-bit",
+            "En microcontroller integrerer CPU, hukommelse (ROM/RAM) og I/O-periferi på én samlet chip, mens en microprocessor primært er selve CPU'en og kræver eksterne chips",
+            "En microprocessor bruges udelukkende i indlejrede systemer (embedded systems), mens microcontrollere sidder i stationære computere",
+            "En microcontroller har ingen ALU eller registre"
+        ],
+        "correct_option": 1,
+        "explanation": "En microcontroller er en 'computer på en chip' (SoC) med indbygget CPU, hukommelse og I/O-porte, hvilket gør den ideel til indlejrede systemer. En microprocessor indeholder typisk kun CPU'en og forbindes eksternt til RAM, lager og I/O via busser."
+    },
+    {
+        "id": "vole-30",
+        "title": "Von Neumann vs. Harvard-arkitektur",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match de to computerarkitekturer med deres kendetegn.",
+        "prompts": [
+            "Von Neumann-arkitektur",
+            "Harvard-arkitektur",
+            "Von Neumann bottleneck",
+            "Harvard-fordel"
+        ],
+        "matches": [
+            "Programmer (instruktioner) og data deler samme hukommelse og samme fælles bus",
+            "Adskilt hukommelse og separate busser til henholdsvis programinstruktioner og data",
+            "CPU'en kan ikke hente både en instruktion og data fra hukommelsen i samme clockcyklus",
+            "Muliggør samtidig hentning (fetch) af instruktion og læsning/skrivning af data"
+        ],
+        "correct_mapping": {
+            "Von Neumann-arkitektur": "Programmer (instruktioner) og data deler samme hukommelse og samme fælles bus",
+            "Harvard-arkitektur": "Adskilt hukommelse og separate busser til henholdsvis programinstruktioner og data",
+            "Von Neumann bottleneck": "CPU'en kan ikke hente både en instruktion og data fra hukommelsen i samme clockcyklus",
+            "Harvard-fordel": "Muliggør samtidig hentning (fetch) af instruktion og læsning/skrivning af data"
+        },
+        "explanation": "Von Neumann er simplere og mere fleksibel, men begrænses af den fælles bus. Harvard-arkitekturen eliminerer denne flaskehals ved at bruge separate busser og hukommelser, hvilket ofte ses i DSP'er og microcontrollere."
+    },
+    {
+        "id": "vole-31",
+        "title": "Flynn's Taxonomy",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match kategorierne i <i>Flynn's Taxonomy</i> med den korrekte beskrivelse.",
+        "prompts": ["SISD", "SIMD", "MISD", "MIMD"],
+        "matches": [
+            "Single Instruction, Single Data – klassisk sekventiel CPU med én instruktionsstrøm og én datastrøm",
+            "Single Instruction, Multiple Data – samme operation udføres parallelt på mange dataelementer (f.eks. vektor/GPU)",
+            "Multiple Instruction, Single Data – sjælden arkitektur, bl.a. brugt til fejltolerante systemer med redundans",
+            "Multiple Instruction, Multiple Data – flere kerner/processorer udfører uafhængige programmer på forskellige data"
+        ],
+        "correct_mapping": {
+            "SISD": "Single Instruction, Single Data – klassisk sekventiel CPU med én instruktionsstrøm og én datastrøm",
+            "SIMD": "Single Instruction, Multiple Data – samme operation udføres parallelt på mange dataelementer (f.eks. vektor/GPU)",
+            "MISD": "Multiple Instruction, Single Data – sjælden arkitektur, bl.a. brugt til fejltolerante systemer med redundans",
+            "MIMD": "Multiple Instruction, Multiple Data – flere kerner/processorer udfører uafhængige programmer på forskellige data"
+        },
+        "explanation": "Flynn's Taxonomy klassificerer computerarkitekturer ud fra antallet af samtidige instruktions- og datastrømme. Moderne multi-core CPU'er er typisk MIMD, mens GPU'er og vektorudvidelser udnytter SIMD."
+    },
+    {
+        "id": "vole-32",
+        "title": "VOLE Sporing (ADD og STORE)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du sporer et lille VOLE-program. Før kørslen er <code>R1 = 0x05</code> og <code>R2 = 0x03</code>. Hvad indeholder <code>R3</code> efter følgende instruktioner?\n\n<code>0x5312</code>\n<code>0x33F0</code>\n<code>0xC000</code>",
+        "options": [
+            "<code>R3 = 0x08</code>, og celle <code>0xF0</code> indeholder <code>0x08</code>",
+            "<code>R3 = 0x02</code>, og celle <code>0xF0</code> indeholder <code>0x02</code>",
+            "<code>R3 = 0x08</code>, og celle <code>0xF0</code> er uændret",
+            "<code>R3 = 0x0F</code>, og celle <code>0xF0</code> indeholder <code>0x0F</code>"
+        ],
+        "correct_option": 0,
+        "explanation": "Instruktionen <code>0x5312</code> adderer indholdet af R1 og R2 i two's complement og gemmer resultatet i R3: <code>0x05 + 0x03 = 0x08</code>. Derefter gemmer <code>0x33F0</code> indholdet af R3 i hukommelsescelle <code>0xF0</code>, og <code>0xC000</code> stopper programmet (HALT)."
+    },
+    {
+        "id": "vole-33",
+        "title": "VOLE 2's Complement Addition",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "Antag at <code>R1 = 0xFE</code> og <code>R2 = 0x05</code> i VOLE (begge fortolket som two's complement 8-bit tal). Hvilken hex-værdi står der i <code>R0</code> efter instruktionen <code>0x5012</code>?",
+        "boxes": ["Hex (2 cifre, uden 0x)"],
+        "correct_values": ["03"],
+        "explanation": "I 8-bit two's complement er <code>0xFE</code> = -2 og <code>0x05</code> = +5. Additionen giver -2 + 5 = +3, som i hexadecimal er <code>0x03</code>. (Binært: <code>11111110 + 00000101 = (1)00000011</code>, hvor overflow-bitten i 9. position kasseres)."
+    },
+    {
+        "id": "vole-34",
+        "title": "VOLE Bitvis AND (Bitmasking)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad gør VOLE-instruktionen <code>0x8A12</code>, hvis <code>R1 = 0xCA</code> og <code>R2 = 0x0F</code>?",
+        "options": [
+            "Udfører bitvis OR mellem R1 og R2 og lægger <code>0xCF</code> i RA",
+            "Udfører bitvis AND mellem R1 og R2 og lægger <code>0x0A</code> i RA",
+            "Udfører bitvis XOR mellem R1 og R2 og lægger <code>0xC5</code> i RA",
+            "Adderer R1 og R2 og lægger <code>0xD9</code> i RA"
+        ],
+        "correct_option": 1,
+        "explanation": "Opcode <code>8</code> er bitvis AND (<code>8RST</code>). <code>0xCA</code> (<code>1100 1010</code>) AND <code>0x0F</code> (<code>0000 1111</code>) = <code>0000 1010</code> = <code>0x0A</code>, som gemmes i register <code>A</code>. Denne teknik kaldes <i>bitmasking</i> og bruges til at isolere bestemte bits (her de nederste 4)."
+    },
+    {
+        "id": "vole-35",
+        "title": "VOLE Bitvis XOR",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "I VOLE er <code>R1 = 0x55</code> og <code>R2 = 0x0F</code>. Hvad bliver værdien i <code>R3</code> (angivet som 2 hex-cifre) efter instruktionen <code>0x9312</code>?",
+        "boxes": ["Hex (2 cifre, uden 0x)"],
+        "correct_values": ["5A"],
+        "explanation": "Opcode <code>9</code> er bitvis XOR (<code>9RST</code>). Binært: <code>0x55</code> = <code>0101 0101</code> og <code>0x0F</code> = <code>0000 1111</code>. XOR mellem disse giver <code>0101 1010</code> = <code>0x5A</code> (de nederste 4 bits vendes)."
+    },
+    {
+        "id": "vole-36",
+        "title": "VOLE Bitvis OR (Tænd en bit)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Du vil tænde bit 3 (værdi <code>0x08</code>) i et kontrolregister indlæst i <code>R1</code>, UDEN at ændre de øvrige 7 bits. Hvilken VOLE-instruktion og maske (i <code>R2</code>) skal du bruge?",
+        "options": [
+            "<code>R2 = 0x08</code> og instruktionen <code>0x7112</code> (OR)",
+            "<code>R2 = 0x08</code> og instruktionen <code>0x8112</code> (AND)",
+            "<code>R2 = 0xF7</code> og instruktionen <code>0x7112</code> (OR)",
+            "<code>R2 = 0x08</code> og instruktionen <code>0x9112</code> (XOR)"
+        ],
+        "correct_option": 0,
+        "explanation": "Bitvis OR med en 1-bit tvinger den pågældende bit til 1, mens OR med 0 bevarer alle andre bits uændrede. Derfor bruges <code>R2 = 0x08</code> (<code>0000 1000</code>) og opcode <code>7</code> (OR)."
+    },
+    {
+        "id": "vole-37",
+        "title": "VOLE Rotate Right (A101)",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "fill_blank",
+        "text": "I VOLE er <code>R1 = 0xC1</code>. Hvad indeholder <code>R1</code> efter instruktionen <code>0xA101</code> (roter R1 til højre 1 gang)? Angiv svaret som 2 hex-cifre.",
+        "boxes": ["Hex (2 cifre, uden 0x)"],
+        "correct_values": ["E0"],
+        "explanation": "<code>0xC1</code> i binær er <code>1100 0001</code>. Ved en cyklisk rotation 1 bit til højre rykker den mindst signifikante bit (<code>1</code>) rundt og bliver den mest signifikante bit: <code>1110 0000</code>, som er <code>0xE0</code>."
+    },
+    {
+        "id": "vole-38",
+        "title": "VOLE Løkke-sporing",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "Hvad gør følgende lille VOLE-program?\n\n<code>00: 2000</code> (R0 = 0)\n<code>02: 2103</code> (R1 = 3)\n<code>04: 22FF</code> (R2 = -1)\n<code>06: 5112</code> (R1 = R1 + R2)\n<code>08: B10C</code> (hvis R1 == R0, hop til 0C)\n<code>0A: B006</code> (hop altid til 06)\n<code>0C: C000</code> (halt)",
+        "options": [
+            "Det er en uendelig løkke, fordi R1 aldrig bliver 0",
+            "Det tæller R1 ned fra 3 til 0 og stopper derefter",
+            "Det lægger 3 til R0 indtil overflow",
+            "Det stopper med det samme på adresse <code>08</code>"
+        ],
+        "correct_option": 1,
+        "explanation": "Løkken starter med R1 = 3 og lægger R2 = -1 (<code>0xFF</code>) til i hver iteration. Efter 1. gennemløb er R1 = 2, efter 2. er R1 = 1, og efter 3. er R1 = 0. Nu er R1 == R0, så <code>0xB10C</code> hopper ud af løkken til <code>0x0C</code> og standser programmet."
+    },
+    {
+        "id": "vole-39",
+        "title": "VOLE Floating-point Addition (Rettet)",
+        "category": "VOLE/Architecture",
+        "difficulty": "hard",
+        "weight": 2,
+        "type": "mcq",
+        "text": "En VOLE-maskine anvender 8-bit floating-point (1 sign-bit, 3 exponent-bits i excess-4, 4 mantissa-bits). Instruktionen <code>0x6201</code> adderer <code>R0 = 0x58</code> og <code>R1 = 0x68</code>. Hvad bliver værdien af <code>R0 + R1</code> i decimal?",
+        "options": ["2,5", "3,0", "4,0", "5,0"],
+        "correct_option": 1,
+        "explanation": "<code>0x58 = 0 101 1000</code>: sign = +, eksponent = 5 - 4 = 1, mantissa = <code>.1000</code> (0,5) → $0{,}5 \\times 2^1 = 1{,}0$.<br><code>0x68 = 0 110 1000</code>: sign = +, eksponent = 6 - 4 = 2, mantissa = <code>.1000</code> (0,5) → $0{,}5 \\times 2^2 = 2{,}0$.<br>Summen er $1{,}0 + 2{,}0 = 3{,}0$."
+    },
+    {
+        "id": "vole-40",
+        "title": "Seriel vs. Parallel Kommunikation",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den primære fordel ved <i>seriel kommunikation</i> frem for <i>parallel kommunikation</i> over længere afstande?",
+        "options": [
+            "Seriel kommunikation overfører altid 8 gange flere bits pr. clockcyklus",
+            "Seriel kommunikation kræver færre ledninger og undgår problemer med <i>clock skew</i> (tidsforskydning mellem parallelle ledere)",
+            "Seriel kommunikation behøver aldrig nogen protokol eller enighed om hastighed",
+            "Parallel kommunikation kan ikke bruges mellem komponenter på et printkort"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved parallel kommunikation over lange kabler eller høje frekvenser ankommer signalerne ikke længere præcis samtidigt (clock skew), og det er dyrt/fylder meget med mange ledere. Seriel kommunikation sender bits én ad gangen over færre ledere og er derfor både billigere og mere stabil over afstand."
+    },
+    {
+        "id": "vole-41",
+        "title": "Baud-rate og Overførselshastighed",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "En seriel forbindelse har en baud-rate på 9.600 baud (1 bit pr. symbol). Hver byte sendes med 1 start-bit, 8 data-bits og 1 stop-bit (i alt 10 bits pr. byte). Hvor mange hele bytes kan der maksimalt overføres pr. sekund?",
+        "boxes": ["Bytes pr. sekund"],
+        "correct_values": ["960"],
+        "explanation": "Da hver byte kræver 10 bits i alt (1 + 8 + 1), divideres bithastigheden med 10: $\\frac{9600\\text{ bits/s}}{10\\text{ bits/byte}} = 960\\text{ bytes/s}$."
+    },
+    {
+        "id": "vole-42",
+        "title": "Datakommunikation og I/O-begreber",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "drag_match",
+        "text": "Match begreberne inden for datakommunikation og I/O med den korrekte definition.",
+        "prompts": [
+            "Handshaking",
+            "Bandwidth (båndbredde)",
+            "Latency / Delay",
+            "Baud-rate"
+        ],
+        "matches": [
+            "En koordineringsprotokol mellem sender og modtager, så data kun sendes, når modtageren er klar",
+            "Den maksimale mængde data, der kan overføres pr. tidsenhed (f.eks. Mbit/s)",
+            "Den tid det tager for et signal eller en pakke at nå fra afsender til modtager",
+            "Antallet af signalændringer (symboler) pr. sekund på en kommunikationslinje"
+        ],
+        "correct_mapping": {
+            "Handshaking": "En koordineringsprotokol mellem sender og modtager, så data kun sendes, når modtageren er klar",
+            "Bandwidth (båndbredde)": "Den maksimale mængde data, der kan overføres pr. tidsenhed (f.eks. Mbit/s)",
+            "Latency / Delay": "Den tid det tager for et signal eller en pakke at nå fra afsender til modtager",
+            "Baud-rate": "Antallet af signalændringer (symboler) pr. sekund på en kommunikationslinje"
+        },
+        "explanation": "Disse fire begreber beskriver centrale egenskaber ved I/O og datakommunikation. Bemærk forskellen på baud-rate (symboler/s) og bit-rate (bits/s), som kun er ens, når hvert symbol koder præcis 1 bit."
+    },
+    {
+        "id": "vole-43",
+        "title": "Memory-mapped I/O i VOLE",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af følgende udsagn om <i>memory-mapped I/O</i> og VOLE-porte (f.eks. port <code>0xD0</code> / <code>0xE0</code> eller lignende) er korrekte? Vælg alle der gælder.",
+        "options": [
+            "I/O-enheder tildeles specifikke adresser i samme adresserum som almindelig RAM",
+            "CPU'en kan læse og skrive til I/O-enheder med almindelige LOAD (<code>1</code>/<code>2</code>) og STORE (<code>3</code>) instruktioner",
+            "Der kræves altid specielle, dedikerede I/O-opcodes, som ikke findes i standard VOLE",
+            "Bitmasking (AND/OR) bruges ofte til at aflæse eller sætte enkelte kontrol- eller statusbits i et I/O-register"
+        ],
+        "correct_options": [0, 1, 3],
+        "explanation": "Ved memory-mapped I/O opfører perifere enheder sig som hukommelsesceller på bestemte adresser. Derfor kan CPU'en bruge helt normale LOAD- og STORE-instruktioner samt bitmasking til at styre individuelle pins eller aflæse statusflags."
+    },
+    {
+        "id": "vole-44",
+        "title": "Bitmasking af Status-byte fra I/O-port",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "I VOLE læses en status-byte fra en input-port ind i <code>R1</code>. Bit 0 (LSB, værdi <code>0x01</code>) angiver, om en knap er trykket ned (1 = trykket). Du vil maske alle andre bits væk, så <code>R1</code> bliver <code>0x01</code> hvis knappen er trykket, og <code>0x00</code> hvis den ikke er. Hvilken sekvens af instruktioner er korrekt?",
+        "options": [
+            "<code>0x2201</code> efterfulgt af <code>0x8112</code> (AND)",
+            "<code>0x2201</code> efterfulgt af <code>0x7112</code> (OR)",
+            "<code>0x22FE</code> efterfulgt af <code>0x8112</code> (AND)",
+            "<code>0x2201</code> efterfulgt af <code>0x9112</code> (XOR)"
+        ],
+        "correct_option": 0,
+        "explanation": "<code>0x2201</code> lægger masken <code>0x01</code> (<code>0000 0001</code>) i <code>R2</code>. Derefter udfører <code>0x8112</code> bitvis AND mellem <code>R1</code> og <code>R2</code> og gemmer resultatet i <code>R1</code>, så alle bits undtagen bit 0 nulstilles."
+    },
+    {
+        "id": "vole-45",
+        "title": "Program Counter (PC) under Fetch",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er formålet med <i>Program Counter (PC)</i> under fetch-decode-execute-cyklussen?",
+        "options": [
+            "Den indeholder selve den instruktion, der er ved at blive afkodet",
+            "Den tæller, hvor mange bytes RAM der er installeret i maskinen",
+            "Den indeholder hukommelsesadressen på den næste instruktion, der skal hentes (fetched)",
+            "Den gemmer altid resultatet fra den seneste ALU-operation"
+        ],
+        "correct_option": 2,
+        "explanation": "Program Counter (PC) peger altid på adressen for den næste instruktion. I fetch-fasen hentes instruktionen på denne adresse til Instruction Register (IR), hvorefter PC automatisk inkrementeres (i VOLE med 2, fordi hver instruktion fylder 2 bytes)."
+    },
+    {
+        "id": "vole-46",
+        "title": "Opdatering af Program Counter i VOLE",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "fill_blank",
+        "text": "En instruktion i VOLE fylder 2 bytes (16 bits). Hvis <code>PC = 0x10</code> lige før fetch-fasen, og der ikke udføres et hop (jump), hvad er værdien af <code>PC</code> efter denne instruktion er blevet hentet?",
+        "boxes": ["Ny PC-værdi (hex, uden 0x)"],
+        "correct_values": ["12"],
+        "explanation": "Da hukommelsen er byte-adresserbar, og hver VOLE-instruktion fylder 2 bytes, tælles PC op med 2 under fetch-fasen: <code>0x10 + 2 = 0x12</code>."
+    },
+    {
+        "id": "vole-47",
+        "title": "Ubetinget hop i VOLE (0xB02A)",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad sker der med Program Counter (PC), når VOLE udfører instruktionen <code>0xB02A</code>?",
+        "options": [
+            "PC sættes til <code>0x2A</code>, fordi <code>R0 == R0</code> altid er sand",
+            "PC sættes til <code>0x2A</code>, men kun hvis <code>R0 == 0</code>",
+            "Indholdet af hukommelsescelle <code>0x2A</code> læses ind i <code>R0</code>",
+            "PC tælles op med <code>0x2A</code>"
+        ],
+        "correct_option": 0,
+        "explanation": "Opcode <code>B</code> (<code>BRXY</code>) sammenligner register <code>R</code> med <code>R0</code> og hopper til adresse <code>XY</code>, hvis de er ens. Når <code>R = 0</code> (<code>0xB0XY</code>), sammenlignes <code>R0</code> med sig selv, hvilket altid er sandt – det fungerer altså som et ubetinget hop (unconditional jump)."
+    },
+    {
+        "id": "vole-48",
+        "title": "Interne CPU-komponenter",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "multi_select",
+        "text": "Hvilke af følgende komponenter er en del af selve CPU'en? Vælg alle der gælder.",
+        "options": [
+            "ALU (Arithmetic Logic Unit)",
+            "Control Unit (styreenheden)",
+            "Generelle registre (f.eks. R0–RF i VOLE)",
+            "Main memory (RAM)"
+        ],
+        "correct_options": [0, 1, 2],
+        "explanation": "CPU'en består internt af ALU'en (til beregninger og logik), styreenheden (til afkodning og koordinering) samt interne registre (inkl. PC og IR). Main memory (RAM) ligger uden for CPU'en og forbindes via systembusserne."
+    },
+    {
+        "id": "vole-49",
+        "title": "Systembussens opgave",
+        "category": "VOLE/Architecture",
+        "difficulty": "easy",
+        "weight": 1,
+        "type": "mcq",
+        "text": "Hvad er den primære opgave for <i>systembussen</i> bestående af adressebus, databus og kontrolbus?",
+        "options": [
+            "At konvertere analoge signaler til digitale",
+            "At fungere som fælles kommunikationskanaler mellem CPU, hukommelse og I/O-enheder",
+            "At lagre programmer permanent, når strømmen slukkes",
+            "At afkøle CPU'en ved høj clockfrekvens"
+        ],
+        "correct_option": 1,
+        "explanation": "Systembussen forbinder computerens hovedkomponenter: adressebussen udpeger hvor der skal læses/skrives, databussen transporterer selve værdierne, og kontrolbussen styrer retningen og timingen (f.eks. Read/Write)."
+    },
+    {
+        "id": "vole-50",
+        "title": "Retning på busser ved STORE",
+        "category": "VOLE/Architecture",
+        "difficulty": "medium",
+        "weight": 1,
+        "type": "mcq",
+        "text": "En CPU skal udføre en <i>STORE</i>-operation (f.eks. <code>0x35A2</code> i VOLE). Hvilken retning har dataene på henholdsvis adressebussen og databussen?",
+        "options": [
+            "Adressebus: CPU → RAM; Databus: RAM → CPU",
+            "Adressebus: CPU → RAM; Databus: CPU → RAM",
+            "Adressebus: RAM → CPU; Databus: CPU → RAM",
+            "Adressebus: RAM → CPU; Databus: RAM → CPU"
+        ],
+        "correct_option": 1,
+        "explanation": "Ved en STORE (skrivning til hukommelsen) sender CPU'en først måladdressen (<code>0xA2</code>) ud på adressebussen og derefter værdien fra <code>R5</code> ud på databussen mod RAM. Adressebussen er altid envejs fra CPU'en."
     }
 ]
