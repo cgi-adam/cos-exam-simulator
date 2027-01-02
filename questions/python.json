@@ -93,23 +93,6 @@
     },
     {
         "id": "py-6",
-        "title": "Mutable vs. Immutable Datatyper",
-        "category": "Python",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "multi_select",
-        "text": "Hvilke af følgende datatyper i Python er IMMUTABLE (kan ikke ændres efter de er oprettet)?",
-        "options": [
-            "<code>list</code>",
-            "<code>tuple</code>",
-            "<code>str</code>",
-            "<code>dict</code>"
-        ],
-        "correct_options": [1, 2],
-        "explanation": "Tuples og strings (samt <code>int</code>, <code>float</code>, <code>bool</code>) er immutable. Lister, dictionaries og sets er mutable."
-    },
-    {
-        "id": "py-7",
         "title": "Heltalsdivision og Modulo",
         "category": "Python",
         "difficulty": "easy",
@@ -128,7 +111,7 @@
         "explanation": "<code>//</code> er heltalsdivision (floor division): 5 går 3 hele gange op i 17. <code>%</code> er modulo (rest): der er 2 i rest."
     },
     {
-        "id": "py-8",
+        "id": "py-7",
         "title": "range() Funktionen",
         "category": "Python",
         "difficulty": "easy",
@@ -147,7 +130,7 @@
         "explanation": "<code>range(start, stop, step)</code> starter på 2, går op med 3 ad gangen, og stopper før 10 (eksklusiv)."
     },
     {
-        "id": "py-9",
+        "id": "py-8",
         "title": "Dictionary Opslag & Metoder",
         "category": "Python",
         "difficulty": "medium",
@@ -171,26 +154,7 @@
         "explanation": "<code>.get(key, default)</code> returnerer værdien for nøglen, hvis den findes, og ellers default-værdien (0) uden at kaste en fejl eller ændre dictionary'en."
     },
     {
-        "id": "py-10",
-        "title": "Lister og Referencer (Aliasing)",
-        "category": "Python",
-        "difficulty": "hard",
-        "weight": 2,
-        "type": "mcq",
-        "text": "Hvad printer følgende kode?",
-        "codeBlocks": [
-            {
-                "title": "Python",
-                "language": "python",
-                "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)"
-            }
-        ],
-        "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "TypeError"],
-        "correct_option": 1,
-        "explanation": "<code>b = a</code> laver IKKE en kopi af listen, men en reference (alias) til den samme liste i hukommelsen. Ændringer via <code>b</code> ses derfor også på <code>a</code>."
-    },
-    {
-        "id": "py-11",
+        "id": "py-9",
         "title": "Negativ Indeksering & Reversering",
         "category": "Python",
         "difficulty": "medium",
@@ -209,25 +173,7 @@
         "explanation": "<code>s[-1]</code> giver det sidste tegn (<code>'n'</code>). Slicing med step -1 (<code>[::-1]</code>) vender hele strengen om."
     },
     {
-        "id": "py-12",
-        "title": "Datatyper Match",
-        "category": "Python",
-        "difficulty": "easy",
-        "weight": 1,
-        "type": "drag_match",
-        "text": "Match hver Python-literal til dens korrekte datatype.",
-        "prompts": ["[1, 2, 3]", "(1, 2, 3)", "{1, 2, 3}", "{'a': 1}"],
-        "matches": ["list", "tuple", "set", "dict"],
-        "correct_mapping": {
-            "[1, 2, 3]": "list",
-            "(1, 2, 3)": "tuple",
-            "{1, 2, 3}": "set",
-            "{'a': 1}": "dict"
-        },
-        "explanation": "Kantede parenteser = list, runde = tuple, krøllede uden kolon = set, krøllede med key:value = dict."
-    },
-    {
-        "id": "py-13",
+        "id": "py-10",
         "title": "Default Return-værdi i Funktioner",
         "category": "Python",
         "difficulty": "easy",
@@ -244,7 +190,7 @@
         "explanation": "Alle funktioner i Python, der ikke eksplicit returnerer en værdi, returnerer automatisk <code>None</code>."
     },
     {
-        "id": "py-14",
+        "id": "py-11",
         "title": "List Comprehension",
         "category": "Python",
         "difficulty": "medium",
@@ -263,7 +209,7 @@
         "explanation": "<code>range(5)</code> giver 0,1,2,3,4. Filtreringen <code>x % 2 == 0</code> beholder 0, 2, 4. Hvert element ganges med 2 -> <code>[0, 4, 8]</code>."
     },
     {
-        "id": "py-15",
+        "id": "py-12",
         "title": "== vs. is Operator",
         "category": "Python",
         "difficulty": "medium",
@@ -280,7 +226,7 @@
         "explanation": "To forskellige lister <code>[1, 2]</code> og <code>[1, 2]</code> har samme værdi (<code>==</code> er <code>True</code>), men ligger forskellige steder i hukommelsen (<code>is</code> er <code>False</code>)."
     },
     {
-        "id": "py-16",
+        "id": "py-13",
         "title": "Sets og Duplikater",
         "category": "Python",
         "difficulty": "easy",
@@ -299,7 +245,7 @@
         "explanation": "Et set indeholder kun unikke elementer, så duplikater fjernes: <code>{1, 2, 3}</code>, som har længden 3."
     },
     {
-        "id": "py-17",
+        "id": "py-14",
         "title": "Exception Handling (try/except)",
         "category": "Python",
         "difficulty": "medium",
@@ -323,7 +269,7 @@
         "explanation": "<code>except</code>-blokken fanger <code>ZeroDivisionError</code> og printer <code>'Fejl'</code>. <code>finally</code>-blokken kører altid bagefter og printer <code>'Slut'</code>."
     },
     {
-        "id": "py-18",
+        "id": "py-15",
         "title": "Lokal vs. Global Scope",
         "category": "Python",
         "difficulty": "medium",
@@ -347,7 +293,7 @@
         "explanation": "<code>x = 5</code> inde i <code>foo()</code> opretter en ny lokal variabel <code>x</code>. Den globale variabel <code>x</code> forbliver 10."
     },
     {
-        "id": "py-19",
+        "id": "py-16",
         "title": "Truthiness i Python (Reverse)",
         "category": "Python",
         "difficulty": "medium",
@@ -364,43 +310,7 @@
         "explanation": "<code>0</code>, <code>None</code>, <code>False</code> og tomme samlinger (<code>[]</code>, <code>''</code>, <code>{}</code>, <code>()</code>) er \"falsy\". Strengen <code>'False'</code> er ikke tom, så den er \"truthy\" (<code>True</code>)!"
     },
     {
-        "id": "py-20",
-        "title": "String Metoder: split og join",
-        "category": "Python",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "Hvad printer følgende kode?",
-        "codeBlocks": [
-            {
-                "title": "Python",
-                "language": "python",
-                "code": "ord_liste = 'a,b,c'.split(',')\nprint('-'.join(ord_liste))"
-            }
-        ],
-        "options": ["a,b,c", "a-b-c", "['a', 'b', 'c']", "a - b - c"],
-        "correct_option": 1,
-        "explanation": "<code>.split(',')</code> deler strengen ved komma til <code>['a', 'b', 'c']</code>. <code>'-'.join(...)</code> samler listen igen med bindestreg imellem."
-    },
-    {
-        "id": "py-21",
-        "title": "For...else Løkke",
-        "category": "Python",
-        "difficulty": "hard",
-        "weight": 2,
-        "type": "mcq",
-        "text": "Hvornår bliver <code>else</code>-blokken udført i en Python <code>for...else</code> løkke?",
-        "options": [
-            "Kun hvis løkken blev stoppet af et <code>break</code>-statement",
-            "Kun hvis løkken kørte helt færdig uden at ramme et <code>break</code>-statement",
-            "Altid, uanset om der var <code>break</code> eller ej",
-            "Kun hvis listen man itererer over er tom"
-        ],
-        "correct_option": 1,
-        "explanation": "<code>else</code>-blokken i en <code>for</code>- eller <code>while</code>-løkke kører kun, hvis løkken afsluttes normalt (altså uden at blive afbrudt af <code>break</code>)."
-    },
-    {
-        "id": "py-22",
+        "id": "py-17",
         "title": "F-strings Formatering",
         "category": "Python",
         "difficulty": "easy",
@@ -419,31 +329,7 @@
         "explanation": "Format-specifikationen <code>:.2f</code> afrunder og formaterer et kommatal til præcis 2 decimaler."
     },
     {
-        "id": "py-23",
-        "title": "Tuple Unpacking",
-        "category": "Python",
-        "difficulty": "easy",
-        "weight": 1,
-        "type": "mcq",
-        "text": "Hvad er værdien af <code>a</code> og <code>b</code> efter følgende kode?",
-        "codeBlocks": [
-            {
-                "title": "Python",
-                "language": "python",
-                "code": "a, b = 1, 2\na, b = b, a"
-            }
-        ],
-        "options": [
-            "<code>a=1, b=2</code>",
-            "<code>a=2, b=1</code>",
-            "<code>a=2, b=2</code>",
-            "<code>SyntaxError</code>"
-        ],
-        "correct_option": 1,
-        "explanation": "Python bruger tuple packing/unpacking på højre side før tildeling, så <code>a</code> og <code>b</code> bytter værdi direkte uden en midlertidig variabel."
-    },
-    {
-        "id": "py-24",
+        "id": "py-18",
         "title": "Operator Precedence (Regnehierarki)",
         "category": "Python",
         "difficulty": "easy",
@@ -460,29 +346,5 @@
         "boxes": ["Resultat"],
         "correct_values": ["14"],
         "explanation": "Potens (<code>**</code>) har højest prioritet: <code>2 ** 2 = 4</code>. Derefter multiplikation: <code>3 * 4 = 12</code>. Til sidst addition: <code>2 + 12 = 14</code>."
-    },
-    {
-        "id": "py-25",
-        "title": "In-place metoder vs. return-værdi",
-        "category": "Python",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "Hvad printer følgende Python-kode?",
-        "codeBlocks": [
-            {
-                "title": "Python",
-                "language": "python",
-                "code": "nums = [3, 1, 2]\nres = nums.sort()\nprint(res)"
-            }
-        ],
-        "options": [
-            "[1, 2, 3]",
-            "[3, 1, 2]",
-            "<code>None</code>",
-            "<code>True</code>"
-        ],
-        "correct_option": 2,
-        "explanation": "<code>.sort()</code> sorterer listen in-place (direkte i <code>nums</code>) og returnerer <code>None</code>. Vil man have en ny sorteret liste returneret, skal man bruge <code>sorted(nums)</code>."
     }
 ]

@@ -526,31 +526,6 @@
     },
     {
         "id": "os-31",
-        "title": "Round Robin Scheduling (Udregning)",
-        "category": "OS",
-        "difficulty": "hard",
-        "weight": 2,
-        "type": "mcq",
-        "text": "Tre processer ankommer samtidigt ved tid 0 og skal køres med <b>Round Robin</b> med et time slice (quantum) på <b>4 ms</b>:\n• P1 kræver 10 ms\n• P2 kræver 4 ms\n• P3 kræver 6 ms\nI hvilken rækkefølge bliver processerne <i>helt færdige</i> (terminated)?",
-        "options": ["P1, P2, P3", "P2, P3, P1", "P2, P1, P3", "P3, P2, P1"],
-        "correct_option": 1,
-        "explanation": "0–4 ms: P1 kører (6 ms tilbage). 4–8 ms: P2 kører (0 ms tilbage -> <b>P2 færdig</b>). 8–12 ms: P3 kører (2 ms tilbage). 12–16 ms: P1 kører (2 ms tilbage). 16–18 ms: P3 kører (0 ms tilbage -> <b>P3 færdig</b>). 18–20 ms: P1 kører (0 ms tilbage -> <b>P1 færdig</b>). Rækkefølgen er P2, P3, P1."
-    },
-    {
-        "id": "os-32",
-        "title": "FIFO Ventetid (Udregning)",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "fill_blank",
-        "text": "Tre processer ankommer til CPU-køen i rækkefølgen P1, P2, P3 ved tid 0. P1 tager 6 ms, P2 tager 4 ms og P3 tager 2 ms. Beregn den gennemsnitlige <b>ventetid (waiting time)</b> ved FIFO-scheduling.",
-        "code": "P1 starter ved t = 0 ms (ventetid = 0 ms)\nP2 starter ved t = 6 ms (ventetid = 6 ms)\nP3 starter ved t = 10 ms (ventetid = 10 ms)\n\nGennemsnitlig ventetid = [____] ms",
-        "boxes": ["Tal (i ms, f.eks. 5,33 eller 5.33)"],
-        "correct_values": ["5.33"],
-        "explanation": "Den samlede ventetid er 0 + 6 + 10 = 16 ms. Divideret med 3 processer giver det 16 / 3 ≈ 5,33 ms."
-    },
-    {
-        "id": "os-33",
         "title": "Base & Limit Register Tjek",
         "category": "OS",
         "difficulty": "medium",
@@ -562,32 +537,7 @@
         "explanation": "En gyldig adresse skal opfylde: Base ≤ adresse < Base + Limit. Her er grænserne 3000 til og med 4199. Adressen 4205 ligger uden for processens tildelte område og stoppes af hardware/OS."
     },
     {
-        "id": "os-34",
-        "title": "Paging: Page Number & Offset",
-        "category": "OS",
-        "difficulty": "hard",
-        "weight": 2,
-        "type": "fill_blank",
-        "text": "Et system bruger paging med en <b>page size på 1024 bytes</b> (1 KB). En proces vil tilgå den logiske byte-adresse <b>2500</b>. Hvad er henholdsvis sidetallet (page number) og forskydningen inde på siden (offset)?",
-        "code": "Logisk adresse: 2500\nPage size: 1024 bytes\n\nPage number = [____]\nOffset      = [____]",
-        "boxes": ["Page number (heltal)", "Offset (heltal)"],
-        "correct_values": ["2", "452"],
-        "explanation": "Page number findes ved heltalsdivision: 2500 // 1024 = 2. Offset findes som resten (modulo): 2500 - (2 × 1024) = 2500 - 2048 = 452."
-    },
-    {
-        "id": "os-35",
-        "title": "Paging: Antal Sider i Adresserum",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "En proces har brug for et logisk adresserum på <b>64 KB</b>, og operativsystemet bruger en fast <b>page size på 4 KB</b>. Hvor mange pages (sider) består processens logiske adresserum af?",
-        "options": ["4 pages", "8 pages", "16 pages", "32 pages"],
-        "correct_option": 2,
-        "explanation": "Antal pages = totalt adresserum / page size = 64 KB / 4 KB = 16 pages (nummereret 0 til 15)."
-    },
-    {
-        "id": "os-36",
+        "id": "os-32",
         "title": "Forebyggelse af Deadlock",
         "category": "OS",
         "difficulty": "medium",
@@ -604,7 +554,7 @@
         "explanation": "Hvis alle processer beder om ressourcer i samme rækkefølge, opstår der ingen cirkulær venten. Anmodning om alt på én gang bryder 'delvis adgang', og preemption bryder 'kan ikke tvangshetes'. Længere time slice løser ikke en deadlock."
     },
     {
-        "id": "os-37",
+        "id": "os-33",
         "title": "Race Condition (Sporing)",
         "category": "OS",
         "difficulty": "hard",
@@ -629,7 +579,7 @@
         "explanation": "Hvis de kører i forlængelse af hinanden, bliver resultatet 130. Hvis begge læser 100 og Tråd A skriver sidst, overskrives Tråd B's ændring og resultatet bliver 150. Hvis Tråd B skriver sidst, bliver resultatet 80. Værdien 100 kan ikke opstå."
     },
     {
-        "id": "os-38",
+        "id": "os-34",
         "title": "Deadlock-tjek på 3 Programmer",
         "category": "OS",
         "difficulty": "hard",
@@ -664,7 +614,7 @@
         "explanation": "Både Program 1 og 2 låser ressourcerne i den <i>samme</i> rækkefølge (<code>sem_A</code> først, derefter <code>sem_B</code>), så de kan ikke skabe en cirkulær blokering. Program 3 låser kun én ressource (<code>sem_B</code>) og frigiver den igen uden at vente på andre."
     },
     {
-        "id": "os-39",
+        "id": "os-35",
         "title": "Process vs. Thread (Tråd)",
         "category": "OS",
         "difficulty": "medium",
@@ -692,86 +642,7 @@
         "explanation": "Tråde i samme proces deler hukommelse (hvilket gør kommunikation hurtig, men giver risiko for race conditions). Hver tråd har dog sin egen PC, registre og stack, så den kan udføre kode uafhængigt."
     },
     {
-        "id": "os-40",
-        "title": "System Calls vs. Hardware Interrupts",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "Hvad er den primære forskel på et <b>system call (trap)</b> og et <b>hardware interrupt</b>?",
-        "options": [
-            "Et system call udløses synkront af et brugerprogram (software) for at bede OS'et om en tjeneste, mens et hardware interrupt udløses asynkront af en ekstern enhed (f.eks. timer eller tastatur)",
-            "Et hardware interrupt kører altid i user mode, mens et system call kører i BIOS",
-            "System calls kan kun bruges til at slukke computeren",
-            "Hardware interrupts bliver aldrig håndteret af operativsystemets kerne"
-        ],
-        "correct_option": 0,
-        "explanation": "Et system call er en kontrolleret, software-udløst overgang (trap) fra user mode til kernel mode (f.eks. for at åbne en fil). Et hardware interrupt kommer udefra og kan ske på ethvert tidspunkt uafhængigt af det kørende program."
-    },
-    {
-        "id": "os-41",
-        "title": "Fragmentering i Hukommelsen",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "drag_match",
-        "text": "Match begreberne inden for hukommelsesallokering og fragmentering.",
-        "prompts": [
-            "Internal fragmentation",
-            "External fragmentation",
-            "Paging-fordel",
-            "Page fault"
-        ],
-        "matches": [
-            "Spildt plads <i>inde i</i> en tildelt blok/page, fordi processen ikke bruger hele den sidste blok",
-            "Spildt ledig plads fordelt i små huller <i>mellem</i> allokerede blokke, så en ny stor proces ikke kan passe ind",
-            "Eliminerer external fragmentation, fordi enhver ledig frame kan bruges til enhver logisk page",
-            "Et interrupt, der opstår når en proces tilgår en page, som ikke befinder sig i fysisk RAM lige nu"
-        ],
-        "correct_mapping": {
-            "Internal fragmentation": "Spildt plads <i>inde i</i> en tildelt blok/page, fordi processen ikke bruger hele den sidste blok",
-            "External fragmentation": "Spildt ledig plads fordelt i små huller <i>mellem</i> allokerede blokke, så en ny stor proces ikke kan passe ind",
-            "Paging-fordel": "Eliminerer external fragmentation, fordi enhver ledig frame kan bruges til enhver logisk page",
-            "Page fault": "Et interrupt, der opstår når en proces tilgår en page, som ikke befinder sig i fysisk RAM lige nu"
-        },
-        "explanation": "Paging fjerner external fragmentation, men kan stadig give en lille smule internal fragmentation i en proces' sidste page. En page fault tvinger OS'et til at hente den manglende page ind fra disken."
-    },
-    {
-        "id": "os-42",
-        "title": "Preemptive vs. Non-preemptive Scheduling",
-        "category": "OS",
-        "difficulty": "easy",
-        "weight": 1,
-        "type": "mcq",
-        "text": "Hvad betyder det, at en CPU-scheduling algoritme er <b>preemptive</b> (f.eks. Round Robin)?",
-        "options": [
-            "At en proces selv bestemmer, hvornår den vil give CPU'en fra sig",
-            "At operativsystemet kan afbryde en kørende proces mod dens vilje (f.eks. ved timer-interrupt) og give CPU'en til en anden proces",
-            "At kun én proces må være indlæst i RAM ad gangen",
-            "At processer altid afvikles i alfabetisk rækkefølge"
-        ],
-        "correct_option": 1,
-        "explanation": "Preemptive scheduling lader OS'et overtage kontrollen igen, når et time slice udløber eller en vigtigere proces bliver klar. Det er afgørende for moderne interaktive systemer, så én fastfrosset proces ikke lammer hele computeren."
-    },
-    {
-        "id": "os-43",
-        "title": "Starvation (Udsultning)",
-        "category": "OS",
-        "difficulty": "medium",
-        "weight": 1,
-        "type": "mcq",
-        "text": "I et system med streng <b>Priority Scheduling</b> bliver der ved med at ankomme nye høj-prioritetsprocesser. Hvad kaldes det problem, hvor en lav-prioritetsproces aldrig nogensinde får CPU-tid?",
-        "options": [
-            "Thrashing",
-            "Starvation (udsultning)",
-            "Spooling",
-            "Bootstrapping"
-        ],
-        "correct_option": 1,
-        "explanation": "Starvation opstår, når en proces venter i uendelig tid på en ressource eller CPU-tid, fordi andre processer hele tiden kommer foran. En klassisk løsning er <i>aging</i>, hvor en ventende proces' prioritet gradvist hæves."
-    },
-    {
-        "id": "os-44",
+        "id": "os-36",
         "title": "Process State: Ready vs. Waiting",
         "category": "OS",
         "difficulty": "easy",
@@ -788,7 +659,7 @@
         "explanation": "Dispatcheren vælger kun mellem processer i <b>Ready</b>-køen. Når en <b>Waiting</b>-proces' I/O-operation er færdig, flyttes den først til <b>Ready</b>, ikke direkte til Running."
     },
     {
-        "id": "os-45",
+        "id": "os-37",
         "title": "Semafor & Mutual Exclusion i Praksis",
         "category": "OS",
         "difficulty": "medium",
